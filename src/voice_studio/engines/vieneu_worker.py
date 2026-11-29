@@ -306,6 +306,15 @@ def main():
         if request.get("operation") == "benchmark":
             results = []
             for item in request["items"]:
+                if isinstance(engine, TurboPresetAdapter):
+                    engine.options = dict(request.get("engine_options", {}))
+                    if "experiment" in item["parameters"]:
+                        spec = importlib.util.spec_from_file_location(
+                            "studio_batch_quality", Path(__file__).parents[1] / "quality_settings.py"
+                        )
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                        engine.options.update(module.turbo_experiment(item["parameters"]["experiment"]))
                 started = time.perf_counter()
                 audio = engine.infer(item["text"], voice=item["voice"], **item["parameters"])
                 elapsed = time.perf_counter() - started
@@ -316,16 +325,29 @@ def main():
                     os.fsync(stream.fileno())
                 temporary.replace(target)
                 duration = len(audio) / engine.sample_rate
-                results.append(
-                    {
-                        "id": item["id"],
-                        "audio": str(target),
-                        "inference_seconds": elapsed,
-                        "audio_seconds": duration,
-                        "rtf": elapsed / duration,
-                        "worker_os_peak_rss_bytes_so_far": peak_rss_bytes(),
-                    }
-                )
+                import wave
+
+                with wave.open(str(target), "rb") as stream:
+                    if stream.getnchannels() != 1 or stream.getsampwidth() != 2 or stream.getnframes() <= 0:
+                        raise ValueError("Invalid batch audio; receipt refused")
+                item_result = {
+                    "id": item["id"],
+                    "audio": str(target),
+                    "inference_seconds": elapsed,
+                    "audio_seconds": duration,
+                    "rtf": elapsed / duration,
+                    "worker_os_peak_rss_bytes_so_far": peak_rss_bytes(),
+                    "request_sha256": item.get("request_sha256"),
+                    "audio_sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                    "load_seconds": load_seconds if not results else 0,
+                    "internal_trace": list(getattr(engine, "trace", [])),
+                }
+                # A receipt commits each validated item before the next starts. Parent death retains
+                # completed items; a WAV without a receipt is never silently treated as completed.
+                write_result(target.with_suffix(".receipt.json"), item_result)
+                results.append(item_result)
+                if hasattr(engine, "trace"):
+                    engine.trace.clear()
                 write_result(
                     Path(sys.argv[2]),
                     {
@@ -340,7 +362,9 @@ def main():
                     "load_seconds": load_seconds,
                     "items": results,
                     "complete": True,
-                    "engine_preset_names": [v[1] for v in engine.list_preset_voices()],
+                    "engine_preset_names": list(engine.presets)
+                    if isinstance(engine, TurboPresetAdapter)
+                    else [v[1] for v in engine.list_preset_voices()],
                     "worker_os_peak_rss_bytes": peak_rss_bytes(),
                 },
             )

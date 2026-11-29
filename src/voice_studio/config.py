@@ -25,11 +25,11 @@ class Settings:
         engine = os.environ.get("AVS_ENGINE_PYTHON")
         settings = cls(
             Path(raw).expanduser().resolve(),
-            Path(engine).resolve() if engine else None,
+            Path(engine).absolute() if engine else None,
             int(float(os.getenv("AVS_STORAGE_BUDGET_GIB", "25")) * GIB),
             int(float(os.getenv("AVS_MIN_FREE_GIB", "10")) * GIB),
             int(os.getenv("AVS_THREADS", "2")),
-            Path(os.environ["AVS_PIPER_PYTHON"]).resolve() if os.environ.get("AVS_PIPER_PYTHON") else None,
+            Path(os.environ["AVS_PIPER_PYTHON"]).absolute() if os.environ.get("AVS_PIPER_PYTHON") else None,
         )
         if settings.storage_budget <= 0 or settings.min_free < 0 or not 1 <= settings.threads <= 8:
             raise ValueError("Invalid storage limits or thread count (1..8)")
