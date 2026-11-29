@@ -89,7 +89,7 @@ class DirectionStudio:
             raise ValueError("Direction realization đã đổi; cần kế hoạch mới")
         return plan
 
-    def create(self, binding, mode="local", supplied=None):
+    def create(self, binding, mode="local", supplied=None, *, retry_local_fallback=False):
         reject_credentials(json.dumps(binding, ensure_ascii=False))
         if mode not in ("local", "gemini", "manual"):
             raise ValueError("Chọn Local, Gemini hoặc Manual JSON")
@@ -100,8 +100,17 @@ class DirectionStudio:
         )
         key = fingerprint(identity)[:32]
         with exclusive_lock(self.w.settings.assets / "locks/direction" / (key + ".lock")):
+            previous = None
             try:
-                return {**self.get(key), "cache_hit": True}
+                cached = self.get(key)
+                if not (
+                    retry_local_fallback
+                    and mode == "gemini"
+                    and cached["provider"] == "local"
+                    and cached["revision"] == 1
+                ):
+                    return {**cached, "cache_hit": True}
+                previous = cached
             except KeyError:
                 pass
             provider, warning, usage = mode, None, None
@@ -111,6 +120,8 @@ class DirectionStudio:
                         binding["text"], binding["sources"], DIRECTION_SCHEMA, validate_directions
                     )
                 except ValueError as error:
+                    if previous is not None:
+                        return {**previous, "cache_hit": True, "warning": str(error)}
                     provider, warning = "local", str(error)
                     directions = local_directions(binding["sources"])
             elif mode == "manual":
@@ -139,6 +150,9 @@ class DirectionStudio:
                 voice_quality_approval="PENDING_OWNER_REVIEW",
             )
             self._render(plan, directions)
+            if previous is not None:
+                self.store.put("direction_history", key + ":1", previous)
+                plan["revision"] = previous["revision"] + 1
             self.store.put("direction", key, plan)
             return plan
 

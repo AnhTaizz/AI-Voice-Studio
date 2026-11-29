@@ -180,12 +180,15 @@ class Registry:
     def create_job(self, key, request, *, identity=None, cache_key=None, max_attempts=3):
         if not 1 <= max_attempts <= 3:
             raise ValueError("max_attempts must be 1..3 (no automatic retries)")
+        payload = asdict(request)
+        if payload.get("execution") is None:
+            payload.pop("execution", None)  # Keep legacy local readers compatible.
         with self.connect() as db:
             db.execute(
                 "INSERT INTO jobs(id,status,request,identity,cache_key,max_attempts) VALUES(?, 'pending', ?,?,?,?)",
                 (
                     key,
-                    json.dumps(asdict(request), ensure_ascii=False),
+                    json.dumps(payload, ensure_ascii=False),
                     json.dumps(identity),
                     cache_key,
                     max_attempts,

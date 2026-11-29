@@ -98,9 +98,9 @@ class GeminiTextProvider:
                 if "AVS_GEMINI_BILLING_TIER" in os.environ or self.config
                 else policy.get("billing_tier", "unverified"),
                 verified_on=config.verified_on or policy.get("verified_on", ""),
-                quota_rpm=config.quota_rpm or 1,
-                quota_tpm=config.quota_tpm or 16000,
-                quota_rpd=config.quota_rpd or 5,
+                quota_rpm=config.quota_rpm or policy.get("local_budget", {}).get("rpm", 1),
+                quota_tpm=config.quota_tpm or policy.get("local_budget", {}).get("tpm", 16000),
+                quota_rpd=config.quota_rpd or policy.get("local_budget", {}).get("rpd", 5),
             )
         return config
 
@@ -144,10 +144,11 @@ class GeminiTextProvider:
             quota_basis="owner_confirmation_and_conservative_local_caps",
             provider_quota="unknown",
             local_budget=dict(
-                rpm_cap=min(config.quota_rpm or 1, 1),
-                rolling_24h_cap=min(config.quota_rpd or 5, 5),
+                rpm_cap=config.quota_rpm or 1,
+                tpm_cap=config.quota_tpm or 16000,
+                rolling_24h_cap=config.quota_rpd or 5,
                 used_attempts=used,
-                remaining_attempts=max(0, min(config.quota_rpd or 5, 5) - used),
+                remaining_attempts=max(0, (config.quota_rpd or 5) - used),
             ),
         )
 
@@ -197,11 +198,11 @@ class GeminiTextProvider:
             events = json.loads(row[0]) if row else []
             now = time.time()
             events = [e for e in events if now - e["time"] < 86400]
-            if len(events) >= min(config.quota_rpd, 5):
+            if len(events) >= config.quota_rpd:
                 raise ProviderError("Đã đạt giới hạn Gemini cục bộ trong 24 giờ; dùng Local")
             recent = [e for e in events if now - e["time"] < 60]
             if (
-                len(recent) >= min(config.quota_rpm, 1)
+                len(recent) >= config.quota_rpm
                 or sum(e["tokens"] for e in recent) + reserved_tokens > config.quota_tpm
             ):
                 raise ProviderError("Giới hạn Gemini cục bộ theo phút; chờ rồi thử thủ công hoặc dùng Local")

@@ -338,6 +338,10 @@ class QualityStudio:
 
     def _execute(self, task, should_stop):
         run = self.store.get("run", task["payload"]["run_id"])
+        if run.get("execution"):
+            raise ValueError(
+                "Manual GPU cohort: run the prepared notebook and import results; no local fallback"
+            )
         if "configuration" not in run:
             first = next((v["project_id"] for v in run["variants"] if v["project_id"]), None)
             run["configuration"] = (

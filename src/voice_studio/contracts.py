@@ -54,11 +54,18 @@ class SynthesisRequest:
     provider: str = "local"
     parameters: dict = field(default_factory=dict)
     audio_format: str = "wav"
+    execution: dict | None = None
 
     def validate(self, model: Model, voice: Voice):
         from .dotenv import reject_credentials
 
         reject_credentials(self.text)
+        if self.execution is not None:
+            from .remote_contract import validate_execution
+
+            validate_execution(self.execution)
+            if self.provider not in ("kaggle", "modal", "colab", "local-gpu"):
+                raise ValueError("Explicit remote/GPU execution needs a compatible provider")
         cap = model.capabilities
         if not self.text.strip() or len(self.text) > cap.max_input_chars:
             raise ValueError(f"Text must contain 1..{cap.max_input_chars} characters")

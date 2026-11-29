@@ -508,6 +508,7 @@ class Workspace:
                         parameters=s["direction"]["effective"]["parameters"]
                         if s.get("direction")
                         else config["parameters"],
+                        execution=config.get("execution"),
                     )
                     if (
                         s.get("direction")

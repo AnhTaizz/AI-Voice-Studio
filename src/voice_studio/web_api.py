@@ -677,6 +677,9 @@ def create_app(service=None, frontend=None, legacy=False):
     from .quality_api import register_quality_routes
 
     register_quality_routes(app, w, tasks, idle, safe_id, public_error)
+    from .compute_api import register_compute_routes
+
+    register_compute_routes(app, w, safe_id, idle)
 
     if legacy:
         import gradio as gr
