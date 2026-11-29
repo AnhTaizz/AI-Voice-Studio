@@ -1,0 +1,49 @@
+COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File E:\AI-Content-Studio\AI-Voice-Studio\scripts\Invoke-Studio.ps1 model-status
+
+{
+  "id": "vieneu-nano",
+  "revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+  "status": "READY",
+  "files": [
+    {
+      "name": "README.md",
+      "state": "VALID",
+      "partial_bytes": 0
+    },
+    {
+      "name": "codec_decoder.onnx",
+      "state": "VALID",
+      "partial_bytes": 0
+    },
+    {
+      "name": "config.json",
+      "state": "VALID",
+      "partial_bytes": 0
+    },
+    {
+      "name": "constants.npz",
+      "state": "VALID",
+      "partial_bytes": 0
+    },
+    {
+      "name": "duration_predictor.onnx",
+      "state": "VALID",
+      "partial_bytes": 0
+    },
+    {
+      "name": "text_encoder.onnx",
+      "state": "VALID",
+      "partial_bytes": 0
+    },
+    {
+      "name": "vector_estimator.onnx",
+      "state": "VALID",
+      "partial_bytes": 0
+    }
+  ],
+  "revision_receipt_valid": true,
+  "error": null,
+  "resume_available": false
+}
+
+EXIT_CODE: 0

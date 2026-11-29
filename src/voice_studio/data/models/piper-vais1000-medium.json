@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "piper-vais1000-medium",
+  "engine": "piper",
+  "source": "rhasspy/piper-voices",
+  "revision": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+  "runtime_version": "1.8.0",
+  "sample_rate": 22050,
+  "presets_file": "vi_VN-vais1000-medium.onnx.json",
+  "presets_sha256": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a",
+  "files": [
+    {
+      "name": "vi_VN-vais1000-medium.onnx",
+      "remote": "vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx",
+      "bytes": 63221984,
+      "sha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471"
+    },
+    {
+      "name": "vi_VN-vais1000-medium.onnx.json",
+      "remote": "vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx.json",
+      "bytes": 6197,
+      "sha256": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a"
+    },
+    {
+      "name": "MODEL_CARD",
+      "remote": "vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "bytes": 538,
+      "sha256": "30ddb0c918c28fea1af865c7b2e0b23b77a938734e5db8e667dc50b3b80e9993"
+    }
+  ],
+  "engine_options": {
+    "model_file": "vi_VN-vais1000-medium.onnx",
+    "config_file": "vi_VN-vais1000-medium.onnx.json",
+    "backend": "onnx-cpu",
+    "adapter_version": "phase2-1",
+    "speed_transform": "length_scale=1/speed",
+    "default_noise_settings": {
+      "noise_scale": 0.5,
+      "length_scale": 1.0,
+      "noise_w": 0.333
+    }
+  },
+  "capabilities": {
+    "languages": [
+      "vi"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "min_vram_mib": 0,
+    "min_ram_mib": 512,
+    "voice_cloning": false,
+    "fine_tuning": false,
+    "multi_speaker": false,
+    "speed_control": true,
+    "emotion_control": false,
+    "max_input_chars": 600,
+    "audio_formats": [
+      "wav"
+    ],
+    "code_license": "GPL-3.0 (piper-tts runtime)",
+    "weights_license": "MIT (repository declaration); model card dataset CC-BY-4.0",
+    "voice_rights": "Voice identity consent/permission for commercial synthetic use not established",
+    "training_data_rights": "VAIS-1000 CC-BY-4.0 according to model card; base model separate provenance"
+  },
+  "rights": {
+    "experiment": "permitted for local evaluation subject to upstream licenses",
+    "commercial_video": "NOT_CLEARED; voice identity rights require owner verification",
+    "dataset": "CC-BY-4.0 per pinned model card",
+    "source": "https://huggingface.co/rhasspy/piper-voices/blob/613b6e5ad36ddca4e70e171957291483dc244d9f/vi/vi_VN/vais1000/medium/MODEL_CARD"
+  },
+  "voices": [
+    {
+      "id": "piper-vais1000-0",
+      "name": "VAIS1000 · speaker 0",
+      "gender": "unknown",
+      "style": "unreviewed",
+      "reference": "config:{'speaker_0': 0}",
+      "upstream_description": "Single-speaker preset; no inferred gender or style"
+    }
+  ]
+}

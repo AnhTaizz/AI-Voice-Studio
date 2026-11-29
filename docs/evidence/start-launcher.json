@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "http_status": 200,
+  "port": 7862,
+  "launcher": "scripts/Start-Studio.ps1",
+  "default_assets_path": true
+}

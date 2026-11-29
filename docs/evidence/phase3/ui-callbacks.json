@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "scope": "Actual Gradio client callback/API workflow; not browser E2E",
+  "production_id": "dfd0d6089f6a41de8aa39e194c7c19a6",
+  "preview": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase3\\ui-downloads\\80b5d02b74ed2231f39ec2787d2e4374f1bf4f3d0ced696d21a71075d28e75e7\\narration.wav",
+  "export": {
+    "directory": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\dfd0d6089f6a41de8aa39e194c7c19a6\\exports\\cd4260a08aa04fecb7952f9d327abfdb",
+    "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\dfd0d6089f6a41de8aa39e194c7c19a6\\exports\\cd4260a08aa04fecb7952f9d327abfdb\\narration.wav",
+    "manifest": {
+      "production_id": "dfd0d6089f6a41de8aa39e194c7c19a6",
+      "export_version": "cd4260a08aa04fecb7952f9d327abfdb",
+      "configuration": {
+        "voice": {
+          "id": "nano-my-duyen",
+          "name": "Mỹ Duyên",
+          "speaker_identity": "upstream-preset:Mỹ Duyên",
+          "style": "storytelling",
+          "model_id": "vieneu-nano",
+          "model_revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+          "reference": "sdk:3.8.5:voices_v3_nano.json:Mỹ Duyên",
+          "version": "2ca4cbf475409e61fda662fbd3fb3a3ac3e980bbc3925fedb4d1199c4ccac3e7",
+          "language": "vi",
+          "favorite": false
+        },
+        "model": {
+          "id": "vieneu-nano",
+          "engine": "vieneu-nano",
+          "revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+          "source": "pnnbao-ump/VieNeu-TTS-v3-Nano",
+          "capabilities": {
+            "languages": [
+              "vi"
+            ],
+            "devices": [
+              "cpu"
+            ],
+            "min_vram_mib": 0,
+            "min_ram_mib": 768,
+            "voice_cloning": false,
+            "fine_tuning": false,
+            "multi_speaker": false,
+            "speed_control": true,
+            "emotion_control": false,
+            "max_input_chars": 600,
+            "audio_formats": [
+              "wav"
+            ],
+            "code_license": "Apache-2.0",
+            "weights_license": "Apache-2.0",
+            "voice_rights": "Upstream asserts consent for bundled presets; see pinned card",
+            "training_data_rights": "Internal corpus provenance not publicly disclosed"
+          },
+          "runtime_version": "3.8.5"
+        },
+        "parameters": {
+          "seed": 0,
+          "speed": 1.0
+        },
+        "engine_options": {},
+        "provider": "local",
+        "processing_version": 1
+      },
+      "segments": [
+        {
+          "id": "702455b781d9476f836e7eca8a53c6d1",
+          "position": 0,
+          "start": 0.0,
+          "end": 3.4,
+          "original": "Lan thay đổi kế hoạch và bước ra khu vườn.",
+          "spoken": "Lan thay đổi kế hoạch và bước ra khu vườn.",
+          "artifact": "segments/00000.wav",
+          "sha256": "38511ef2efc1b05f7282768dd4e903b7da0b941b7d2e9b7a5bb6f62e6d586f95",
+          "job_id": "727452315b9646c88ab15e5ce8edd2ec",
+          "review": "UNREVIEWED"
+        },
+        {
+          "id": "48dd5f6dae0f474ba215009bc4275c62",
+          "position": 1,
+          "start": 3.65,
+          "end": 7.12,
+          "original": "Cô chuẩn bị cuốn sổ nhỏ cho chuyến đi mới.",
+          "spoken": "Cô chuẩn bị cuốn sổ nhỏ cho chuyến đi mới.",
+          "artifact": "segments/00001.wav",
+          "sha256": "c63af25085f203fc2cc63498aea1dd86479e668122646f48ecf6fe9ae87515cf",
+          "job_id": "8b2b6811a7a94bf7b6ba3c269168acef",
+          "review": "UNREVIEWED"
+        }
+      ],
+      "audio_sha256": "be230243b80add6664c5cc21f9cd5471e1b84a1b19c1b8b37c734ebeb571e078",
+      "quality": {
+        "duration_seconds": 7.12,
+        "sample_rate": 24000,
+        "peak": 0.89739990234375,
+        "rms": 0.1312578677285886,
+        "clipped_fraction": 0.0,
+        "findings": [],
+        "review_status": "human_review_required",
+        "checks_run": [
+          "wav_structure",
+          "peak",
+          "rms",
+          "clipped_fraction",
+          "pcm16_finite_encoding",
+          "quiet_intervals_20ms"
+        ],
+        "content_verified": false,
+        "asr_performed": false,
+        "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet; quiet intervals use amplitude threshold 32/32768, not semantic cutoff detection",
+        "longest_quiet_seconds": 0.24,
+        "finite_samples": "PCM16 integers; NaN/Inf cannot be encoded in accepted format",
+        "technical_status": "PASS"
+      },
+      "review_status": "UNREVIEWED",
+      "commercial_rights_status": "NOT_CLEARED_OWNER_RIGHTS_REVIEW_REQUIRED",
+      "pause": 0.25,
+      "processing": "native mono PCM16; no normalization/resampling",
+      "mp3": "NOT_EXPORTED_ENCODER_NOT_CONFIGURED",
+      "assembly_seconds": 0.22710090002510697
+    }
+  },
+  "original_jobs": [
+    "f15679bdb8484ea78ef662f182ec979c",
+    "8b2b6811a7a94bf7b6ba3c269168acef"
+  ],
+  "current_jobs": [
+    "727452315b9646c88ab15e5ce8edd2ec",
+    "8b2b6811a7a94bf7b6ba3c269168acef"
+  ],
+  "owner_approvals_inserted": 0
+}

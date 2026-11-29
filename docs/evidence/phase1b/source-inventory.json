@@ -1,0 +1,150 @@
+[
+  {
+    "path": "src/voice_studio/__init__.py",
+    "sha256": "35758db9cb255743dd981bd8e1c9d47f8ae31171333549e6005d4549ed60b629"
+  },
+  {
+    "path": "src/voice_studio/artifacts.py",
+    "sha256": "304d79ad21c7abf88a30c10ea04ef6f69c934b0f00fe4113e1123e8be5eff416"
+  },
+  {
+    "path": "src/voice_studio/audio.py",
+    "sha256": "a1055513437e68d440b8b168e5c14df3d53dbbf4bf818c6d2a2db4a125d41b37"
+  },
+  {
+    "path": "src/voice_studio/benchmark.py",
+    "sha256": "1602c851b6e15f0d3f1154fc65091aeb7aa7a4bfff14657baff4e29fae8d1e25"
+  },
+  {
+    "path": "src/voice_studio/cli.py",
+    "sha256": "75931c44a0fceeba26ca07120608a95752fbec4ce8f4452ca8cafc4da8f9192e"
+  },
+  {
+    "path": "src/voice_studio/compute.py",
+    "sha256": "1a09db3cfd22c685e3e421f78e7cae906e50901ae7cb21e8017fad3c8dcd9e1f"
+  },
+  {
+    "path": "src/voice_studio/config.py",
+    "sha256": "855d99df1a5f9af0a171ac9e00eecd202b3c4ca7cbeff4dbc8f16c0ef2295515"
+  },
+  {
+    "path": "src/voice_studio/contracts.py",
+    "sha256": "290d44cf033a2188f18018f7a635bb229533e9c02d150d43ee82ef9806ab05e6"
+  },
+  {
+    "path": "src/voice_studio/data/model.lock.json",
+    "sha256": "41d42061285d3756915a8170c0359e26d9a56979c5199f549b26c57a511c8e89"
+  },
+  {
+    "path": "src/voice_studio/discovery.py",
+    "sha256": "6ba98a872c51dcc32a9aded7ac3faabd609cb07ba19d7b0937ce8d1315f671d6"
+  },
+  {
+    "path": "src/voice_studio/engines/__init__.py",
+    "sha256": "d5c98583272fbf36f7cf8113b4a35af04b47931f71fa126218c7638a0f6b0456"
+  },
+  {
+    "path": "src/voice_studio/engines/mock.py",
+    "sha256": "ae6872d89529e661d93c0fbdd28eed1006cd28f498eb4dea8c845e39413de624"
+  },
+  {
+    "path": "src/voice_studio/engines/vieneu.py",
+    "sha256": "b1de93d3f3a6dd6c48aa4f1d645b28955fc27db696da88031e52175f28a28ca7"
+  },
+  {
+    "path": "src/voice_studio/engines/vieneu_worker.py",
+    "sha256": "93a892cd56e54e557afe8754b7e69ad376b55013a3dd3cfa5ed89e4ad054dc5d"
+  },
+  {
+    "path": "src/voice_studio/environment.py",
+    "sha256": "4999d6bab9481d57a8d5f18fd6adfb65e21cac6152909566c76c66067404fdfe"
+  },
+  {
+    "path": "src/voice_studio/model_manager.py",
+    "sha256": "0d1b30a7ac005f87d00b533cf3c813d768466b5743ad39c6e75e11f133e1300a"
+  },
+  {
+    "path": "src/voice_studio/production.py",
+    "sha256": "7726dbc77328b4a10b251ce7879256c4233f28a3179d0b86361eaee6146007ac"
+  },
+  {
+    "path": "src/voice_studio/registry.py",
+    "sha256": "286613ef6c9670d6a07cf27aecc8add8f285d9322bc8e9f63e36b4febe73086e"
+  },
+  {
+    "path": "src/voice_studio/resources.py",
+    "sha256": "10dd192b81a18e0ce65eb59de2f73560b97097bd24af85f0dc769384d2f838a4"
+  },
+  {
+    "path": "src/voice_studio/ui.py",
+    "sha256": "17ef87d9dcd66668895c8aceaf9a35a7121144605204ba0ed4a10a18e097d871"
+  },
+  {
+    "path": "tests/conftest.py",
+    "sha256": "66ee9b14c9610bbc9e9c2f30f225ed93207e5373d6d0ded371f739462aa259d7"
+  },
+  {
+    "path": "tests/helpers/crash_job.py",
+    "sha256": "0ca6e636120b818d9348959d62fa61e2220b1a7f85b78236c37a4df1a128bf13"
+  },
+  {
+    "path": "tests/test_benchmark.py",
+    "sha256": "53170697f48a8f72535686d40b9b7a3e63e4390ca4a979894be968d95887d5b2"
+  },
+  {
+    "path": "tests/test_environment.py",
+    "sha256": "88b07b133823a14c360e08e63cccf7d4bfebe2d7d4e0245c10f17f545c8ee929"
+  },
+  {
+    "path": "tests/test_foundation.py",
+    "sha256": "f40654c339ed62d6adead87b5bebee76a6cc43be25d0893d528639d35f72d5cf"
+  },
+  {
+    "path": "tests/test_integration.py",
+    "sha256": "fd0214b0263f977a68ae6521580ad2841a92f4a7d8a5425fc1d5edfb8a15faa2"
+  },
+  {
+    "path": "tests/test_job_recovery.py",
+    "sha256": "9c03c20465ec862575388d14b7fb8891966951f41b527edeead0c6e0c6ad63e6"
+  },
+  {
+    "path": "tests/test_model_reliability.py",
+    "sha256": "37372c1957903b3cc5e6a5ce1e793a2ff3f370274ac20ece1a40070dcbb0e5a4"
+  },
+  {
+    "path": "tests/test_production.py",
+    "sha256": "a263ab33c8cd8c49e9f9cda94aee53ee11de40ee201b9eef2b4d41a44c9a4f76"
+  },
+  {
+    "path": "tests/test_recovery_integration.py",
+    "sha256": "e9ae9cf4d774fb7d47e7e80ed890afdce9eb2e2124506ee0f9105a49c690e12b"
+  },
+  {
+    "path": "scripts/Invoke-Studio.ps1",
+    "sha256": "64049914a43010cf4792aab0535f5054407ca2a74ff8ca462171636e4269e872"
+  },
+  {
+    "path": "scripts/Setup-Environment.ps1",
+    "sha256": "78ef37dd40f517f8e6c6b315faec135456d7a0333c96f239035168c1802dcce1"
+  },
+  {
+    "path": "scripts/Start-Studio.ps1",
+    "sha256": "45d80bebdd979424b3b9ccc52b947761a916e7d24c3fae687f2c9b0fe1e243a8"
+  },
+  {
+    "path": "config/app.lock.txt",
+    "sha256": "9f3d1692010f40438c245b0c81c5303972bd55c604533ecacae173770842a651"
+  },
+  {
+    "path": "config/engine-requirements.txt",
+    "sha256": "bf24dd447878f727b59db197362ac8a75a2b0105fd8c3862e08296150d4dc07a"
+  },
+  {
+    "path": "config/engine.lock.txt",
+    "sha256": "a1d94f301254b162e1292f3d0eaf31b30856e639c21915d37064732d2234233d"
+  },
+  {
+    "path": "config/wheels.windows-py311.json",
+    "sha256": "6c3670da1465ad6194d320718b627eb5a207ba95bba7ad37c74635999d7fd66b"
+  }
+]

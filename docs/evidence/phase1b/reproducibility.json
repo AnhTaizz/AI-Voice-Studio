@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "offline": true,
+  "models_downloaded": 0,
+  "wheels": 87,
+  "environments": {
+    "app": {
+      "inspection": {
+        "ready": true,
+        "python": "3.11.9",
+        "executable": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\app\\Scripts\\python.exe",
+        "mismatches": {},
+        "unexpected_packages": [],
+        "lock": "E:\\Projects\\AI\\AI-Content-Studio\\AI-Voice-Studio\\config\\app.lock.txt",
+        "expected_packages": 58,
+        "locked_platform": "Windows CPython 3.11"
+      },
+      "logs": [
+        {
+          "command": [
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\tools\\uv\\bin\\uv.exe",
+            "venv",
+            "--python",
+            "C:\\Users\\nguye\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\app"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.11.9 interpreter at: C:\\Users\\nguye\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe\nCreating virtual environment at: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\app\nActivate with: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\app\\Scripts\\activate\n"
+        },
+        {
+          "command": [
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\tools\\uv\\bin\\uv.exe",
+            "pip",
+            "sync",
+            "--offline",
+            "--no-index",
+            "--find-links",
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\wheelhouse-windows-py311",
+            "--require-hashes",
+            "--python",
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\app\\Scripts\\python.exe",
+            "E:\\Projects\\AI\\AI-Content-Studio\\AI-Voice-Studio\\config\\app.lock.txt"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.11.9 environment at: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\app\nResolved 58 packages in 6ms\nPrepared 58 packages in 48.96s\nInstalled 58 packages in 7.12s\n + annotated-doc==0.0.7\n + annotated-types==0.8.0\n + anyio==4.16.0\n + brotli==1.2.1\n + certifi==2026.11.20\n + click==8.5.1\n + colorama==0.4.6\n + fastapi==0.165.0\n + filelock==4.3.2\n + fsspec==2026.9.0\n + gradio==6.32.0\n + gradio-client==2.7.2\n + groovy==0.1.2\n + h11==0.16.0\n + hf-gradio==0.4.1\n + hf-xet==1.8.0\n + httpcore==1.0.9\n + httpcore2==2.16.2\n + httpx==0.29.0\n + httpx2==2.16.2\n + huggingface-hub==2.5.0\n + idna==3.20\n + iniconfig==2.3.1\n + jinja2==3.1.6\n + markdown-it-py==4.3.0\n + markupsafe==3.0.4\n + mdurl==0.1.2\n + numpy==2.4.6\n + opentelemetry-api==1.45.2\n + orjson==3.13.0\n + packaging==26.4\n + pandas==3.1.1\n + pillow==13.0.0\n + pluggy==1.7.0\n + psutil==7.2.2\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydub==0.25.1\n + pygments==2.21.0\n + pytest==9.2.0\n + python-dateutil==4.0.0\n + python-multipart==0.0.34\n + pytz==2026.6\n + pyyaml==6.0.4\n + rich==15.0.0\n + ruff==0.17.6\n + safehttpx==0.1.7\n + semantic-version==2.10.0\n + shellingham==1.5.4\n + starlette==1.10.0\n + tomlkit==0.14.0\n + tqdm==4.70.1\n + truststore==0.10.5\n + typer==0.29.3\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + uvicorn==0.54.0\n"
+        }
+      ]
+    },
+    "vieneu": {
+      "inspection": {
+        "ready": true,
+        "python": "3.11.9",
+        "executable": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\vieneu\\Scripts\\python.exe",
+        "mismatches": {},
+        "unexpected_packages": [],
+        "lock": "E:\\Projects\\AI\\AI-Content-Studio\\AI-Voice-Studio\\config\\engine.lock.txt",
+        "expected_packages": 82,
+        "locked_platform": "Windows CPython 3.11"
+      },
+      "logs": [
+        {
+          "command": [
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\tools\\uv\\bin\\uv.exe",
+            "venv",
+            "--python",
+            "C:\\Users\\nguye\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\vieneu"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.11.9 interpreter at: C:\\Users\\nguye\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe\nCreating virtual environment at: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\vieneu\nActivate with: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\vieneu\\Scripts\\activate\n"
+        },
+        {
+          "command": [
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\tools\\uv\\bin\\uv.exe",
+            "pip",
+            "sync",
+            "--offline",
+            "--no-index",
+            "--find-links",
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\wheelhouse-windows-py311",
+            "--require-hashes",
+            "--python",
+            "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\vieneu\\Scripts\\python.exe",
+            "E:\\Projects\\AI\\AI-Content-Studio\\AI-Voice-Studio\\config\\engine.lock.txt"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.11.9 environment at: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\vieneu\nResolved 82 packages in 8ms\nPrepared 29 packages in 29.67s\nInstalled 82 packages in 7.70s\n + annotated-doc==0.0.7\n + annotated-types==0.8.0\n + anyio==4.16.0\n + audioread==3.1.0\n + brotli==1.2.1\n + certifi==2026.11.20\n + cffi==2.1.1\n + charset-normalizer==3.5.3\n + click==8.5.1\n + cloudpickle==3.1.3\n + colorama==0.4.6\n + decorator==5.3.2\n + fastapi==0.165.0\n + filelock==4.3.2\n + flatbuffers==25.12.19\n + fsspec==2026.9.0\n + gradio==6.32.0\n + gradio-client==2.7.2\n + groovy==0.1.2\n + h11==0.16.0\n + hf-gradio==0.4.1\n + hf-xet==1.8.0\n + httpcore==1.0.9\n + httpcore2==2.16.2\n + httpx==0.29.0\n + httpx2==2.16.2\n + huggingface-hub==2.5.0\n + idna==3.20\n + jinja2==3.1.6\n + joblib==1.6.0\n + kaldi-native-fbank==1.23.3\n + lazy-loader==0.6\n + librosa==0.11.0\n + llvmlite==0.50.0\n + markdown-it-py==4.3.0\n + markupsafe==3.0.4\n + mdurl==0.1.2\n + msgpack==1.2.4\n + narwhals==2.29.0\n + numba==0.68.1\n + numpy==2.4.6\n + onnxruntime==1.32.0\n + opentelemetry-api==1.45.2\n + orjson==3.13.0\n + packaging==26.4\n + pandas==3.1.1\n + pillow==13.0.0\n + platformdirs==4.14.9\n + pooch==1.9.0\n + protobuf==7.36.2\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydub==0.25.1\n + pygments==2.21.0\n + python-dateutil==4.0.0\n + python-multipart==0.0.34\n + pytz==2026.6\n + pyyaml==6.0.4\n + requests==2.34.2\n + rich==15.0.0\n + safehttpx==0.1.7\n + scikit-learn==1.9.1\n + scipy==1.17.1\n + sea-g2p==0.11.0\n + semantic-version==2.10.0\n + shellingham==1.5.4\n + soundfile==0.14.0\n + soxr==1.1.0\n + starlette==1.10.0\n + threadpoolctl==3.8.0\n + tokenizers==0.23.3\n + tomlkit==0.14.0\n + tqdm==4.70.1\n + truststore==0.10.5\n + typer==0.29.3\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + urllib3==2.8.0\n + uvicorn==0.54.0\n + vieneu==3.8.5\n"
+        }
+      ]
+    }
+  },
+  "fresh_engine_inference": {
+    "engine": "vieneu-nano",
+    "inference_seconds": 6.503862699959427,
+    "load_seconds": 3.0654437000630423,
+    "runtime_version": "3.8.5",
+    "sample_rate": 24000,
+    "device": "cpu",
+    "onnx_threads": 2,
+    "worker_os_peak_rss_bytes": 422703104,
+    "peak_worker_rss_bytes": 442175488,
+    "worker_wall_seconds": 10.346684799995273
+  },
+  "fresh_environment_paths": [
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\app",
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\cache\\repro\\225ab058c6694465b6ba5f02fe194d73\\vieneu"
+  ],
+  "cleanup_policy": "Remove only these newly-created test environments after final verification",
+  "disposable_environments_removed": true
+}

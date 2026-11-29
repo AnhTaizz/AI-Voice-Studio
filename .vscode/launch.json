@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AI Voice Studio (local)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "voice_studio.cli",
+      "args": [
+        "ui"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src",
+        "PYTHONUTF8": "1",
+        "AVS_ASSETS_DIR": "${workspaceFolder}/../AI-Assets/voice-studio",
+        "AVS_ENGINE_PYTHON": "${workspaceFolder}/../AI-Assets/voice-studio/envs/vieneu/Scripts/python.exe",
+        "AVS_PIPER_PYTHON": "${workspaceFolder}/../AI-Assets/voice-studio/envs/piper/Scripts/python.exe",
+        "GRADIO_ANALYTICS_ENABLED": "False"
+      }
+    }
+  ]
+}

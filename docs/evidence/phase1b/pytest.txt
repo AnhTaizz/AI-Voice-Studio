@@ -1,0 +1,6 @@
+COMMAND: E:\AI-Content-Studio\AI-Assets\voice-studio\envs\app\Scripts\python.exe -m pytest -q --junitxml E:\AI-Content-Studio\AI-Voice-Studio\docs\evidence\phase1b\pytest.xml
+
+.........................................................                [100%]
+57 passed in 189.26s (0:03:09)
+
+EXIT_CODE: 0

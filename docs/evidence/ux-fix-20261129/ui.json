@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:7863",
+  "auto_title": "Kiểm tra đặt tên tự động cho bản thu",
+  "empty_script_inline_error": "⚠️ Bạn chưa nhập kịch bản. Hãy dán nội dung hoặc chọn một tệp TXT trước khi tạo bản thu.",
+  "invalid_json_inline_error": "⚠️ Tham số nâng cao chưa đúng định dạng JSON. Có thể để trống để dùng thiết lập mặc định.",
+  "invalid_submission_keeps_loaded_components": true,
+  "script_preserved": true,
+  "advanced_collapsed": true,
+  "first_tab": "Tạo giọng đọc",
+  "test_project_archived": true,
+  "tts_generation_calls": 0
+}

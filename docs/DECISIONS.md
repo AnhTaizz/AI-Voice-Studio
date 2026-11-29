@@ -1,0 +1,53 @@
+# Architecture decisions
+
+ADR 0021 (2026-11-29): Owner requested AI-Content-Studio as a parent workspace for independent child
+projects. Voice Studio is the only active scope. Archive old staging/source copies; expose the sole live
+repo and unchanged assets through workspace junctions while running applications hold the original source
+directory. Preserve Git, audio and environments. No parent Git initialization or shared runtime/hub.
+Details and validation: [REPOSITORY_LAYOUT.md](REPOSITORY_LAYOUT.md).
+
+These decisions implement the owner's brief as a working baseline. No prior approved architecture was
+found. Owner ratification of the baseline remains explicit; none of the pending product choices blocks
+an isolated, free, local technical sample.
+
+| ADR | Decision | Rationale | Status |
+|---|---|---|---|
+| 0001 | Modular monolith, Python 3.11, SQLite, argparse, Gradio | Fits personal Windows tool and hardware; avoids queue/infra overhead | Implemented baseline |
+| 0002 | Independent engine and provider Protocols | Model identity must survive compute-location changes | Implemented; only local CPU today |
+| 0003 | Requested canonical root on E, assets outside Git | Brief specifies E:\AI-Content-Studio, unlike opened workspace | Implemented; existing opened folder used for staging |
+| 0004 | VieNeu Nano preview ONNX CPU for 1A | Low available RAM, 4 GiB VRAM; 269 MiB preset bundle; no Torch needed | Technical selection; production voice approval pending |
+| 0005 | Pin model commit, SDK 3.8.5 and preset JSON hash | Model card has inconsistent voice counts/defaults/cloning statements | Implemented; actual installed preset asset is authoritative |
+| 0006 | Isolated engine subprocess, offline inference, 180 s timeout, single local lock | Dependency separation and prompt memory release | Implemented; cold load per request is accepted overhead |
+| 0007 | Explicit reviewed allowlist downloads; SHA-256/size/storage checks | No large snapshot or checkpoint code execution | Implemented; unknown metadata fails review |
+| 0008 | Job history and cache before full segment workflow | Small functioning slice; no claim of resume/approval until implemented | Implemented; request recovery added in Phase 1B (ADR 0012) |
+| 0009 | Execution success is separate from content/rights approval | Basic signal checks cannot prove spoken content or suitability | Human review required in all generated manifests |
+| 0010 | Use uv for environment creation; pip fallback and frozen dependencies | uv's artifact downloads hit DNS errors on this execution environment | Implemented fallback; no global dependency changes |
+
+Owner decisions to settle before production expansion:
+
+- Listen to the sample and select preferred preset/style per channel; decide acceptable preview quality.
+- Ratify baseline contracts and the Phase 1B/3 acceptance tests before widening the implementation.
+- Choose a distribution license for original application code if it will be shared.
+- Approve rights/consent for any future uploaded reference voices or datasets; this bootstrap uses only
+  bundled presets under the upstream's published license/consent assertions.
+- Choose any remote provider and spending ceiling in a later phase. No credentials, quota workarounds,
+  billing changes or paid fallback have been configured.
+
+Rejected for current scope: multi-tenancy, billing, Kubernetes, Redis, remote GPU execution, training,
+bulk candidate downloads and interpreting a weights-only file as a full-state checkpoint.
+
+Phase 1B requested by the owner is documented in [ADR 0011?0014](PHASE1B_DESIGN.md): model health/Range resume, schema v2 and explicit request recovery, diagnostic warm measurements and reproducible hash-locked Windows environments. Engine/provider boundaries and production subprocess lifecycle are preserved.
+# Phase 2 extension
+
+Owner-authorized library, multi-engine and comparison decisions are recorded in
+[ADRs 0015–0017](PHASE2_DECISIONS.md). The modular monolith, SQLite, local worker/resource gates and
+explicit identity/no-fallback contracts are preserved.
+
+Phase 3 production, pronunciation, profile snapshots and safe-boundary cancellation:
+[ADRs 0018–0019](PHASE3_DECISIONS.md). Existing generation registry/schema and engine/provider contracts stay compatible.
+# ADR 0020 — Web interface (2026-11-29)
+
+Owner approved the React/TypeScript presentation redesign. Static Vite build served by the local
+FastAPI monolith; SQLite workspace v2 adds drafts and durable UI tasks with migration backup.
+Registry/engine/provider/artifact contracts are preserved. See [decision and recovery details](WEB_UI_DESIGN.md).
+

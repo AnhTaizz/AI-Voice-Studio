@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "job_id": "d275e385b521425dbd760b8c13c0a789",
+  "status": "succeeded",
+  "review_status": "human_review_required",
+  "model": {
+    "id": "vieneu-nano",
+    "engine": "vieneu-nano",
+    "revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+    "source": "pnnbao-ump/VieNeu-TTS-v3-Nano",
+    "capabilities": {
+      "languages": [
+        "vi"
+      ],
+      "devices": [
+        "cpu"
+      ],
+      "min_vram_mib": 0,
+      "min_ram_mib": 768,
+      "voice_cloning": false,
+      "fine_tuning": false,
+      "multi_speaker": false,
+      "speed_control": true,
+      "emotion_control": false,
+      "max_input_chars": 600,
+      "audio_formats": [
+        "wav"
+      ],
+      "code_license": "Apache-2.0",
+      "weights_license": "Apache-2.0",
+      "voice_rights": "Upstream asserts consent for bundled presets; see pinned card",
+      "training_data_rights": "Internal corpus provenance not publicly disclosed"
+    },
+    "runtime_version": "3.8.5"
+  },
+  "voice": {
+    "id": "nano-minh-quan",
+    "name": "Minh Quân",
+    "speaker_identity": "upstream-preset:Minh Quân",
+    "style": "natural",
+    "model_id": "vieneu-nano",
+    "model_revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+    "reference": "sdk:3.8.5:voices_v3_nano.json:Minh Quân",
+    "version": "2ca4cbf475409e61fda662fbd3fb3a3ac3e980bbc3925fedb4d1199c4ccac3e7",
+    "language": "vi",
+    "favorite": false
+  },
+  "provider": "local",
+  "parameters": {
+    "seed": 0
+  },
+  "cache_key": "baad5c632dcf4e4d874a50cff8aa2235d4203bdf9b4eb2d608107a339db7cfcc",
+  "audio_sha256": "fd76a6f7051ac28e5e990c328a890f7781aa8c5d3fe2fcc7e845288f153f9b53",
+  "metrics": {
+    "engine": "vieneu-nano",
+    "inference_seconds": 8.616235899971798,
+    "load_seconds": 2.0764955999329686,
+    "runtime_version": "3.8.5",
+    "sample_rate": 24000,
+    "device": "cpu",
+    "onnx_threads": 2,
+    "worker_os_peak_rss_bytes": 440385536,
+    "peak_worker_rss_bytes": 457797632,
+    "worker_wall_seconds": 11.546517699956894,
+    "provider": "local",
+    "generation_wall_seconds": 12.030633999966085,
+    "available_ram_before_bytes": 1912926208,
+    "estimated_cost": 0,
+    "actual_cost": 0,
+    "cost_currency": null,
+    "cost_scope": "provider_fee_only; electricity excluded",
+    "gpu_used": false,
+    "cache_hit": false,
+    "audio_seconds": 8.11,
+    "rtf": 1.0624211960507766,
+    "total_wall_seconds": 13.068330900045112
+  },
+  "artifacts": [
+    "narration.wav",
+    "script.original.txt",
+    "script.spoken.txt",
+    "quality_report.json",
+    "timestamps.json",
+    "manifest.json"
+  ],
+  "not_exported": {
+    "mp3": "FFmpeg export deferred",
+    "srt": "subtitle export deferred",
+    "word_timestamps": "forced alignment not implemented"
+  }
+}

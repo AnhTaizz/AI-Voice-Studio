@@ -1,0 +1,102 @@
+[
+  {
+    "name": "pytest.txt",
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml",
+      "E:\\AI-Content-Studio\\AI-Voice-Studio\\docs\\evidence\\pytest-results.xml"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "ruff.txt",
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\ruff.exe",
+      "check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "format.txt",
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\ruff.exe",
+      "format",
+      "--check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "launcher-doctor.txt",
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "E:\\AI-Content-Studio\\AI-Voice-Studio\\scripts\\Invoke-Studio.ps1",
+      "doctor"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "launcher-voices.txt",
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "E:\\AI-Content-Studio\\AI-Voice-Studio\\scripts\\Invoke-Studio.ps1",
+      "voices",
+      "--query",
+      "Minh Qu\u00e2n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "launcher-mock.txt",
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "E:\\AI-Content-Studio\\AI-Voice-Studio\\scripts\\Invoke-Studio.ps1",
+      "generate",
+      "--text-file",
+      "examples/vietnamese.txt",
+      "--voice",
+      "mock-tone"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "app-dependencies.txt",
+    "command": [
+      "C:\\Users\\nguye\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pip",
+      "--python",
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\python.exe",
+      "check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "engine-dependencies.txt",
+    "command": [
+      "C:\\Users\\nguye\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pip",
+      "--python",
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\vieneu\\Scripts\\python.exe",
+      "check"
+    ],
+    "exit_code": 0
+  }
+]

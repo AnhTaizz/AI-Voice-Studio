@@ -1,0 +1,29 @@
+{
+  "vieneu-nano": {
+    "job_id": "fa03ceb7fde14ea98d8f54d8d1c86981",
+    "worker_pid": 26732,
+    "utc": "2026-11-28T14:33:34.589005+00:00",
+    "global_gpu_snapshot": "name, memory.total [MiB], memory.used [MiB]\nNVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 0 MiB",
+    "compute_process_snapshot": "pid, used_gpu_memory [MiB]\n20472, [N/A]",
+    "backend": "CPUExecutionProvider",
+    "scope": "Global VRAM observed during model inference. WDDM per-process accounting may be unavailable; model_vram=0 follows CPU backend, not subtraction of other app usage."
+  },
+  "vieneu-turbo": {
+    "job_id": "379e5e86e9aa4f03ab04ddacbbadc72a",
+    "worker_pid": 11564,
+    "utc": "2026-11-28T14:33:55.089416+00:00",
+    "global_gpu_snapshot": "name, memory.total [MiB], memory.used [MiB]\nNVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 0 MiB",
+    "compute_process_snapshot": "pid, used_gpu_memory [MiB]\n20472, [N/A]",
+    "backend": "CPUExecutionProvider",
+    "scope": "Global VRAM observed during model inference. WDDM per-process accounting may be unavailable; model_vram=0 follows CPU backend, not subtraction of other app usage."
+  },
+  "piper": {
+    "job_id": "1d4ea38edc4d4e02b271b8a4c8279abb",
+    "worker_pid": 34836,
+    "utc": "2026-11-28T14:34:35.643315+00:00",
+    "global_gpu_snapshot": "name, memory.total [MiB], memory.used [MiB]\nNVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 0 MiB",
+    "compute_process_snapshot": "pid, used_gpu_memory [MiB]\n20472, [N/A]",
+    "backend": "CPUExecutionProvider",
+    "scope": "Global VRAM observed during model inference. WDDM per-process accounting may be unavailable; model_vram=0 follows CPU backend, not subtraction of other app usage."
+  }
+}

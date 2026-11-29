@@ -1,0 +1,12 @@
+{
+  "git.openRepositoryInParentFolders": "never",
+  "search.exclude": { "**/node_modules/**": true, "**/test-results/**": true },
+  "python.defaultInterpreterPath": "${workspaceFolder}/../AI-Assets/voice-studio/envs/app/Scripts/python.exe",
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": [
+    "tests",
+    "-m",
+    "not integration"
+  ]
+}

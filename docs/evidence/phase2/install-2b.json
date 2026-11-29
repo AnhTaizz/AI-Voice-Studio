@@ -1,0 +1,148 @@
+{
+  "model_files": {
+    "vieneu-turbo-fp32": {
+      "id": "vieneu-turbo-fp32",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "status": "READY",
+      "files": [
+        {
+          "name": "graphs/config.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/tokenizer.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_acoustic_cached.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_backbone_shared.data",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_decode_step.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_prefill.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_v3_heads.npz",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec/moss_audio_tokenizer_decode_full.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec/moss_audio_tokenizer_decode_shared.data",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "TURBO_MODEL_CARD.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "CODEC_MODEL_CARD.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false
+    },
+    "piper-vais1000-medium": {
+      "id": "piper-vais1000-medium",
+      "revision": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+      "status": "READY",
+      "files": [
+        {
+          "name": "vi_VN-vais1000-medium.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "vi_VN-vais1000-medium.onnx.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "MODEL_CARD",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false
+    }
+  },
+  "new_model_ids": [
+    "vieneu-turbo-fp32",
+    "piper-vais1000-medium"
+  ],
+  "quangdung_candidate": "gated; no conditions accepted, no files downloaded",
+  "piper_environment_before_install": {
+    "ready": false,
+    "python": "3.11.9",
+    "executable": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\piper\\Scripts\\python.exe",
+    "mismatches": {
+      "flatbuffers": {
+        "expected": "25.12.19",
+        "actual": null
+      },
+      "numpy": {
+        "expected": "2.4.6",
+        "actual": null
+      },
+      "onnxruntime": {
+        "expected": "1.32.0",
+        "actual": null
+      },
+      "packaging": {
+        "expected": "26.4",
+        "actual": null
+      },
+      "pathvalidate": {
+        "expected": "3.3.1",
+        "actual": null
+      },
+      "piper-tts": {
+        "expected": "1.8.0",
+        "actual": null
+      },
+      "protobuf": {
+        "expected": "7.36.2",
+        "actual": null
+      }
+    },
+    "unexpected_packages": [],
+    "lock": "E:\\AI-Content-Studio\\AI-Voice-Studio\\config\\piper.lock.txt",
+    "expected_packages": 7,
+    "locked_platform": "Windows CPython 3.11"
+  },
+  "piper_environment_after_install": {
+    "ready": true,
+    "python": "3.11.9",
+    "executable": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\piper\\Scripts\\python.exe",
+    "mismatches": {},
+    "unexpected_packages": [],
+    "lock": "E:\\AI-Content-Studio\\AI-Voice-Studio\\config\\piper.lock.txt",
+    "expected_packages": 7,
+    "locked_platform": "Windows CPython 3.11"
+  }
+}

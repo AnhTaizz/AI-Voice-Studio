@@ -1,0 +1,5 @@
+COMMAND: E:\AI-Content-Studio\AI-Assets\voice-studio\envs\app\Scripts\ruff.exe check .
+
+All checks passed!
+
+EXIT_CODE: 0

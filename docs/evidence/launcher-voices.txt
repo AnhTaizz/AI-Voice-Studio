@@ -1,0 +1,18 @@
+COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File E:\AI-Content-Studio\AI-Voice-Studio\scripts\Invoke-Studio.ps1 voices --query "Minh Quân"
+
+[
+  {
+    "id": "nano-minh-quan",
+    "name": "Minh Quân",
+    "speaker_identity": "upstream-preset:Minh Quân",
+    "style": "natural",
+    "model_id": "vieneu-nano",
+    "model_revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+    "reference": "sdk:3.8.5:voices_v3_nano.json:Minh Quân",
+    "version": "2ca4cbf475409e61fda662fbd3fb3a3ac3e980bbc3925fedb4d1199c4ccac3e7",
+    "language": "vi",
+    "favorite": false
+  }
+]
+
+EXIT_CODE: 0

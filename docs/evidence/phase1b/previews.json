@@ -1,0 +1,298 @@
+{
+  "index": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\previews\\d3ac0f1a2280414daf8c50740469424f\\index.html",
+  "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\previews\\d3ac0f1a2280414daf8c50740469424f\\previews.json",
+  "voice_quality_approval": "PENDING_OWNER_REVIEW",
+  "text": "Buổi sáng, ánh nắng nhẹ chiếu qua khung cửa. Cô gái mở cuốn sổ nhỏ và viết về chuyến đi sắp tới. Mỗi trang giấy là một lời hẹn với những điều chưa biết.",
+  "parameters": {
+    "seed": 0,
+    "speed": 1.0
+  },
+  "count": 5,
+  "results": [
+    {
+      "voice": {
+        "name": "Mỹ Duyên",
+        "gender": "female",
+        "upstream_description": "Nữ · Bắc · Phong cách đọc truyện",
+        "id": "nano-my-duyen",
+        "voice_quality_approval": "PENDING_OWNER_REVIEW",
+        "style_provenance": "upstream label, not a listening assessment"
+      },
+      "job": {
+        "job_id": "350f520c76624ab6b96303e4fb7bbb45",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\350f520c76624ab6b96303e4fb7bbb45\\narration.wav",
+        "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\350f520c76624ab6b96303e4fb7bbb45\\manifest.json",
+        "quality": {
+          "duration_seconds": 10.97,
+          "sample_rate": 24000,
+          "peak": 0.999969482421875,
+          "rms": 0.12910514457959607,
+          "clipped_fraction": 8.735946520814343e-05,
+          "findings": [],
+          "review_status": "human_review_required",
+          "checks_run": [
+            "wav_structure",
+            "peak",
+            "rms",
+            "clipped_fraction"
+          ],
+          "content_verified": false,
+          "asr_performed": false,
+          "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+        },
+        "metrics": {
+          "engine": "vieneu-nano",
+          "inference_seconds": 11.675226800027303,
+          "load_seconds": 1.6860413000686094,
+          "runtime_version": "3.8.5",
+          "sample_rate": 24000,
+          "device": "cpu",
+          "onnx_threads": 2,
+          "worker_os_peak_rss_bytes": 443318272,
+          "peak_worker_rss_bytes": 459083776,
+          "worker_wall_seconds": 14.410731200012378,
+          "provider": "local",
+          "generation_wall_seconds": 15.147020099917427,
+          "available_ram_before_bytes": 2330296320,
+          "estimated_cost": 0,
+          "actual_cost": 0,
+          "cost_currency": null,
+          "cost_scope": "provider_fee_only; electricity excluded",
+          "gpu_used": false,
+          "cache_hit": false,
+          "audio_seconds": 10.97,
+          "rtf": 1.0642868550617413,
+          "total_wall_seconds": 21.619285900029354
+        }
+      }
+    },
+    {
+      "voice": {
+        "name": "Mai Anh",
+        "gender": "female",
+        "upstream_description": "Nữ · Bắc · Phong cách tin tức",
+        "id": "nano-mai-anh",
+        "voice_quality_approval": "PENDING_OWNER_REVIEW",
+        "style_provenance": "upstream label, not a listening assessment"
+      },
+      "job": {
+        "job_id": "781271abcbb841d18f194b2a49f9d5b7",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\781271abcbb841d18f194b2a49f9d5b7\\narration.wav",
+        "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\781271abcbb841d18f194b2a49f9d5b7\\manifest.json",
+        "quality": {
+          "duration_seconds": 9.29,
+          "sample_rate": 24000,
+          "peak": 0.70135498046875,
+          "rms": 0.1241220523911319,
+          "clipped_fraction": 0.0,
+          "findings": [],
+          "review_status": "human_review_required",
+          "checks_run": [
+            "wav_structure",
+            "peak",
+            "rms",
+            "clipped_fraction"
+          ],
+          "content_verified": false,
+          "asr_performed": false,
+          "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+        },
+        "metrics": {
+          "engine": "vieneu-nano",
+          "inference_seconds": 10.615943299955688,
+          "load_seconds": 2.0101389000192285,
+          "runtime_version": "3.8.5",
+          "sample_rate": 24000,
+          "device": "cpu",
+          "onnx_threads": 2,
+          "worker_os_peak_rss_bytes": 439394304,
+          "peak_worker_rss_bytes": 458825728,
+          "worker_wall_seconds": 13.82784579996951,
+          "provider": "local",
+          "generation_wall_seconds": 14.832348700030707,
+          "available_ram_before_bytes": 2231951360,
+          "estimated_cost": 0,
+          "actual_cost": 0,
+          "cost_currency": null,
+          "cost_scope": "provider_fee_only; electricity excluded",
+          "gpu_used": false,
+          "cache_hit": false,
+          "audio_seconds": 9.29,
+          "rtf": 1.142728019370903,
+          "total_wall_seconds": 18.844837700016797
+        }
+      }
+    },
+    {
+      "voice": {
+        "name": "Trúc Ly",
+        "gender": "female",
+        "upstream_description": "Nữ · Bắc · Phong cách tự nhiên",
+        "id": "nano-truc-ly",
+        "voice_quality_approval": "PENDING_OWNER_REVIEW",
+        "style_provenance": "upstream label, not a listening assessment"
+      },
+      "job": {
+        "job_id": "6cb1abc36f3a489bb24d12e753d8e3d0",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\6cb1abc36f3a489bb24d12e753d8e3d0\\narration.wav",
+        "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\6cb1abc36f3a489bb24d12e753d8e3d0\\manifest.json",
+        "quality": {
+          "duration_seconds": 9.71,
+          "sample_rate": 24000,
+          "peak": 1.0,
+          "rms": 0.13674933714687248,
+          "clipped_fraction": 7.294884998283556e-05,
+          "findings": [],
+          "review_status": "human_review_required",
+          "checks_run": [
+            "wav_structure",
+            "peak",
+            "rms",
+            "clipped_fraction"
+          ],
+          "content_verified": false,
+          "asr_performed": false,
+          "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+        },
+        "metrics": {
+          "engine": "vieneu-nano",
+          "inference_seconds": 9.203709800029173,
+          "load_seconds": 1.8939468999160454,
+          "runtime_version": "3.8.5",
+          "sample_rate": 24000,
+          "device": "cpu",
+          "onnx_threads": 2,
+          "worker_os_peak_rss_bytes": 441298944,
+          "peak_worker_rss_bytes": 458354688,
+          "worker_wall_seconds": 12.051467700046487,
+          "provider": "local",
+          "generation_wall_seconds": 12.678405999904498,
+          "available_ram_before_bytes": 2157174784,
+          "estimated_cost": 0,
+          "actual_cost": 0,
+          "cost_currency": null,
+          "cost_scope": "provider_fee_only; electricity excluded",
+          "gpu_used": false,
+          "cache_hit": false,
+          "audio_seconds": 9.71,
+          "rtf": 0.9478588877475976,
+          "total_wall_seconds": 16.439866100088693
+        }
+      }
+    },
+    {
+      "voice": {
+        "name": "Ái Hân",
+        "gender": "female",
+        "upstream_description": "Nữ · Nam · Phong cách tin tức",
+        "id": "nano-ai-han",
+        "voice_quality_approval": "PENDING_OWNER_REVIEW",
+        "style_provenance": "upstream label, not a listening assessment"
+      },
+      "job": {
+        "job_id": "8e5d16a80ad548eb82297e745a553f77",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\8e5d16a80ad548eb82297e745a553f77\\narration.wav",
+        "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\8e5d16a80ad548eb82297e745a553f77\\manifest.json",
+        "quality": {
+          "duration_seconds": 10.32,
+          "sample_rate": 24000,
+          "peak": 0.999969482421875,
+          "rms": 0.12518907746194471,
+          "clipped_fraction": 2.4224806201550387e-05,
+          "findings": [],
+          "review_status": "human_review_required",
+          "checks_run": [
+            "wav_structure",
+            "peak",
+            "rms",
+            "clipped_fraction"
+          ],
+          "content_verified": false,
+          "asr_performed": false,
+          "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+        },
+        "metrics": {
+          "engine": "vieneu-nano",
+          "inference_seconds": 9.065974200027995,
+          "load_seconds": 1.7677500999998301,
+          "runtime_version": "3.8.5",
+          "sample_rate": 24000,
+          "device": "cpu",
+          "onnx_threads": 2,
+          "worker_os_peak_rss_bytes": 440868864,
+          "peak_worker_rss_bytes": 457891840,
+          "worker_wall_seconds": 11.833649599924684,
+          "provider": "local",
+          "generation_wall_seconds": 12.503121500019915,
+          "available_ram_before_bytes": 2209263616,
+          "estimated_cost": 0,
+          "actual_cost": 0,
+          "cost_currency": null,
+          "cost_scope": "provider_fee_only; electricity excluded",
+          "gpu_used": false,
+          "cache_hit": false,
+          "audio_seconds": 10.32,
+          "rtf": 0.8784858720957359,
+          "total_wall_seconds": 16.20600370003376
+        }
+      }
+    },
+    {
+      "voice": {
+        "name": "Xuân Tiên",
+        "gender": "female",
+        "upstream_description": "Nữ · Bắc · Phong cách tin tức",
+        "id": "nano-xuan-tien",
+        "voice_quality_approval": "PENDING_OWNER_REVIEW",
+        "style_provenance": "upstream label, not a listening assessment"
+      },
+      "job": {
+        "job_id": "f6ac16fe4896456fab9e212448f0cd70",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\f6ac16fe4896456fab9e212448f0cd70\\narration.wav",
+        "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\f6ac16fe4896456fab9e212448f0cd70\\manifest.json",
+        "quality": {
+          "duration_seconds": 8.462,
+          "sample_rate": 24000,
+          "peak": 0.74908447265625,
+          "rms": 0.12083139999393727,
+          "clipped_fraction": 0.0,
+          "findings": [],
+          "review_status": "human_review_required",
+          "checks_run": [
+            "wav_structure",
+            "peak",
+            "rms",
+            "clipped_fraction"
+          ],
+          "content_verified": false,
+          "asr_performed": false,
+          "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+        },
+        "metrics": {
+          "engine": "vieneu-nano",
+          "inference_seconds": 6.649194600060582,
+          "load_seconds": 1.606639300007373,
+          "runtime_version": "3.8.5",
+          "sample_rate": 24000,
+          "device": "cpu",
+          "onnx_threads": 2,
+          "worker_os_peak_rss_bytes": 434479104,
+          "peak_worker_rss_bytes": 453992448,
+          "worker_wall_seconds": 8.935268500004895,
+          "provider": "local",
+          "generation_wall_seconds": 9.348783300025389,
+          "available_ram_before_bytes": 2172162048,
+          "estimated_cost": 0,
+          "actual_cost": 0,
+          "cost_currency": null,
+          "cost_scope": "provider_fee_only; electricity excluded",
+          "gpu_used": false,
+          "cache_hit": false,
+          "audio_seconds": 8.462,
+          "rtf": 0.7857710470409575,
+          "total_wall_seconds": 12.106421999982558
+        }
+      }
+    }
+  ]
+}

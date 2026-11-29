@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "recorded_at_utc": "2026-11-28T14:43:02Z",
+  "repeat_bootstrap": [
+    {
+      "iteration": 1,
+      "exit_code": 0,
+      "output": "app: READY; exact locked versions already installed; skipping installer.\nvieneu: READY; exact locked versions already installed; skipping installer.\npiper: READY; exact locked versions already installed; skipping installer.\n{\n  \"database\": \"E:\\\\AI-Content-Studio\\\\AI-Assets\\\\voice-studio\\\\state\\\\registry.sqlite3\",\n  \"voices\": 38,\n  \"recovery\": []\n}\n{\n  \"model_directory\": \"E:\\\\AI-Content-Studio\\\\AI-Assets\\\\voice-studio\\\\models\\\\vieneu-nano\\\\aba295eb96a6fa6003ebe417cc1f2802a7adc1dc\"\n}\n"
+    },
+    {
+      "iteration": 2,
+      "exit_code": 0,
+      "output": "app: READY; exact locked versions already installed; skipping installer.\nvieneu: READY; exact locked versions already installed; skipping installer.\npiper: READY; exact locked versions already installed; skipping installer.\n{\n  \"database\": \"E:\\\\AI-Content-Studio\\\\AI-Assets\\\\voice-studio\\\\state\\\\registry.sqlite3\",\n  \"voices\": 38,\n  \"recovery\": []\n}\n{\n  \"model_directory\": \"E:\\\\AI-Content-Studio\\\\AI-Assets\\\\voice-studio\\\\models\\\\vieneu-nano\\\\aba295eb96a6fa6003ebe417cc1f2802a7adc1dc\"\n}\n"
+    }
+  ],
+  "verified_model_files_unchanged": 21,
+  "no_network_on_valid_install": true,
+  "existing_audio_sha_and_mtime_preserved": 19,
+  "storage": {
+    "assets_logical_bytes": 3799065512,
+    "free_bytes": 33983049728,
+    "planned_bytes": 0,
+    "phase2_growth_bytes": 1016752673,
+    "phase2_limit_bytes": 5368709120
+  },
+  "engine_states": {
+    "vieneu-nano": {
+      "id": "vieneu-nano",
+      "revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+      "status": "READY",
+      "files": [
+        {
+          "name": "README.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec_decoder.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "config.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "constants.npz",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "duration_predictor.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "text_encoder.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "vector_estimator.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false,
+      "engine_status": "READY",
+      "smoke_job": "54a47874c8a54c3cacc8c1fb2b89419b"
+    },
+    "vieneu-turbo-fp32": {
+      "id": "vieneu-turbo-fp32",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "status": "READY",
+      "files": [
+        {
+          "name": "graphs/config.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/tokenizer.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_acoustic_cached.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_backbone_shared.data",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_decode_step.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_prefill.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_v3_heads.npz",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec/moss_audio_tokenizer_decode_full.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec/moss_audio_tokenizer_decode_shared.data",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "TURBO_MODEL_CARD.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "CODEC_MODEL_CARD.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false,
+      "engine_status": "READY",
+      "smoke_job": "7d566b5ef0f148d1b489461b9a6563d2"
+    },
+    "piper-vais1000-medium": {
+      "id": "piper-vais1000-medium",
+      "revision": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+      "status": "READY",
+      "files": [
+        {
+          "name": "vi_VN-vais1000-medium.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "vi_VN-vais1000-medium.onnx.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "MODEL_CARD",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false,
+      "engine_status": "READY",
+      "smoke_job": "28fcfe35235d4928aa015809036fda6a"
+    }
+  },
+  "git_status": "?? .env.example\n?? .gitignore\n?? .python-version\n?? .vscode/\n?? AGENTS.md\n?? README.md\n?? config/\n?? docs/\n?? examples/\n?? pyproject.toml\n?? scripts/\n?? src/\n?? tests/\n",
+  "forbidden_source_artifacts": [],
+  "no_push_or_merge": true,
+  "storage_recorded_at_utc": "2026-11-28T14:44:56Z"
+}

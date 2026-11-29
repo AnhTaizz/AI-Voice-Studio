@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "vieneu-nano",
+  "source": "pnnbao-ump/VieNeu-TTS-v3-Nano",
+  "revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+  "runtime_version": "3.8.5",
+  "weights_license": "Apache-2.0",
+  "reviewed_on": "2026-11-28",
+  "presets_sha256": "2ca4cbf475409e61fda662fbd3fb3a3ac3e980bbc3925fedb4d1199c4ccac3e7",
+  "sdk_wheel_sha256": "fde6af5d77dac5f5ca5156741e0584fd33ef1c3703d0e9efff46352c4416b75f",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 15403,
+      "sha256": "b384262645214848872036daae39265a268b86c4403f44d6ff4caddf5a183df1"
+    },
+    {
+      "name": "codec_decoder.onnx",
+      "bytes": 99319941,
+      "sha256": "b0ab15e7828a39d53679e25b1ba4ba415a61311307202a6323130b9e1cc3029d"
+    },
+    {
+      "name": "config.json",
+      "bytes": 2927,
+      "sha256": "3762f1716fd8d7a1451ddf2e051c03b0a341e8adda4f1dbd0db0ae9777514e56"
+    },
+    {
+      "name": "constants.npz",
+      "bytes": 53448,
+      "sha256": "7c011938effe41687a9af85107a31a040dfcf0fb3d0f048ec10f4fb65c1a8829"
+    },
+    {
+      "name": "duration_predictor.onnx",
+      "bytes": 727809,
+      "sha256": "20fd7fa60006d0a48ee82e0451b3f920d2052588c083c756cce669f3947c0a68"
+    },
+    {
+      "name": "text_encoder.onnx",
+      "bytes": 26519943,
+      "sha256": "204f02cccae1f16ccb2d3840f05721a37fe250b82cbd456337a0ccb49615e4bf"
+    },
+    {
+      "name": "vector_estimator.onnx",
+      "bytes": 155132418,
+      "sha256": "c6c1d4398ca35d3ad1bd3f0459413d1b975d09e7f2f3a2b4493a7b92bbf6ce93"
+    }
+  ],
+  "voices": [
+    {
+      "id": "nano-adam",
+      "name": "Adam",
+      "style": "natural"
+    },
+    {
+      "id": "nano-ai-han",
+      "name": "Ái Hân",
+      "style": "news"
+    },
+    {
+      "id": "nano-my-duyen",
+      "name": "Mỹ Duyên",
+      "style": "storytelling"
+    },
+    {
+      "id": "nano-duc-tri",
+      "name": "Đức Trí",
+      "style": "storytelling"
+    },
+    {
+      "id": "nano-huu-quan",
+      "name": "Hữu Quân",
+      "style": "news"
+    },
+    {
+      "id": "nano-xuan-tien",
+      "name": "Xuân Tiên",
+      "style": "news"
+    },
+    {
+      "id": "nano-mai-anh",
+      "name": "Mai Anh",
+      "style": "news"
+    },
+    {
+      "id": "nano-truc-ly",
+      "name": "Trúc Ly",
+      "style": "natural"
+    },
+    {
+      "id": "nano-anh-khoi",
+      "name": "Anh Khôi",
+      "style": "storytelling"
+    },
+    {
+      "id": "nano-minh-quan",
+      "name": "Minh Quân",
+      "style": "natural"
+    },
+    {
+      "id": "nano-manh-dung",
+      "name": "Mạnh Dũng",
+      "style": "natural"
+    }
+  ]
+}

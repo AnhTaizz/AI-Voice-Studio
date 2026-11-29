@@ -1,0 +1,432 @@
+{
+  "vieneu-turbo-fp32": {
+    "available_ram_before_bytes": 1661050880,
+    "total_ram_bytes": 16866684928,
+    "resource_check": {
+      "assets_logical_bytes": 3596622829,
+      "free_bytes": 34192007168,
+      "planned_bytes": 67108864,
+      "phase2_growth_bytes": 814309990,
+      "phase2_limit_bytes": 5368709120
+    },
+    "discovery": {
+      "runtime_version": "3.8.5",
+      "presets_sha256": "e1f13cd2c2e0d29fdab5e15bfd7a30f3d7b768e6132bb43dd2b853f8efefdce9",
+      "default_voice": "Hải Đăng",
+      "presets": [
+        {
+          "name": "Adam bựa",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách tự nhiên",
+          "id": "turbo-adam-bua",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Trúc Ly",
+          "gender": "female",
+          "upstream_description": "Nữ · Bắc · Phong cách tự nhiên",
+          "id": "turbo-truc-ly",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Thiện Minh",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách kể chuyện",
+          "id": "turbo-thien-minh",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Mai Anh",
+          "gender": "female",
+          "upstream_description": "Nữ · Bắc · Phong cách tin tức",
+          "id": "turbo-mai-anh",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Hải Đăng",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách tự nhiên",
+          "id": "turbo-hai-dang",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Thùy Dung",
+          "gender": "female",
+          "upstream_description": "Nữ · Nam · Phong cách tin tức",
+          "id": "turbo-thuy-dung",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Thiền Tâm Đức",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách kể chuyện",
+          "id": "turbo-thien-tam-duc",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Ngọc Huyền",
+          "gender": "female",
+          "upstream_description": "Nữ · Bắc · Giọng đọc tự nhiên",
+          "id": "turbo-ngoc-huyen",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Quang Sơn",
+          "gender": "male",
+          "upstream_description": "Nam · Trung · Phong cách tự nhiên",
+          "id": "turbo-quang-son",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Ngọc Trân",
+          "gender": "female",
+          "upstream_description": "Nữ · Trung · Phong cách tự nhiên",
+          "id": "turbo-ngoc-tran",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Minh Đức",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách tin tức",
+          "id": "turbo-minh-duc",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Phạm Tuyên",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách tự nhiên",
+          "id": "turbo-pham-tuyen",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Thái Sơn",
+          "gender": "male",
+          "upstream_description": "Nam · Nam · Phong cách kể chuyện",
+          "id": "turbo-thai-son",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Xuân Vĩnh",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách tự nhiên",
+          "id": "turbo-xuan-vinh",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Thanh Bình",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách kể chuyện",
+          "id": "turbo-thanh-binh",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Ngọc Linh",
+          "gender": "female",
+          "upstream_description": "Nữ · Bắc · Phong cách kể chuyện",
+          "id": "turbo-ngoc-linh",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Đoan Trang",
+          "gender": "female",
+          "upstream_description": "Nữ · Bắc · Phong cách tự nhiên",
+          "id": "turbo-doan-trang",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Thục Đoan",
+          "gender": "female",
+          "upstream_description": "Nữ · Nam · Phong cách kể chuyện",
+          "id": "turbo-thuc-doan",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Minh Triết",
+          "gender": "male",
+          "upstream_description": "Nam · Nam · Phong cách tin tức",
+          "id": "turbo-minh-triet",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Mỹ Duyên",
+          "gender": "female",
+          "upstream_description": "Nữ · Nam · Phong cách đọc truyện",
+          "id": "turbo-my-duyen",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Quỳnh Anh",
+          "gender": "female",
+          "upstream_description": "Nữ · Bắc · Phong cách đọc truyện",
+          "id": "turbo-quynh-anh",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Đức Trí",
+          "gender": "male",
+          "upstream_description": "Nam · Nam · Phong cách đọc truyện",
+          "id": "turbo-duc-tri",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Kim Thanh",
+          "gender": "female",
+          "upstream_description": "Nữ · Nam · Phong cách đọc truyện",
+          "id": "turbo-kim-thanh",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Adam",
+          "gender": "male",
+          "upstream_description": "Nam · Nam · Giọng đọc tự nhiên",
+          "id": "turbo-adam",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        },
+        {
+          "name": "Quốc Tuấn",
+          "gender": "male",
+          "upstream_description": "Nam · Bắc · Phong cách tự nhiên",
+          "id": "turbo-quoc-tuan",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        }
+      ],
+      "peak_worker_rss_bytes": 44445696,
+      "worker_wall_seconds": 1.233741300064139,
+      "voice_quality_approval": "PENDING_OWNER_REVIEW"
+    },
+    "status": "BLOCKED_OR_FAILED",
+    "error": "ResourceLimitError('Insufficient available RAM: 1502 MiB available, 2048 MiB required; guard unchanged')",
+    "resource_snapshot": {
+      "available_ram_bytes": 1574674432,
+      "required_ram_bytes": 2147483648,
+      "reason": "available_ram_below_engine_manifest_minimum"
+    },
+    "engine_state": {
+      "id": "vieneu-turbo-fp32",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "status": "READY",
+      "files": [
+        {
+          "name": "graphs/config.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/tokenizer.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_acoustic_cached.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_backbone_shared.data",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_decode_step.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_prefill.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_v3_heads.npz",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec/moss_audio_tokenizer_decode_full.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec/moss_audio_tokenizer_decode_shared.data",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "TURBO_MODEL_CARD.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "CODEC_MODEL_CARD.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false,
+      "engine_status": "VERIFIED_NEEDS_SMOKE"
+    },
+    "available_ram_after_bytes": 1547214848
+  },
+  "piper-vais1000-medium": {
+    "available_ram_before_bytes": 1546903552,
+    "total_ram_bytes": 16866684928,
+    "resource_check": {
+      "assets_logical_bytes": 3596780430,
+      "free_bytes": 34191822848,
+      "planned_bytes": 67108864,
+      "phase2_growth_bytes": 814467591,
+      "phase2_limit_bytes": 5368709120
+    },
+    "discovery": {
+      "runtime_version": "1.8.0",
+      "speakers": {
+        "speaker_0": 0
+      },
+      "sample_rate": 22050,
+      "peak_worker_rss_bytes": 44257280,
+      "worker_wall_seconds": 1.0610345000168309,
+      "presets": [
+        {
+          "name": "VAIS1000 · speaker 0",
+          "gender": "unknown",
+          "upstream_description": "Single speaker; no inferred gender/style",
+          "id": "piper-vais1000-0",
+          "voice_quality_approval": "PENDING_OWNER_REVIEW",
+          "style_provenance": "upstream label, not a listening assessment"
+        }
+      ],
+      "voice_quality_approval": "PENDING_OWNER_REVIEW"
+    },
+    "result": {
+      "job_id": "6a94388775e241cd91c412b774d68ca5",
+      "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\6a94388775e241cd91c412b774d68ca5\\narration.wav",
+      "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\6a94388775e241cd91c412b774d68ca5\\manifest.json",
+      "quality": {
+        "duration_seconds": 7.163356009070295,
+        "sample_rate": 22050,
+        "peak": 0.999969482421875,
+        "rms": 0.16452188729836012,
+        "clipped_fraction": 1.8993111831442465e-05,
+        "findings": [],
+        "review_status": "human_review_required",
+        "checks_run": [
+          "wav_structure",
+          "peak",
+          "rms",
+          "clipped_fraction"
+        ],
+        "content_verified": false,
+        "asr_performed": false,
+        "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+      },
+      "metrics": {
+        "engine": "piper",
+        "load_seconds": 0.8990911000873893,
+        "inference_seconds": 1.151325200102292,
+        "runtime_version": "1.8.0",
+        "sample_rate": 22050,
+        "device": "cpu",
+        "onnx_threads": 2,
+        "worker_os_peak_rss_bytes": 202809344,
+        "applied_parameters": {
+          "speed": 1.0
+        },
+        "sdk_transforms": {
+          "length_scale": 1.0,
+          "speaker_id": 0
+        },
+        "model_vram_mib": 0,
+        "backend": "onnx-cpu",
+        "peak_worker_rss_bytes": 221683712,
+        "worker_wall_seconds": 9.550992699922062,
+        "runtime_fingerprint": "c65051f89721abeee42cef201f223573f49a6362ea30325f55d2fb02c57610b4",
+        "engine_configuration": {
+          "model_file": "vi_VN-vais1000-medium.onnx",
+          "config_file": "vi_VN-vais1000-medium.onnx.json",
+          "backend": "onnx-cpu",
+          "adapter_version": "phase2-1",
+          "speed_transform": "length_scale=1/speed",
+          "default_noise_settings": {
+            "noise_scale": 0.5,
+            "length_scale": 1.0,
+            "noise_w": 0.333
+          }
+        },
+        "provider": "local",
+        "generation_wall_seconds": 9.684556599939242,
+        "available_ram_before_bytes": 1810493440,
+        "estimated_cost": 0,
+        "actual_cost": 0,
+        "cost_currency": null,
+        "cost_scope": "provider_fee_only; electricity excluded",
+        "gpu_used": false,
+        "cache_hit": false,
+        "audio_seconds": 7.163356009070295,
+        "rtf": 0.16072427485727017,
+        "total_wall_seconds": 12.906568599981256
+      },
+      "preview_reused": false,
+      "applied_parameters": {
+        "speed": 1.0
+      }
+    },
+    "wall_seconds": 20.68301560007967,
+    "status": "PASS",
+    "engine_state": {
+      "id": "piper-vais1000-medium",
+      "revision": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+      "status": "READY",
+      "files": [
+        {
+          "name": "vi_VN-vais1000-medium.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "vi_VN-vais1000-medium.onnx.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "MODEL_CARD",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false,
+      "engine_status": "READY",
+      "smoke_job": "6a94388775e241cd91c412b774d68ca5"
+    },
+    "available_ram_after_bytes": 2035064832
+  },
+  "gpu_context": "name, memory.total [MiB], memory.used [MiB]\nNVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 0 MiB"
+}

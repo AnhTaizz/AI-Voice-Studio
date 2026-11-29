@@ -1,0 +1,23 @@
+{
+  "client_date": "2026-11-28",
+  "timezone": "Asia/Bangkok",
+  "os": "Windows-11-10.0.26200-SP0",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "ram_total_bytes": 16866684928,
+  "ram_available_bytes": 1914171392,
+  "gpu_query": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 610.78",
+  "disk_E_total_bytes": 178256867328,
+  "disk_E_free_bytes": 35689168896,
+  "initial_E_free_bytes": 37619445760,
+  "assets_logical_bytes": 1858006519,
+  "app_python": "3.11.9",
+  "default_python": "3.14.2",
+  "uv": "0.13.10",
+  "vscode": {
+    "path": "E:/Microsoft VS Code/Code.exe",
+    "version": "1.148.0"
+  },
+  "ffmpeg_on_path": false,
+  "new_resource_cap_bytes": 26843545600,
+  "free_reserve_bytes": 10737418240
+}

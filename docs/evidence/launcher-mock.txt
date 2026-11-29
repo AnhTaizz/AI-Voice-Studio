@@ -1,0 +1,46 @@
+COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File E:\AI-Content-Studio\AI-Voice-Studio\scripts\Invoke-Studio.ps1 generate --text-file examples/vietnamese.txt --voice mock-tone
+
+{
+  "job_id": "e5eb561bfb85456cb6f07c02647fbf06",
+  "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\e5eb561bfb85456cb6f07c02647fbf06\\narration.wav",
+  "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\e5eb561bfb85456cb6f07c02647fbf06\\manifest.json",
+  "quality": {
+    "duration_seconds": 0.5,
+    "sample_rate": 24000,
+    "peak": 0.1220703125,
+    "rms": 0.08630428019151082,
+    "clipped_fraction": 0.0,
+    "findings": [],
+    "review_status": "human_review_required",
+    "checks_run": [
+      "wav_structure",
+      "peak",
+      "rms",
+      "clipped_fraction"
+    ],
+    "content_verified": false,
+    "asr_performed": false,
+    "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+  },
+  "metrics": {
+    "engine": "mock",
+    "synthetic_test_tone": true,
+    "inference_seconds": 0.0,
+    "load_seconds": 0.0,
+    "peak_worker_rss_bytes": null,
+    "provider": "local",
+    "generation_wall_seconds": 0.01000700006261468,
+    "available_ram_before_bytes": 1296273408,
+    "estimated_cost": 0,
+    "actual_cost": 0,
+    "cost_currency": null,
+    "cost_scope": "provider_fee_only; electricity excluded",
+    "gpu_used": false,
+    "cache_hit": false,
+    "audio_seconds": 0.5,
+    "rtf": 0.0,
+    "total_wall_seconds": 0.266151100047864
+  }
+}
+
+EXIT_CODE: 0

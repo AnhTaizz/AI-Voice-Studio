@@ -1,0 +1,44 @@
+{
+  "piper-tts": {
+    "version": "1.8.0",
+    "filename": "piper_tts-1.8.0-cp39-abi3-win_amd64.whl",
+    "sha256": "5da9bfdb05dfe15da3536859d422e605483ffa6d2b3ec2c5b9593bae6b5aa6a4",
+    "source": "https://files.pythonhosted.org/packages/12/9c/c736d1961cf9ce0655278731b9430df41892ca2ded7b09dabcb340612158/piper_tts-1.8.0-cp39-abi3-win_amd64.whl"
+  },
+  "pathvalidate": {
+    "version": "3.3.1",
+    "filename": "pathvalidate-3.3.1-py3-none-any.whl",
+    "sha256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f",
+    "source": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl"
+  },
+  "onnxruntime": {
+    "version": "1.32.0",
+    "filename": "onnxruntime-1.32.0-cp311-cp311-win_amd64.whl",
+    "sha256": "d7e0c45cc5f456ad7805e6dd256a7662736cda9c2fd17becae194eb3c2f6df72",
+    "origin": "existing official PyPI pip cache; no network download"
+  },
+  "protobuf": {
+    "version": "7.36.2",
+    "filename": "protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+    "sha256": "a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353",
+    "origin": "existing official PyPI pip cache; no network download"
+  },
+  "packaging": {
+    "version": "26.4",
+    "filename": "packaging-26.4-py3-none-any.whl",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "origin": "existing official PyPI pip cache; no network download"
+  },
+  "numpy": {
+    "version": "2.4.6",
+    "filename": "numpy-2.4.6-cp311-cp311-win_amd64.whl",
+    "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+    "origin": "existing official PyPI pip cache; no network download"
+  },
+  "flatbuffers": {
+    "version": "25.12.19",
+    "filename": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+    "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+    "origin": "existing official PyPI pip cache; no network download"
+  }
+}

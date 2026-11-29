@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "selection_provenance": "Explicit Phase 2 engineering configuration, not an Owner quality ranking",
+  "maximum_voices": 5,
+  "voice_ids": ["nano-my-duyen","nano-truc-ly","turbo-truc-ly","turbo-my-duyen","piper-vais1000-0"],
+  "corpus": "comparison-corpus.json",
+  "policy": "At most 5 configured voices over 8 cases; keep blocked results, never substitute another voice or engine"
+}

@@ -1,0 +1,18 @@
+{
+  "duration_seconds": 8.11,
+  "sample_rate": 24000,
+  "peak": 0.9072265625,
+  "rms": 0.13048516995620596,
+  "clipped_fraction": 0.0,
+  "findings": [],
+  "review_status": "human_review_required",
+  "checks_run": [
+    "wav_structure",
+    "peak",
+    "rms",
+    "clipped_fraction"
+  ],
+  "content_verified": false,
+  "asr_performed": false,
+  "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+}

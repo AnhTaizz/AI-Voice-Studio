@@ -1,0 +1,6 @@
+.env
+.env.private
+models/test.onnx
+outputs/test.wav
+envs/app/pyvenv.cfg
+id_rsa.pem

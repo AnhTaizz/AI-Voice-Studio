@@ -1,0 +1,308 @@
+{
+  "report": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\benchmark.json",
+  "engineering_status": "PASS",
+  "voice_quality_approval": "PENDING_OWNER_REVIEW",
+  "scope": "one short diagnostic, not 30-60 minute production validation",
+  "cold_definition": "fresh subprocess; OS disk cache was not flushed",
+  "errors": [],
+  "fresh_worker_production_runs": [
+    {
+      "job_id": "6c0adc82b27a473bb984e3fed7aee9bd",
+      "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\6c0adc82b27a473bb984e3fed7aee9bd\\narration.wav",
+      "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\6c0adc82b27a473bb984e3fed7aee9bd\\manifest.json",
+      "quality": {
+        "duration_seconds": 8.11,
+        "sample_rate": 24000,
+        "peak": 0.9072265625,
+        "rms": 0.13048516995620596,
+        "clipped_fraction": 0.0,
+        "findings": [],
+        "review_status": "human_review_required",
+        "checks_run": [
+          "wav_structure",
+          "peak",
+          "rms",
+          "clipped_fraction"
+        ],
+        "content_verified": false,
+        "asr_performed": false,
+        "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+      },
+      "metrics": {
+        "engine": "vieneu-nano",
+        "inference_seconds": 14.887553399894387,
+        "load_seconds": 3.028078000061214,
+        "runtime_version": "3.8.5",
+        "sample_rate": 24000,
+        "device": "cpu",
+        "onnx_threads": 2,
+        "worker_os_peak_rss_bytes": 439525376,
+        "peak_worker_rss_bytes": 459001856,
+        "worker_wall_seconds": 21.967170800082386,
+        "provider": "local",
+        "generation_wall_seconds": 22.587335200048983,
+        "available_ram_before_bytes": 1464471552,
+        "estimated_cost": 0,
+        "actual_cost": 0,
+        "cost_currency": null,
+        "cost_scope": "provider_fee_only; electricity excluded",
+        "gpu_used": false,
+        "cache_hit": false,
+        "audio_seconds": 8.11,
+        "rtf": 1.8357032552274215,
+        "total_wall_seconds": 32.05640170001425
+      }
+    },
+    {
+      "job_id": "b15baf1462d746b2ad3ab39af6b53046",
+      "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\b15baf1462d746b2ad3ab39af6b53046\\narration.wav",
+      "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\b15baf1462d746b2ad3ab39af6b53046\\manifest.json",
+      "quality": {
+        "duration_seconds": 8.11,
+        "sample_rate": 24000,
+        "peak": 0.9072265625,
+        "rms": 0.13048516995620596,
+        "clipped_fraction": 0.0,
+        "findings": [],
+        "review_status": "human_review_required",
+        "checks_run": [
+          "wav_structure",
+          "peak",
+          "rms",
+          "clipped_fraction"
+        ],
+        "content_verified": false,
+        "asr_performed": false,
+        "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+      },
+      "metrics": {
+        "engine": "vieneu-nano",
+        "inference_seconds": 11.658769999979995,
+        "load_seconds": 15.230071400059387,
+        "runtime_version": "3.8.5",
+        "sample_rate": 24000,
+        "device": "cpu",
+        "onnx_threads": 2,
+        "worker_os_peak_rss_bytes": 439152640,
+        "peak_worker_rss_bytes": 458493952,
+        "worker_wall_seconds": 28.57531490002293,
+        "provider": "local",
+        "generation_wall_seconds": 29.533059799927287,
+        "available_ram_before_bytes": 1543905280,
+        "estimated_cost": 0,
+        "actual_cost": 0,
+        "cost_currency": null,
+        "cost_scope": "provider_fee_only; electricity excluded",
+        "gpu_used": false,
+        "cache_hit": false,
+        "audio_seconds": 8.11,
+        "rtf": 1.437579531440197,
+        "total_wall_seconds": 32.19131539994851
+      }
+    },
+    {
+      "job_id": "892a900524414419a427d15f434cbe0d",
+      "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\892a900524414419a427d15f434cbe0d\\narration.wav",
+      "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\892a900524414419a427d15f434cbe0d\\manifest.json",
+      "quality": {
+        "duration_seconds": 8.11,
+        "sample_rate": 24000,
+        "peak": 0.9072265625,
+        "rms": 0.13048516995620596,
+        "clipped_fraction": 0.0,
+        "findings": [],
+        "review_status": "human_review_required",
+        "checks_run": [
+          "wav_structure",
+          "peak",
+          "rms",
+          "clipped_fraction"
+        ],
+        "content_verified": false,
+        "asr_performed": false,
+        "limits": "No word omissions, repetition, order, timbre, cut-off or loudness consistency check yet"
+      },
+      "metrics": {
+        "engine": "vieneu-nano",
+        "inference_seconds": 21.32900389994029,
+        "load_seconds": 1.9751554999966174,
+        "runtime_version": "3.8.5",
+        "sample_rate": 24000,
+        "device": "cpu",
+        "onnx_threads": 2,
+        "worker_os_peak_rss_bytes": 439861248,
+        "peak_worker_rss_bytes": 459296768,
+        "worker_wall_seconds": 24.126670399913564,
+        "provider": "local",
+        "generation_wall_seconds": 25.03955769992899,
+        "available_ram_before_bytes": 1553453056,
+        "estimated_cost": 0,
+        "actual_cost": 0,
+        "cost_currency": null,
+        "cost_scope": "provider_fee_only; electricity excluded",
+        "gpu_used": false,
+        "cache_hit": false,
+        "audio_seconds": 8.11,
+        "rtf": 2.62996348951175,
+        "total_wall_seconds": 27.63959789997898
+      }
+    }
+  ],
+  "session": {
+    "load_seconds": 1.772115399944596,
+    "items": [
+      {
+        "id": "warmup",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\warmup.wav",
+        "inference_seconds": 9.554974999977276,
+        "audio_seconds": 8.11,
+        "rtf": 1.1781720098615631,
+        "worker_os_peak_rss_bytes_so_far": 439418880
+      },
+      {
+        "id": "warm-1",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\warm-1.wav",
+        "inference_seconds": 9.814145900076255,
+        "audio_seconds": 8.11,
+        "rtf": 1.2101289642510797,
+        "worker_os_peak_rss_bytes_so_far": 446050304
+      },
+      {
+        "id": "warm-2",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\warm-2.wav",
+        "inference_seconds": 9.309772899956442,
+        "audio_seconds": 8.11,
+        "rtf": 1.1479374722511027,
+        "worker_os_peak_rss_bytes_so_far": 446590976
+      },
+      {
+        "id": "long-0000",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0000.wav",
+        "inference_seconds": 8.805191999999806,
+        "audio_seconds": 7.67,
+        "rtf": 1.1480041720990621,
+        "worker_os_peak_rss_bytes_so_far": 455892992
+      },
+      {
+        "id": "long-0001",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0001.wav",
+        "inference_seconds": 8.975300899939612,
+        "audio_seconds": 7.64,
+        "rtf": 1.1747776047041376,
+        "worker_os_peak_rss_bytes_so_far": 456974336
+      },
+      {
+        "id": "long-0002",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0002.wav",
+        "inference_seconds": 8.084399799932726,
+        "audio_seconds": 7.34,
+        "rtf": 1.1014168664758481,
+        "worker_os_peak_rss_bytes_so_far": 458276864
+      },
+      {
+        "id": "long-0003",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0003.wav",
+        "inference_seconds": 8.031189800007269,
+        "audio_seconds": 7.25,
+        "rtf": 1.107750317242382,
+        "worker_os_peak_rss_bytes_so_far": 458612736
+      },
+      {
+        "id": "long-0004",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0004.wav",
+        "inference_seconds": 8.371869100024924,
+        "audio_seconds": 7.51,
+        "rtf": 1.1147628628528528,
+        "worker_os_peak_rss_bytes_so_far": 458805248
+      },
+      {
+        "id": "long-0005",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0005.wav",
+        "inference_seconds": 8.400724700069986,
+        "audio_seconds": 7.246,
+        "rtf": 1.159360295345016,
+        "worker_os_peak_rss_bytes_so_far": 458977280
+      },
+      {
+        "id": "long-0006",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0006.wav",
+        "inference_seconds": 8.647457499988377,
+        "audio_seconds": 7.67,
+        "rtf": 1.1274390482383803,
+        "worker_os_peak_rss_bytes_so_far": 463228928
+      },
+      {
+        "id": "long-0007",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0007.wav",
+        "inference_seconds": 8.908178600016981,
+        "audio_seconds": 8.34,
+        "rtf": 1.0681269304576717,
+        "worker_os_peak_rss_bytes_so_far": 467079168
+      },
+      {
+        "id": "long-0008",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0008.wav",
+        "inference_seconds": 8.36394890001975,
+        "audio_seconds": 7.6,
+        "rtf": 1.1005195921078619,
+        "worker_os_peak_rss_bytes_so_far": 467746816
+      },
+      {
+        "id": "long-0009",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\long-0009.wav",
+        "inference_seconds": 4.09729399997741,
+        "audio_seconds": 3.66,
+        "rtf": 1.1194792349665055,
+        "worker_os_peak_rss_bytes_so_far": 467746816
+      }
+    ],
+    "complete": true,
+    "engine_preset_names": [
+      "Adam",
+      "Ái Hân",
+      "Mỹ Duyên",
+      "Đức Trí",
+      "Hữu Quân",
+      "Xuân Tiên",
+      "Mai Anh",
+      "Trúc Ly",
+      "Anh Khôi",
+      "Minh Quân",
+      "Mạnh Dũng"
+    ],
+    "worker_os_peak_rss_bytes": 467746816,
+    "peak_worker_rss_bytes": 487186432,
+    "worker_wall_seconds": 112.60883739998098
+  },
+  "available_ram_before_session_bytes": 1147240448,
+  "warm_runs": [
+    {
+      "id": "warm-1",
+      "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\warm-1.wav",
+      "inference_seconds": 9.814145900076255,
+      "audio_seconds": 8.11,
+      "rtf": 1.2101289642510797,
+      "worker_os_peak_rss_bytes_so_far": 446050304
+    },
+    {
+      "id": "warm-2",
+      "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\warm-2.wav",
+      "inference_seconds": 9.309772899956442,
+      "audio_seconds": 8.11,
+      "rtf": 1.1479374722511027,
+      "worker_os_peak_rss_bytes_so_far": 446590976
+    }
+  ],
+  "long_script": {
+    "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\benchmark\\bf3b7b7e318143629359d0c786551041\\narration.wav",
+    "segments": 10,
+    "speech_audio_seconds": 71.92599999999999,
+    "assembled_audio_seconds": 73.726,
+    "inference_seconds": 80.68555529997684,
+    "rtf_speech_only": 1.1217856588712962,
+    "gap_seconds": 0.2,
+    "audio_sha256": "d8305663074b89eaab03ab54914612c0525575768c569441a1e827d01795ca8c",
+    "target_60_to_120_seconds_met": true
+  },
+  "total_wall_seconds": 260.02523889997974
+}

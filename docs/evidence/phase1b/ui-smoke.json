@@ -1,0 +1,35 @@
+{
+  "engineering_status": "PASS",
+  "http_status": 200,
+  "public_share": false,
+  "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase1b\\ui-downloads\\500310893bc1e108995c866bc5823c962f7c905baa2872344c66fa473152ba60\\narration.wav",
+  "details": {
+    "job": "5b47c184a5ea4d85a4f48cb4dd8c3dd9",
+    "metrics": {
+      "engine": "vieneu-nano",
+      "inference_seconds": 4.445744299911894,
+      "load_seconds": 1.8359738999279216,
+      "runtime_version": "3.8.5",
+      "sample_rate": 24000,
+      "device": "cpu",
+      "onnx_threads": 2,
+      "worker_os_peak_rss_bytes": 429314048,
+      "peak_worker_rss_bytes": 446758912,
+      "worker_wall_seconds": 7.074355500051752,
+      "provider": "local",
+      "generation_wall_seconds": 7.53838809998706,
+      "available_ram_before_bytes": 2755489792,
+      "estimated_cost": 0,
+      "actual_cost": 0,
+      "cost_currency": null,
+      "cost_scope": "provider_fee_only; electricity excluded",
+      "gpu_used": false,
+      "cache_hit": false,
+      "audio_seconds": 5.45,
+      "rtf": 0.8157328990664026,
+      "total_wall_seconds": 10.419512700056657
+    },
+    "review": "Cần nghe duyệt trước khi sử dụng",
+    "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\5b47c184a5ea4d85a4f48cb4dd8c3dd9\\manifest.json"
+  }
+}

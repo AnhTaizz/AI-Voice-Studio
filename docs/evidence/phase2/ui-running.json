@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:7860",
+  "required_endpoints": [
+    "compare",
+    "comparison_filter",
+    "corpus_text",
+    "false",
+    "false_1",
+    "false_2",
+    "false_3",
+    "false_4",
+    "favorite",
+    "generate",
+    "library",
+    "preview",
+    "review",
+    "voice_details"
+  ],
+  "public_share": false,
+  "bind": "127.0.0.1",
+  "selected_piper_generation": {
+    "job": "ebb5eda344a84799bcc1e8a584de38d7",
+    "metrics": {
+      "engine": "piper",
+      "load_seconds": 0.6477507000090554,
+      "inference_seconds": 0.20188800001051277,
+      "runtime_version": "1.8.0",
+      "sample_rate": 22050,
+      "device": "cpu",
+      "onnx_threads": 2,
+      "worker_os_peak_rss_bytes": 188657664,
+      "applied_parameters": {
+        "speed": 1.25
+      },
+      "sdk_transforms": {
+        "length_scale": 0.8,
+        "speaker_id": 0
+      },
+      "model_vram_mib": 0,
+      "backend": "onnx-cpu",
+      "peak_worker_rss_bytes": 208146432,
+      "worker_wall_seconds": 1.8058966000098735,
+      "runtime_fingerprint": "c65051f89721abeee42cef201f223573f49a6362ea30325f55d2fb02c57610b4",
+      "engine_configuration": {
+        "model_file": "vi_VN-vais1000-medium.onnx",
+        "config_file": "vi_VN-vais1000-medium.onnx.json",
+        "backend": "onnx-cpu",
+        "adapter_version": "phase2-1",
+        "speed_transform": "length_scale=1/speed",
+        "default_noise_settings": {
+          "noise_scale": 0.5,
+          "length_scale": 1.0,
+          "noise_w": 0.333
+        }
+      },
+      "provider": "local",
+      "generation_wall_seconds": 1.9073182999854907,
+      "available_ram_before_bytes": 3651244032,
+      "estimated_cost": 0,
+      "actual_cost": 0,
+      "cost_currency": null,
+      "cost_scope": "provider_fee_only; electricity excluded",
+      "gpu_used": false,
+      "cache_hit": false,
+      "audio_seconds": 1.8808163265306121,
+      "rtf": 0.10734062500558948,
+      "total_wall_seconds": 2.6342469999799505
+    },
+    "applied_parameters": {
+      "speed": 1.25
+    },
+    "review": "C\u1ea7n Owner nghe duy\u1ec7t",
+    "manifest": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\ebb5eda344a84799bcc1e8a584de38d7\\manifest.json"
+  }
+}

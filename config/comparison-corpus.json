@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id":"romcom","category":"Romcom nhẹ nhàng","text":"Anh đặt ly trà xuống bàn rồi khẽ cười. Cô giả vờ nhìn ra cửa sổ, nhưng đôi má đã đỏ lên. Hóa ra buổi hẹn đầu tiên lại bắt đầu bằng một lời hỏi thăm rất bình thường."},
+    {"id":"sad_story","category":"Kể chuyện buồn","text":"Chiếc ghế bên hiên vẫn ở đó, cạnh chậu hoa mẹ từng chăm sóc. Mỗi chiều, cô lại ngồi xuống và kể về một ngày của mình. Có những lời chưa kịp nói, nhưng chưa bao giờ thôi được nhớ đến."},
+    {"id":"happy_story","category":"Kể chuyện vui","text":"Vừa mở cửa, Nam đã nhìn thấy cả nhà đứng quanh chiếc bánh nhỏ. Con mèo cũng chen vào giữa, kéo theo một dải ruy băng dài. Tiếng cười vang lên khi nó kiêu hãnh bước qua như người chủ trì bữa tiệc."},
+    {"id":"knowledge","category":"Thuyết minh kiến thức","text":"Cây xanh sử dụng ánh sáng mặt trời để tạo ra chất dinh dưỡng. Trong quá trình này, lá cây hấp thụ khí các-bon đi-ô-xít và giải phóng ô-xy. Đó là một phần quan trọng của chu trình tự nhiên."},
+    {"id":"life_tips","category":"Mẹo vặt cuộc sống","text":"Trước khi rời nhà, hãy kiểm tra chìa khóa, điện thoại và ví tiền. Đặt ba món đồ ở một vị trí cố định sẽ giúp bạn bớt quên. Một thói quen nhỏ, được lặp lại mỗi ngày, có thể tiết kiệm rất nhiều thời gian."},
+    {"id":"japanese_names","category":"Tên nhân vật Nhật Bản","text":"Sakura gặp Naruto ở đầu con phố. Hinata đang chờ bên cửa hàng, còn Sasuke vừa trở về từ chuyến đi xa. Họ nhắc đến Tanjiro, Nezuko và câu chuyện của Gojo Satoru trong một buổi chiều yên tĩnh."},
+    {"id":"numbers_units","category":"Số, đơn vị và viết tắt","text":"Đơn hàng gồm 3,5 ki-lô-gam gạo, 250 gam đường và 2 lít nước. Quãng đường dài 12,8 ki-lô-mét, nhiệt độ là 27 độ C. Hãy kiểm tra mã QR, tệp PDF và địa chỉ URL trước 8 giờ 30 phút."},
+    {"id":"punctuation","category":"Đoạn dài nhiều dấu câu","text":"Cô dừng lại: nên đi tiếp, hay quay về? Ngoài trời, mưa vẫn rơi — nhẹ, đều, và dai dẳng. “Chờ thêm một chút,” anh nói. Nhưng chuyến xe cuối đã sắp đến; nếu chần chừ nữa, có lẽ họ sẽ phải ở lại. Cô nhìn đồng hồ, hít một hơi sâu, rồi gật đầu: “Được, chúng ta đi.” Họ băng qua con ngõ nhỏ, tránh những vũng nước, dừng trước cửa tiệm đã tắt đèn. Bên kia đường, một người vẫy tay; đó là bác tài quen thuộc! “Nhanh lên nhé, tôi vẫn đang chờ.” Hai người nhìn nhau, bật cười, rồi chạy về phía ánh đèn vàng ấm áp."}
+  ]
+}

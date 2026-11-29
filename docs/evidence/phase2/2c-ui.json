@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "http": 200,
+  "piper_filter_count": 1,
+  "corpus_cases": 8,
+  "comparison": {
+    "status": "PASS",
+    "text": "Buổi sáng, ánh nắng nhẹ chiếu qua khung cửa. Cô gái mở cuốn sổ nhỏ và viết về chuyến đi sắp tới. Mỗi trang giấy là một lời hẹn với những điều chưa biết.",
+    "voice_ids": [
+      "nano-my-duyen",
+      "turbo-truc-ly",
+      "piper-vais1000-0"
+    ],
+    "results": [
+      {
+        "voice_id": "nano-my-duyen",
+        "name": "Mỹ Duyên",
+        "engine": "vieneu-nano",
+        "model_revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+        "owner_rating": null,
+        "owner_review_id": null,
+        "status": "SUCCEEDED",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\350f520c76624ab6b96303e4fb7bbb45\\narration.wav",
+        "job_id": "350f520c76624ab6b96303e4fb7bbb45",
+        "audio_seconds": 10.97,
+        "sample_rate": 24000,
+        "inference_seconds": 11.675226800027303,
+        "load_seconds": 1.6860413000686094,
+        "rtf": 1.0642868550617413,
+        "peak_worker_rss_bytes": 459083776,
+        "applied_parameters": {
+          "seed": 0,
+          "speed": 1.0
+        },
+        "preview_reused": true,
+        "engine_configuration": {}
+      },
+      {
+        "voice_id": "turbo-truc-ly",
+        "name": "Trúc Ly",
+        "engine": "vieneu-turbo",
+        "model_revision": "61b85e3d937fbbacb387714180e8182823512523",
+        "owner_rating": null,
+        "owner_review_id": null,
+        "status": "SUCCEEDED",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\9510bb002d8d43949dffe01c8307739f\\narration.wav",
+        "job_id": "9510bb002d8d43949dffe01c8307739f",
+        "audio_seconds": 7.49,
+        "sample_rate": 48000,
+        "inference_seconds": 6.156900999951176,
+        "load_seconds": 3.5313306000316516,
+        "rtf": 0.8220161548666457,
+        "peak_worker_rss_bytes": 1335812096,
+        "applied_parameters": {},
+        "preview_reused": true,
+        "engine_configuration": {
+          "precision": "fp32",
+          "backend": "onnx-cpu",
+          "adapter_version": "phase2-1",
+          "max_chars": 140,
+          "temperature": 0.8,
+          "top_k": 25,
+          "top_p": 0.95,
+          "max_new_frames": 300,
+          "repetition_penalty": 1.2,
+          "automatic_retries": 0
+        }
+      },
+      {
+        "voice_id": "piper-vais1000-0",
+        "name": "VAIS1000 · speaker 0",
+        "engine": "piper",
+        "model_revision": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+        "owner_rating": null,
+        "owner_review_id": null,
+        "status": "SUCCEEDED",
+        "audio": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\outputs\\6a94388775e241cd91c412b774d68ca5\\narration.wav",
+        "job_id": "6a94388775e241cd91c412b774d68ca5",
+        "audio_seconds": 7.163356009070295,
+        "sample_rate": 22050,
+        "inference_seconds": 1.151325200102292,
+        "load_seconds": 0.8990911000873893,
+        "rtf": 0.16072427485727017,
+        "peak_worker_rss_bytes": 221683712,
+        "applied_parameters": {
+          "speed": 1.0
+        },
+        "preview_reused": true,
+        "engine_configuration": {
+          "model_file": "vi_VN-vais1000-medium.onnx",
+          "config_file": "vi_VN-vais1000-medium.onnx.json",
+          "backend": "onnx-cpu",
+          "adapter_version": "phase2-1",
+          "speed_transform": "length_scale=1/speed",
+          "default_noise_settings": {
+            "noise_scale": 0.5,
+            "length_scale": 1.0,
+            "noise_w": 0.333
+          }
+        }
+      }
+    ],
+    "wall_seconds": 0.9421837999252602,
+    "voice_quality_approval": "PENDING_OWNER_REVIEW",
+    "csv": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase2\\comparisons\\3b1a5c80cad1434ea58ae661dc1749e6\\comparison.csv",
+    "json": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase2\\comparisons\\3b1a5c80cad1434ea58ae661dc1749e6\\comparison.json"
+  },
+  "csv_download": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase2\\ui-downloads\\22467d101af6de56f1de57be65fdc016728d98a81780fb7132c2729f89156dc5\\comparison.csv",
+  "json_download": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\evidence\\phase2\\ui-downloads\\de124d174dc52c9989e5c19cccf89136fa400c904eefb23f57ff83bbc4a0cc74\\comparison.json",
+  "no_new_jobs_on_reuse": true,
+  "no_generated_owner_ratings": true
+}

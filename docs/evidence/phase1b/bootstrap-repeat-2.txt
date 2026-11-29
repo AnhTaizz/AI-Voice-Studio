@@ -1,0 +1,10 @@
+app: READY; exact locked versions already installed; skipping installer.
+vieneu: READY; exact locked versions already installed; skipping installer.
+{
+  "database": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\state\\registry.sqlite3",
+  "voices": 12,
+  "recovery": []
+}
+{
+  "model_directory": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\models\\vieneu-nano\\aba295eb96a6fa6003ebe417cc1f2802a7adc1dc"
+}

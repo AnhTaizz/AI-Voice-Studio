@@ -1,0 +1,154 @@
+[
+  {
+    "path": "src/voice_studio/__init__.py",
+    "bytes": 76,
+    "sha256": "35758db9cb255743dd981bd8e1c9d47f8ae31171333549e6005d4549ed60b629"
+  },
+  {
+    "path": "src/voice_studio/audio.py",
+    "bytes": 1363,
+    "sha256": "3493a8e45c74b855e47fbc5d49dc510742841477a2e6a0816ba9627da7f454f5"
+  },
+  {
+    "path": "src/voice_studio/cli.py",
+    "bytes": 3478,
+    "sha256": "a89af5cbdeb4bfea7934e4c192f52bb1b46d257a5274a938f3e2d6c4830c9383"
+  },
+  {
+    "path": "src/voice_studio/compute.py",
+    "bytes": 1345,
+    "sha256": "1a09db3cfd22c685e3e421f78e7cae906e50901ae7cb21e8017fad3c8dcd9e1f"
+  },
+  {
+    "path": "src/voice_studio/config.py",
+    "bytes": 1428,
+    "sha256": "855d99df1a5f9af0a171ac9e00eecd202b3c4ca7cbeff4dbc8f16c0ef2295515"
+  },
+  {
+    "path": "src/voice_studio/contracts.py",
+    "bytes": 2920,
+    "sha256": "290d44cf033a2188f18018f7a635bb229533e9c02d150d43ee82ef9806ab05e6"
+  },
+  {
+    "path": "src/voice_studio/data/model.lock.json",
+    "bytes": 2672,
+    "sha256": "41d42061285d3756915a8170c0359e26d9a56979c5199f549b26c57a511c8e89"
+  },
+  {
+    "path": "src/voice_studio/engines/__init__.py",
+    "bytes": 71,
+    "sha256": "d5c98583272fbf36f7cf8113b4a35af04b47931f71fa126218c7638a0f6b0456"
+  },
+  {
+    "path": "src/voice_studio/engines/mock.py",
+    "bytes": 716,
+    "sha256": "ae6872d89529e661d93c0fbdd28eed1006cd28f498eb4dea8c845e39413de624"
+  },
+  {
+    "path": "src/voice_studio/engines/vieneu.py",
+    "bytes": 4117,
+    "sha256": "e02d9ac20b1a8a3276e65a6e7eac4a578185146d1e0ff7adfa512fd13b070e57"
+  },
+  {
+    "path": "src/voice_studio/engines/vieneu_worker.py",
+    "bytes": 2944,
+    "sha256": "8562c2ff0f31b4edff593a757da1d272dcafeaa3334d52eb197ae4d46df0e18c"
+  },
+  {
+    "path": "src/voice_studio/model_manager.py",
+    "bytes": 5117,
+    "sha256": "2f7cca2bfcc9227dd6d738bae6bad8c99c7c884674a1cd8b7f90bb46f6e7898a"
+  },
+  {
+    "path": "src/voice_studio/production.py",
+    "bytes": 7278,
+    "sha256": "c87eeaa4cf1c592e9c5cb0aca7933e66931b786e784ca3e95e00722edf76e7c9"
+  },
+  {
+    "path": "src/voice_studio/registry.py",
+    "bytes": 4629,
+    "sha256": "1d8e8b230cced9a845d6bcb7815170c8d973e1fcedc0823512f8a327d50b2ac8"
+  },
+  {
+    "path": "src/voice_studio/resources.py",
+    "bytes": 2643,
+    "sha256": "f46d54f49c9e59bd248c58ace19990ca6f4b7b212f7a5b9e5e222562426be4de"
+  },
+  {
+    "path": "src/voice_studio/ui.py",
+    "bytes": 2843,
+    "sha256": "17ef87d9dcd66668895c8aceaf9a35a7121144605204ba0ed4a10a18e097d871"
+  },
+  {
+    "path": "tests/conftest.py",
+    "bytes": 315,
+    "sha256": "66ee9b14c9610bbc9e9c2f30f225ed93207e5373d6d0ded371f739462aa259d7"
+  },
+  {
+    "path": "tests/test_foundation.py",
+    "bytes": 3326,
+    "sha256": "f40654c339ed62d6adead87b5bebee76a6cc43be25d0893d528639d35f72d5cf"
+  },
+  {
+    "path": "tests/test_integration.py",
+    "bytes": 1124,
+    "sha256": "fd0214b0263f977a68ae6521580ad2841a92f4a7d8a5425fc1d5edfb8a15faa2"
+  },
+  {
+    "path": "tests/test_production.py",
+    "bytes": 4733,
+    "sha256": "a263ab33c8cd8c49e9f9cda94aee53ee11de40ee201b9eef2b4d41a44c9a4f76"
+  },
+  {
+    "path": "scripts/Invoke-Studio.ps1",
+    "bytes": 727,
+    "sha256": "64049914a43010cf4792aab0535f5054407ca2a74ff8ca462171636e4269e872"
+  },
+  {
+    "path": "scripts/Setup-Environment.ps1",
+    "bytes": 3145,
+    "sha256": "5beb5b7baccb42ab677c0c0d5f2cac2515adf2afe4870885708358913497fc20"
+  },
+  {
+    "path": "scripts/Start-Studio.ps1",
+    "bytes": 696,
+    "sha256": "45d80bebdd979424b3b9ccc52b947761a916e7d24c3fae687f2c9b0fe1e243a8"
+  },
+  {
+    "path": "config/app.lock.txt",
+    "bytes": 1101,
+    "sha256": "28efe4a72c344a52eee826c51ac82d0758e2a25cd140d6490fedfc097cc9db8e"
+  },
+  {
+    "path": "config/engine-requirements.txt",
+    "bytes": 93,
+    "sha256": "bf24dd447878f727b59db197362ac8a75a2b0105fd8c3862e08296150d4dc07a"
+  },
+  {
+    "path": "config/engine.lock.txt",
+    "bytes": 1556,
+    "sha256": "88c3fb3930aa2796510eb906fe1547e9423049590c525f528aed673e54cd9815"
+  },
+  {
+    "path": ".vscode/launch.json",
+    "bytes": 610,
+    "sha256": "c79a7f9c10cc33026c550069b39a8e93d5e2a439ed463bf1ddc02a0f461f19ee"
+  },
+  {
+    "path": ".vscode/settings.json",
+    "bytes": 288,
+    "sha256": "7238942b3dbb3822ebd20df26f26884296d1600afee0131796335a904a8e143e"
+  },
+  {
+    "path": "pyproject.toml",
+    "sha256": "3cee64a36336771947c4771b757771f20700b18d30c19e4c489f3d31ef63df9b"
+  },
+  {
+    "path": ".python-version",
+    "sha256": "ceba8fa5c10f40fbed8feb7eb5238b63dda568908acfd874ee413747b29936c8"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "f77b1534d03dfa4b71611e6c8011cfd6c87fc46ba2c309c685586787af7e88f0"
+  }
+]

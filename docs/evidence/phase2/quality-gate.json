@@ -1,0 +1,74 @@
+{
+  "pytest": {
+    "exit_code": 0,
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml=E:\\AI-Content-Studio\\AI-Voice-Studio\\docs\\evidence\\phase2\\pytest.xml"
+    ],
+    "log": "E:\\AI-Content-Studio\\AI-Voice-Studio\\docs\\evidence\\phase2\\pytest.log"
+  },
+  "ruff": {
+    "exit_code": 0,
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\ruff.exe",
+      "check",
+      "."
+    ],
+    "log": "E:\\AI-Content-Studio\\AI-Voice-Studio\\docs\\evidence\\phase2\\ruff.log"
+  },
+  "format": {
+    "exit_code": 0,
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\ruff.exe",
+      "format",
+      "--check",
+      "."
+    ],
+    "log": "E:\\AI-Content-Studio\\AI-Voice-Studio\\docs\\evidence\\phase2\\format.log"
+  },
+  "app_environment": {
+    "ready": true,
+    "python": "3.11.9",
+    "executable": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\python.exe",
+    "mismatches": {},
+    "unexpected_packages": [],
+    "lock": "E:\\AI-Content-Studio\\AI-Voice-Studio\\config\\app.lock.txt",
+    "expected_packages": 58,
+    "locked_platform": "Windows CPython 3.11",
+    "dependency_check": {
+      "exit_code": 0,
+      "output": "Using Python 3.11.9 environment at: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\nChecked 58 packages in 647ms\nAll installed packages are compatible\n"
+    }
+  },
+  "vieneu_environment": {
+    "ready": true,
+    "python": "3.11.9",
+    "executable": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\vieneu\\Scripts\\python.exe",
+    "mismatches": {},
+    "unexpected_packages": [],
+    "lock": "E:\\AI-Content-Studio\\AI-Voice-Studio\\config\\engine.lock.txt",
+    "expected_packages": 82,
+    "locked_platform": "Windows CPython 3.11",
+    "dependency_check": {
+      "exit_code": 0,
+      "output": "Using Python 3.11.9 environment at: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\vieneu\nChecked 82 packages in 659ms\nAll installed packages are compatible\n"
+    }
+  },
+  "piper_environment": {
+    "ready": true,
+    "python": "3.11.9",
+    "executable": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\piper\\Scripts\\python.exe",
+    "mismatches": {},
+    "unexpected_packages": [],
+    "lock": "E:\\AI-Content-Studio\\AI-Voice-Studio\\config\\piper.lock.txt",
+    "expected_packages": 7,
+    "locked_platform": "Windows CPython 3.11",
+    "dependency_check": {
+      "exit_code": 0,
+      "output": "Using Python 3.11.9 environment at: E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\piper\nChecked 7 packages in 232ms\nAll installed packages are compatible\n"
+    }
+  }
+}

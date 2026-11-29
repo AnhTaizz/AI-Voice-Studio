@@ -1,0 +1,98 @@
+{
+  "runtime_version": "3.8.5",
+  "presets_sha256": "2ca4cbf475409e61fda662fbd3fb3a3ac3e980bbc3925fedb4d1199c4ccac3e7",
+  "default_voice": "Minh Quân",
+  "presets": [
+    {
+      "name": "Adam",
+      "gender": "male",
+      "upstream_description": "Nam · Nam · Giọng đọc tự nhiên",
+      "id": "nano-adam",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Ái Hân",
+      "gender": "female",
+      "upstream_description": "Nữ · Nam · Phong cách tin tức",
+      "id": "nano-ai-han",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Mỹ Duyên",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách đọc truyện",
+      "id": "nano-my-duyen",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Đức Trí",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách đọc truyện",
+      "id": "nano-duc-tri",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Hữu Quân",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tin tức",
+      "id": "nano-huu-quan",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Xuân Tiên",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách tin tức",
+      "id": "nano-xuan-tien",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Mai Anh",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách tin tức",
+      "id": "nano-mai-anh",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Trúc Ly",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách tự nhiên",
+      "id": "nano-truc-ly",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Anh Khôi",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách kể chuyện",
+      "id": "nano-anh-khoi",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Minh Quân",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tự nhiên",
+      "id": "nano-minh-quan",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    },
+    {
+      "name": "Mạnh Dũng",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tự nhiên",
+      "id": "nano-manh-dung",
+      "voice_quality_approval": "PENDING_OWNER_REVIEW",
+      "style_provenance": "upstream label, not a listening assessment"
+    }
+  ],
+  "peak_worker_rss_bytes": 53809152,
+  "worker_wall_seconds": 0.6574191999388859,
+  "voice_quality_approval": "PENDING_OWNER_REVIEW"
+}

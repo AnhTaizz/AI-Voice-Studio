@@ -1,0 +1,9 @@
+top-level: E:/AI-Content-Studio/AI-Voice-Studio
+branch: main
+remotes: none
+initial commit: not created
+ignored:
+models/test.onnx
+envs/app/test.py
+outputs/sample.wav
+.env

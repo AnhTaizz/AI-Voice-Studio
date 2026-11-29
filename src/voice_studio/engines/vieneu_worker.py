@@ -1,0 +1,323 @@
+"""Standalone subprocess entrypoint: runs only inside the isolated engine environment."""
+
+import hashlib
+import importlib.metadata
+import json
+import os
+import sys
+import threading
+import time
+from pathlib import Path
+
+
+class TurboPresetAdapter:
+    """Compose pinned SDK inference/normalization APIs with local decoder-only artifacts."""
+
+    sample_rate = 48000
+
+    def __init__(self, request, presets):
+        from vieneu._v3_turbo_engine.onnx_runtime_lite import OnnxV3LiteEngine
+
+        root = Path(request["model_dir"])
+        self.engine = OnnxV3LiteEngine(
+            checkpoint_path=str(root),
+            onnx_dir=str(root / "graphs"),
+            codec_dir=str(root / "codec"),
+            threads=request["threads"],
+        )
+        self.engine.babble_retries = 0
+        self.presets = presets["presets"]
+
+    def infer(self, text, voice, **parameters):
+        if parameters:
+            raise ValueError("Turbo preset adapter supports no seed/speed/emotion parameters")
+        import numpy as np
+        from vieneu_utils.core_utils import gaps_to_silence, join_audio_chunks
+        from vieneu_utils.phonemize_text import normalize_to_chunks_v3_with_gaps, phonemize_text_with_emotions
+
+        preset = self.presets[voice]
+        chunks, gaps = normalize_to_chunks_v3_with_gaps(text, max_chars=140)
+        wavs = [
+            self.engine.infer(
+                phonemes=phonemize_text_with_emotions(chunk),
+                speaker_emb=np.asarray(preset["speaker_emb"], dtype=np.float32),
+                ref_codes=np.asarray(preset["codes"], dtype=np.int64),
+                temperature=0.8,
+                top_k=25,
+                top_p=0.95,
+                max_new_frames=300,
+                repetition_penalty=1.2,
+            )
+            for chunk in chunks
+        ]
+        return join_audio_chunks(wavs, self.sample_rate, silence_ps=gaps_to_silence(gaps))
+
+    def save(self, audio, target):
+        import soundfile as sf
+
+        sf.write(target, audio, self.sample_rate, subtype="PCM_16")
+
+    def close(self):
+        self.engine = None
+
+
+def piper_request(request, result_path):
+    if importlib.metadata.version("piper-tts") != request["runtime_version"]:
+        raise RuntimeError("Piper dependency version mismatch")
+    root = Path(request["model_dir"])
+    options = request["engine_options"]
+    config = json.loads((root / options["config_file"]).read_text(encoding="utf-8"))
+    if request.get("operation") == "discover":
+        names = config.get("speaker_id_map") or {f"speaker_{i}": i for i in range(config["num_speakers"])}
+        write_result(
+            result_path,
+            {
+                "runtime_version": request["runtime_version"],
+                "speakers": names,
+                "sample_rate": config["audio"]["sample_rate"],
+            },
+        )
+        return
+    import wave
+
+    import onnxruntime as ort
+    from piper.config import PiperConfig, SynthesisConfig
+    from piper.voice import PiperVoice
+
+    started = time.perf_counter()
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = request["threads"]
+    so.inter_op_num_threads = 1
+    so.add_session_config_entry("session.intra_op.allow_spinning", "0")
+    engine = PiperVoice(
+        session=ort.InferenceSession(
+            str(root / options["model_file"]), so, providers=["CPUExecutionProvider"]
+        ),
+        config=PiperConfig.from_dict(config),
+        download_dir=root,
+    )
+    loaded = time.perf_counter() - started
+    write_result(result_path.with_name("worker.ready.json"), {"pid": os.getpid(), "model_loaded": True})
+    parameters = request["parameters"]
+    if set(parameters) - {"speed"}:
+        raise ValueError("Unsupported Piper parameters")
+    syn = SynthesisConfig(speaker_id=0, length_scale=1.0 / parameters.get("speed", 1.0))
+    started = time.perf_counter()
+    chunks = list(engine.synthesize(request["text"], syn_config=syn))
+    elapsed = time.perf_counter() - started
+    if not chunks:
+        raise ValueError("Piper returned no audio")
+    with wave.open(request["target"], "wb") as stream:
+        stream.setparams((1, 2, engine.config.sample_rate, 0, "NONE", "not compressed"))
+        for chunk in chunks:
+            stream.writeframes(chunk.audio_int16_bytes)
+    write_result(
+        result_path,
+        {
+            "engine": "piper",
+            "load_seconds": loaded,
+            "inference_seconds": elapsed,
+            "runtime_version": request["runtime_version"],
+            "sample_rate": engine.config.sample_rate,
+            "device": "cpu",
+            "onnx_threads": request["threads"],
+            "worker_os_peak_rss_bytes": peak_rss_bytes(),
+            "applied_parameters": parameters,
+            "sdk_transforms": {"length_scale": syn.length_scale, "speaker_id": 0},
+            "model_vram_mib": 0,
+            "backend": "onnx-cpu",
+        },
+    )
+
+
+def write_result(path, value):
+    temporary = path.with_name(path.name + ".part")
+    with temporary.open("w", encoding="utf-8") as stream:
+        json.dump(value, stream, ensure_ascii=False, indent=2)
+        stream.flush()
+        os.fsync(stream.fileno())
+    temporary.replace(path)
+
+
+def guard_parent(identity):
+    """The actual interpreter exits if the application dies, including on Windows venv launchers."""
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        kernel = ctypes.windll.kernel32
+        kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        handle = kernel.OpenProcess(0x00101000, False, identity["pid"])
+        if not handle:
+            os._exit(75)
+        creation, exit_time, user, system = (wintypes.FILETIME() for _ in range(4))
+        kernel.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
+        if not kernel.GetProcessTimes(
+            handle, ctypes.byref(creation), ctypes.byref(exit_time), ctypes.byref(user), ctypes.byref(system)
+        ):
+            os._exit(75)
+        born = ((creation.dwHighDateTime << 32) | creation.dwLowDateTime) / 10**7 - 11644473600
+        if abs(born - identity["created"]) > 0.01:
+            os._exit(75)
+        kernel.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+
+        def watch():
+            if kernel.WaitForSingleObject(handle, 0xFFFFFFFF) != 0x102:
+                os._exit(75)
+    else:
+
+        def watch():
+            while True:
+                try:
+                    os.kill(identity["pid"], 0)
+                except ProcessLookupError:
+                    os._exit(75)
+                time.sleep(0.25)
+
+    threading.Thread(target=watch, daemon=True).start()
+
+
+def peak_rss_bytes():
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD)] + [
+                (name, ctypes.c_size_t)
+                for name in (
+                    "peak_working_set",
+                    "working_set",
+                    "peak_paged",
+                    "paged",
+                    "peak_nonpaged",
+                    "nonpaged",
+                    "pagefile",
+                    "peak_pagefile",
+                )
+            ]
+
+        counters = Counters()
+        counters.cb = ctypes.sizeof(counters)
+        get_process = ctypes.windll.kernel32.GetCurrentProcess
+        get_process.restype = wintypes.HANDLE
+        measure = ctypes.windll.psapi.GetProcessMemoryInfo
+        measure.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+        if not measure(get_process(), ctypes.byref(counters), counters.cb):
+            raise ctypes.WinError()
+        return counters.peak_working_set
+    import resource
+
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
+
+
+def main():
+    request = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    guard_parent(request["parent_identity"])
+    if request.get("engine") == "piper":
+        piper_request(request, Path(sys.argv[2]))
+        return
+    if importlib.metadata.version("vieneu") != request["runtime_version"]:
+        raise RuntimeError("SDK version mismatch; install the pinned engine environment")
+    distribution = importlib.metadata.distribution("vieneu")
+    presets = Path(
+        distribution.locate_file("vieneu/assets/" + request.get("presets_file", "voices_v3_nano.json"))
+    )
+    if hashlib.sha256(presets.read_bytes()).hexdigest() != request["presets_sha256"]:
+        raise RuntimeError("Preset voice fingerprint changed; refusing silent voice substitution")
+    if request.get("operation") == "discover":
+        data = json.loads(presets.read_text(encoding="utf-8"))
+        result = {
+            "runtime_version": request["runtime_version"],
+            "presets_sha256": request["presets_sha256"],
+            "default_voice": data.get("default_voice"),
+            "presets": [
+                {
+                    "name": name,
+                    "gender": voice.get("gender"),
+                    "upstream_description": voice.get("description", ""),
+                }
+                for name, voice in data["presets"].items()
+            ],
+        }
+        write_result(Path(sys.argv[2]), result)
+        return
+    import vieneu
+
+    started = time.perf_counter()
+    if request.get("engine") == "vieneu-turbo":
+        engine = TurboPresetAdapter(request, json.loads(presets.read_text(encoding="utf-8")))
+    else:
+        engine = vieneu.Vieneu(mode="v3nano", onnx_dir=request["model_dir"], threads=request["threads"])
+    load_seconds = time.perf_counter() - started
+    try:
+        write_result(
+            Path(sys.argv[2]).with_name("worker.ready.json"), {"pid": os.getpid(), "model_loaded": True}
+        )
+        if request.get("operation") == "benchmark":
+            results = []
+            for item in request["items"]:
+                started = time.perf_counter()
+                audio = engine.infer(item["text"], voice=item["voice"], **item["parameters"])
+                elapsed = time.perf_counter() - started
+                target = Path(item["target"])
+                temporary = target.with_name(target.stem + ".pending.wav")
+                engine.save(audio, str(temporary))
+                with temporary.open("r+b") as stream:
+                    os.fsync(stream.fileno())
+                temporary.replace(target)
+                duration = len(audio) / engine.sample_rate
+                results.append(
+                    {
+                        "id": item["id"],
+                        "audio": str(target),
+                        "inference_seconds": elapsed,
+                        "audio_seconds": duration,
+                        "rtf": elapsed / duration,
+                        "worker_os_peak_rss_bytes_so_far": peak_rss_bytes(),
+                    }
+                )
+                write_result(
+                    Path(sys.argv[2]),
+                    {
+                        "load_seconds": load_seconds,
+                        "items": results,
+                        "complete": len(results) == len(request["items"]),
+                    },
+                )
+            write_result(
+                Path(sys.argv[2]),
+                {
+                    "load_seconds": load_seconds,
+                    "items": results,
+                    "complete": True,
+                    "engine_preset_names": [v[1] for v in engine.list_preset_voices()],
+                    "worker_os_peak_rss_bytes": peak_rss_bytes(),
+                },
+            )
+            return
+        started = time.perf_counter()
+        audio = engine.infer(request["text"], voice=request["voice"], **request["parameters"])
+        inference_seconds = time.perf_counter() - started
+        engine.save(audio, request["target"])
+        result = {
+            "engine": request.get("engine", "vieneu-nano"),
+            "inference_seconds": inference_seconds,
+            "load_seconds": load_seconds,
+            "runtime_version": request["runtime_version"],
+            "sample_rate": engine.sample_rate,
+            "device": "cpu",
+            "onnx_threads": request["threads"],
+            "worker_os_peak_rss_bytes": peak_rss_bytes(),
+            "applied_parameters": request["parameters"],
+            "model_vram_mib": 0,
+            "backend": "onnx-cpu",
+        }
+        write_result(Path(sys.argv[2]), result)
+    finally:
+        engine.close()
+
+
+if __name__ == "__main__":
+    main()

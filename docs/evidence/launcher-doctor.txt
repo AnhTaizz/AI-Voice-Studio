@@ -1,0 +1,17 @@
+COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File E:\AI-Content-Studio\AI-Voice-Studio\scripts\Invoke-Studio.ps1 doctor
+
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "assets": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio",
+  "ram_total_bytes": 16866684928,
+  "ram_available_bytes": 1308614656,
+  "storage": {
+    "assets_logical_bytes": 1857950322,
+    "free_bytes": 35689279488,
+    "planned_bytes": 0
+  },
+  "engine_python": "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\vieneu\\Scripts\\python.exe"
+}
+
+EXIT_CODE: 0

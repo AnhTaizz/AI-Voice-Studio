@@ -1,0 +1,185 @@
+{
+  "status": "PASS",
+  "recorded_at_utc_epoch": 1795879643.0968344,
+  "old_audio_preserved": 102,
+  "preview_count": 37,
+  "engines": {
+    "piper-vais1000-medium": {
+      "id": "piper-vais1000-medium",
+      "revision": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+      "status": "READY",
+      "files": [
+        {
+          "name": "vi_VN-vais1000-medium.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "vi_VN-vais1000-medium.onnx.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "MODEL_CARD",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false,
+      "engine_status": "READY",
+      "smoke_job": "00ba05190a1c40b28bbd98b97cde93a5"
+    },
+    "vieneu-nano": {
+      "id": "vieneu-nano",
+      "revision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+      "status": "READY",
+      "files": [
+        {
+          "name": "README.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec_decoder.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "config.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "constants.npz",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "duration_predictor.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "text_encoder.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "vector_estimator.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false,
+      "engine_status": "READY",
+      "smoke_job": "f23e487ee61a485fa167141ced63a309"
+    },
+    "vieneu-turbo-fp32": {
+      "id": "vieneu-turbo-fp32",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "status": "READY",
+      "files": [
+        {
+          "name": "graphs/config.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/tokenizer.json",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_acoustic_cached.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_backbone_shared.data",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_decode_step.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_prefill.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "graphs/vieneu_v3_heads.npz",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec/moss_audio_tokenizer_decode_full.onnx",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "codec/moss_audio_tokenizer_decode_shared.data",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "TURBO_MODEL_CARD.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        },
+        {
+          "name": "CODEC_MODEL_CARD.md",
+          "state": "VALID",
+          "partial_bytes": 0
+        }
+      ],
+      "revision_receipt_valid": true,
+      "error": null,
+      "resume_available": false,
+      "engine_status": "READY",
+      "smoke_job": "45661c245c6e45a48cf97d4886a4fb3a"
+    }
+  },
+  "exports": [
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\dfd0d6089f6a41de8aa39e194c7c19a6\\exports\\cd4260a08aa04fecb7952f9d327abfdb",
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\59746caa893f41e6a708feb0b73b1dfa\\exports\\79f9865c853441bb9b6d44dbe23dff94",
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\9cc6b96254b84d4ca8f26ee527eabf78\\exports\\bd50a33fda63487ca95a471a7047d754",
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\c78dd11ffe0c44159d64dcba5b31b812\\exports\\d20bf9dae9134542bb360d1b270d4d81",
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\c78dd11ffe0c44159d64dcba5b31b812\\exports\\b4ee1e49538746fe845168232ad29621",
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\0ff4d1d7fa414920a15c692663696ede\\exports\\eab57451296c4f21a20050e709c52c1e",
+    "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\productions\\c489513558694681b6dd54d2fe79f1c1\\exports\\8fc15bed72fb418f90eb3b11b64fc125"
+  ],
+  "resource_snapshot": {
+    "assets_logical_bytes": 4154748130,
+    "free_bytes": 33620635648,
+    "planned_bytes": 0,
+    "phase2_growth_bytes": 1372435291,
+    "phase2_limit_bytes": 5368709120,
+    "phase3_growth_bytes": 350022741,
+    "phase3_limit_bytes": 3221225472
+  },
+  "registry_schema": 3,
+  "workspace_schema": 1,
+  "owner_ratings_count": 0,
+  "running_generation_jobs": 0,
+  "initial_wav_inventory_count": 102,
+  "mutable_cache_changes": [],
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "total_ram_bytes": 16866684928,
+    "available_ram_bytes": 4198416384,
+    "gpu_snapshot": "name, memory.total [MiB], memory.used [MiB]\nNVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 0 MiB",
+    "peak_model_vram": "not independently sampled; CPUExecutionProvider does not allocate model GPU buffers"
+  },
+  "browser_e2e": "BLOCKED: browser access host unavailable; real Gradio callback/API workflow tested",
+  "mp3": "NOT_CONFIGURED",
+  "normalization": "NOT_IMPLEMENTED; native PCM16 assembly",
+  "new_dependencies_or_models": 0,
+  "preservation_inventory_scope": "canonical outputs/<job_id>/narration.wav before Phase 3 deployment; mutable cache outside this preservation snapshot"
+}

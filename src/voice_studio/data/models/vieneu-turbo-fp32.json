@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "id": "vieneu-turbo-fp32",
+  "engine": "vieneu-turbo",
+  "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+  "revision": "61b85e3d937fbbacb387714180e8182823512523",
+  "runtime_version": "3.8.5",
+  "presets_file": "voices_v3_turbo.json",
+  "presets_sha256": "e1f13cd2c2e0d29fdab5e15bfd7a30f3d7b768e6132bb43dd2b853f8efefdce9",
+  "sample_rate": 48000,
+  "files": [
+    {
+      "name": "graphs/config.json",
+      "remote": "onnx_update/config.json",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 2152,
+      "sha256": "17d89d414ee302a82db7b330bf57b4cdf8541569392119c81f552178cafcb79b"
+    },
+    {
+      "name": "graphs/tokenizer.json",
+      "remote": "onnx_update/tokenizer.json",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 22320,
+      "sha256": "6cc6bcbe380b8c37bd9f2514e37c5dfa3e00e122c6e3125dae5c4afe48e39158"
+    },
+    {
+      "name": "graphs/vieneu_acoustic_cached.onnx",
+      "remote": "onnx_update/vieneu_acoustic_cached.onnx",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 7207223,
+      "sha256": "f631e3387c788c3d8b9a5ac5df94952af5bc4c4d1049ff8a751e76a246fff2d4"
+    },
+    {
+      "name": "graphs/vieneu_backbone_shared.data",
+      "remote": "onnx_update/vieneu_backbone_shared.data",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 415319040,
+      "sha256": "c7c072193db33d0542457e2612c7272c44c4279d1cafaf0aa4c379964911db2f"
+    },
+    {
+      "name": "graphs/vieneu_decode_step.onnx",
+      "remote": "onnx_update/vieneu_decode_step.onnx",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 306134,
+      "sha256": "bedc379cea61ea5d616312750d95ad3924e055856662d19187a889a5edc24ceb"
+    },
+    {
+      "name": "graphs/vieneu_prefill.onnx",
+      "remote": "onnx_update/vieneu_prefill.onnx",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 324499,
+      "sha256": "27f8b064f6b57b5448e95d095f1959588c005d614678045c2b97ecccf3b7a0f7"
+    },
+    {
+      "name": "graphs/vieneu_v3_heads.npz",
+      "remote": "onnx_update/vieneu_v3_heads.npz",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 52219622,
+      "sha256": "fb22484baa424bbb775133a6e5f0d00d6299b2b256fbe3312a864b85b9aed01e"
+    },
+    {
+      "name": "codec/moss_audio_tokenizer_decode_full.onnx",
+      "remote": "moss_audio_tokenizer_decode_full.onnx",
+      "source": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "bytes": 681902,
+      "sha256": "0fbbafe3fd4afa2a019af5c5ced204af6e2d1db044fa40f021525d2aee95b4ac"
+    },
+    {
+      "name": "codec/moss_audio_tokenizer_decode_shared.data",
+      "remote": "moss_audio_tokenizer_decode_shared.data",
+      "source": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "bytes": 44198912,
+      "sha256": "e69d52e0f4e84ca27850557ee54face46632d3a5a16c89bd246c7c408466dcad"
+    },
+    {
+      "name": "TURBO_MODEL_CARD.md",
+      "remote": "README.md",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 15458,
+      "sha256": "5d5bb2de661fabc0e073b3b844dc131696fac3dddd5ea882d10fd9a849108eb7"
+    },
+    {
+      "name": "CODEC_MODEL_CARD.md",
+      "remote": "README.md",
+      "source": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "bytes": 4892,
+      "sha256": "3c7b9e9ef1c8c5e5c829a077a1d32c1f7aea1668f2bf17ead318ff04bf1e6fe4"
+    }
+  ],
+  "engine_options": {
+    "precision": "fp32",
+    "backend": "onnx-cpu",
+    "adapter_version": "phase2-1",
+    "max_chars": 140,
+    "temperature": 0.8,
+    "top_k": 25,
+    "top_p": 0.95,
+    "max_new_frames": 300,
+    "repetition_penalty": 1.2,
+    "automatic_retries": 0
+  },
+  "capabilities": {
+    "languages": [
+      "vi"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "min_vram_mib": 0,
+    "min_ram_mib": 2048,
+    "voice_cloning": false,
+    "fine_tuning": false,
+    "multi_speaker": false,
+    "speed_control": false,
+    "emotion_control": false,
+    "max_input_chars": 600,
+    "audio_formats": [
+      "wav"
+    ],
+    "code_license": "Apache-2.0",
+    "weights_license": "Apache-2.0",
+    "voice_rights": "Bundled presets: upstream asserts training/synthesis consent; not independent clearance",
+    "training_data_rights": "Internal corpus pipeline not publicly disclosed"
+  },
+  "rights": {
+    "experiment": "permitted by upstream Apache-2.0 declaration",
+    "commercial_video": "upstream permission asserted; owner review required",
+    "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo"
+  },
+  "voices": [
+    {
+      "id": "turbo-adam-bua",
+      "name": "Adam bựa",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tự nhiên"
+    },
+    {
+      "id": "turbo-truc-ly",
+      "name": "Trúc Ly",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách tự nhiên"
+    },
+    {
+      "id": "turbo-thien-minh",
+      "name": "Thiện Minh",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách kể chuyện"
+    },
+    {
+      "id": "turbo-mai-anh",
+      "name": "Mai Anh",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách tin tức"
+    },
+    {
+      "id": "turbo-hai-dang",
+      "name": "Hải Đăng",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tự nhiên"
+    },
+    {
+      "id": "turbo-thuy-dung",
+      "name": "Thùy Dung",
+      "gender": "female",
+      "upstream_description": "Nữ · Nam · Phong cách tin tức"
+    },
+    {
+      "id": "turbo-thien-tam-duc",
+      "name": "Thiền Tâm Đức",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách kể chuyện"
+    },
+    {
+      "id": "turbo-ngoc-huyen",
+      "name": "Ngọc Huyền",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Giọng đọc tự nhiên"
+    },
+    {
+      "id": "turbo-quang-son",
+      "name": "Quang Sơn",
+      "gender": "male",
+      "upstream_description": "Nam · Trung · Phong cách tự nhiên"
+    },
+    {
+      "id": "turbo-ngoc-tran",
+      "name": "Ngọc Trân",
+      "gender": "female",
+      "upstream_description": "Nữ · Trung · Phong cách tự nhiên"
+    },
+    {
+      "id": "turbo-minh-duc",
+      "name": "Minh Đức",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tin tức"
+    },
+    {
+      "id": "turbo-pham-tuyen",
+      "name": "Phạm Tuyên",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tự nhiên"
+    },
+    {
+      "id": "turbo-thai-son",
+      "name": "Thái Sơn",
+      "gender": "male",
+      "upstream_description": "Nam · Nam · Phong cách kể chuyện"
+    },
+    {
+      "id": "turbo-xuan-vinh",
+      "name": "Xuân Vĩnh",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tự nhiên"
+    },
+    {
+      "id": "turbo-thanh-binh",
+      "name": "Thanh Bình",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách kể chuyện"
+    },
+    {
+      "id": "turbo-ngoc-linh",
+      "name": "Ngọc Linh",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách kể chuyện"
+    },
+    {
+      "id": "turbo-doan-trang",
+      "name": "Đoan Trang",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách tự nhiên"
+    },
+    {
+      "id": "turbo-thuc-doan",
+      "name": "Thục Đoan",
+      "gender": "female",
+      "upstream_description": "Nữ · Nam · Phong cách kể chuyện"
+    },
+    {
+      "id": "turbo-minh-triet",
+      "name": "Minh Triết",
+      "gender": "male",
+      "upstream_description": "Nam · Nam · Phong cách tin tức"
+    },
+    {
+      "id": "turbo-my-duyen",
+      "name": "Mỹ Duyên",
+      "gender": "female",
+      "upstream_description": "Nữ · Nam · Phong cách đọc truyện"
+    },
+    {
+      "id": "turbo-quynh-anh",
+      "name": "Quỳnh Anh",
+      "gender": "female",
+      "upstream_description": "Nữ · Bắc · Phong cách đọc truyện"
+    },
+    {
+      "id": "turbo-duc-tri",
+      "name": "Đức Trí",
+      "gender": "male",
+      "upstream_description": "Nam · Nam · Phong cách đọc truyện"
+    },
+    {
+      "id": "turbo-kim-thanh",
+      "name": "Kim Thanh",
+      "gender": "female",
+      "upstream_description": "Nữ · Nam · Phong cách đọc truyện"
+    },
+    {
+      "id": "turbo-adam",
+      "name": "Adam",
+      "gender": "male",
+      "upstream_description": "Nam · Nam · Giọng đọc tự nhiên"
+    },
+    {
+      "id": "turbo-quoc-tuan",
+      "name": "Quốc Tuấn",
+      "gender": "male",
+      "upstream_description": "Nam · Bắc · Phong cách tự nhiên"
+    }
+  ]
+}

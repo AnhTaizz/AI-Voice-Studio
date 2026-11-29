@@ -1,0 +1,2 @@
+# Isolated CPU environment only. Exact transitive resolution: engine.lock.txt.
+vieneu==3.8.5

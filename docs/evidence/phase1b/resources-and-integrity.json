@@ -1,0 +1,17 @@
+{
+  "os": "Windows-10-10.0.26200-SP0",
+  "ram_total_bytes": 16866684928,
+  "ram_available_bytes": 2719326208,
+  "assets_logical_bytes": 2782349759,
+  "E_free_bytes": 34862530560,
+  "storage_cap_bytes": 26843545600,
+  "reserve_bytes": 10737418240,
+  "old_successful_audio_preserved": 5,
+  "jobs": {
+    "failed": 2,
+    "succeeded": 19
+  },
+  "sqlite_schema": 2,
+  "discovered_presets": 11,
+  "models_downloaded_in_phase1b": 0
+}

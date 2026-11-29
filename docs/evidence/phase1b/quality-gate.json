@@ -1,0 +1,96 @@
+[
+  {
+    "name": "pytest",
+    "exit_code": 0,
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml",
+      "E:\\AI-Content-Studio\\AI-Voice-Studio\\docs\\evidence\\phase1b\\pytest.xml"
+    ]
+  },
+  {
+    "name": "ruff",
+    "exit_code": 0,
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\ruff.exe",
+      "check",
+      "."
+    ]
+  },
+  {
+    "name": "format",
+    "exit_code": 0,
+    "command": [
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\ruff.exe",
+      "format",
+      "--check",
+      "."
+    ]
+  },
+  {
+    "name": "app-dependencies",
+    "exit_code": 0,
+    "command": [
+      "C:\\Users\\nguye\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pip",
+      "--python",
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\app\\Scripts\\python.exe",
+      "check"
+    ]
+  },
+  {
+    "name": "engine-dependencies",
+    "exit_code": 0,
+    "command": [
+      "C:\\Users\\nguye\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pip",
+      "--python",
+      "E:\\AI-Content-Studio\\AI-Assets\\voice-studio\\envs\\vieneu\\Scripts\\python.exe",
+      "check"
+    ]
+  },
+  {
+    "name": "launcher-doctor",
+    "exit_code": 0,
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "E:\\AI-Content-Studio\\AI-Voice-Studio\\scripts\\Invoke-Studio.ps1",
+      "doctor"
+    ]
+  },
+  {
+    "name": "launcher-model-status",
+    "exit_code": 0,
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "E:\\AI-Content-Studio\\AI-Voice-Studio\\scripts\\Invoke-Studio.ps1",
+      "model-status"
+    ]
+  },
+  {
+    "name": "launcher-discovery",
+    "exit_code": 0,
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "E:\\AI-Content-Studio\\AI-Voice-Studio\\scripts\\Invoke-Studio.ps1",
+      "discover-voices"
+    ]
+  }
+]
