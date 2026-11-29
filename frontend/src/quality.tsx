@@ -89,6 +89,7 @@ const labelStatus = (status: string) =>
     blocked: "Đang bị chặn tài nguyên",
     failed: "Cần xử lý",
     cancelled: "Đã dừng",
+    waiting_remote: "Chờ chạy/import Kaggle thủ công",
   })[status] || status;
 
 export function AssemblyABButton({
@@ -428,7 +429,53 @@ export function QualityPage({ app }: { app: Studio }) {
               chẩn đoán.
             </p>
             <Problem text={run.error || ""} />
+            {!run.execution &&
+              ["benchmark", "sampling", "storytelling"].includes(run.kind) && (
+                <button
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    try {
+                      const next = await api(
+                        `/compute/studies/${run.id}/prepare`,
+                        "POST",
+                        {},
+                      );
+                      setQuery({ run: next.id });
+                      runs.load();
+                    } catch (e) {
+                      setError(msg(e));
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  Chuẩn bị cohort Kaggle mới
+                </button>
+              )}
+            {run.execution && (
+              <div>
+                <p>
+                  Cohort GPU riêng · EXPERIMENTAL. Chạy notebook rồi import;
+                  không tái sử dụng baseline CPU.
+                </p>
+                {run.transfers?.map((key: string) => (
+                  <p key={key}>
+                    <a
+                      href={`/api/v1/compute/transfers/${key}/input.zip`}
+                      download
+                    >
+                      Tải gói {key.slice(0, 8)}
+                    </a>
+                  </p>
+                ))}
+                <Link to="/settings">
+                  Import bundle và xem Compute progress
+                </Link>
+              </div>
+            )}
             {!task &&
+              !run.execution &&
               ["blocked", "failed", "cancelled", "pending", "running"].includes(
                 run.status,
               ) && (

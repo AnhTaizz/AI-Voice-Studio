@@ -56,7 +56,10 @@ export type Project = {
   pause: number;
   segments: Segment[];
   exports: Export[];
-  configuration: { parameters: Record<string, number> };
+  configuration: {
+    parameters: Record<string, number>;
+    execution?: Record<string, unknown>;
+  };
   archived: boolean;
 };
 export type ProjectSummary = {

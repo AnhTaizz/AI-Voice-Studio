@@ -9,6 +9,7 @@ test-results/
 *.egg-info/
 .venv/
 .env
+frontend/dist-phase3b/
 build/
 dist/
 *.sqlite*

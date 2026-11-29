@@ -74,6 +74,7 @@ import {
 } from "./api";
 import css from "./style.module.css";
 import { ProviderSettings } from "./providers";
+import { ComputePanel } from "./compute";
 import { AssemblyABButton, QualityPage, PronunciationLabPage } from "./quality";
 
 type Player = { url: string; title: string };
@@ -1132,7 +1133,9 @@ function CreatePage() {
           <div className={css.generateRow}>
             <button
               className={css.secondary}
-              disabled={locked || !!previewTask || !draft.data.text.trim()}
+              disabled={
+                locked || !ready || !!previewTask || !draft.data.text.trim()
+              }
               onClick={preview}
             >
               <Play size={16} />
@@ -1141,7 +1144,7 @@ function CreatePage() {
             <button
               className={css.primary}
               onClick={generate}
-              disabled={locked || !ready}
+              disabled={locked || !ready || app.voices.length === 0}
             >
               {locked ? (
                 <LoaderCircle className={css.spin} size={19} />
@@ -1247,7 +1250,7 @@ function CreatePage() {
           voiceId={draft.data.voice_id}
           parameters={draft.data.parameters}
           pause={draft.data.pause}
-          disabled={locked}
+          disabled={locked || !ready}
           profile={draft.data.profile_id}
           onProfile={(id, channel) =>
             update({ profile_id: id || undefined, channel })
@@ -1437,6 +1440,11 @@ function EditorPage() {
       voiceConfig.pause !== p?.pause);
   async function render(action = "generate", segment_ids?: string[]) {
     try {
+      if (p?.configuration.execution && action !== "export") {
+        throw new Error(
+          "Cohort GPU dùng notebook và import bundle trong Compute. Không tự chuyển sang CPU.",
+        );
+      }
       if (changed) {
         await api("/projects/" + id, "PATCH", {
           voice_id: voiceConfig!.voice,
@@ -1580,13 +1588,18 @@ function EditorPage() {
             </div>
           )}
         </section>
+        <ComputePanel
+          projectId={id}
+          engine={p.engine}
+          onChanged={data.reload}
+        />
         <VoicePanel
           voiceId={voiceConfig?.voice || p.voice_id}
           parameters={
             voiceConfig ? voiceConfig.parameters : p.configuration.parameters
           }
           pause={voiceConfig?.pause ?? p.pause}
-          disabled={!!task}
+          disabled={!!task || !!p.configuration.execution}
           onChange={(voice, parameters, pause) =>
             setVoiceConfig({ voice, parameters, pause })
           }
@@ -2704,6 +2717,7 @@ function SettingsPage() {
         </div>
       </header>
       <ProviderSettings />
+      <ComputePanel />
       <section className={css.settingsCard}>
         <h2>Cấu hình kênh</h2>
         <p className={css.muted}>
