@@ -1,5 +1,9 @@
 # Storytelling Prosody & Voice Director Lite — 2026-11-29
 
+Historical sprint checkpoint. Phase 3B subsequently completed one authorized live Gemini Direction smoke
+and resumed the guarded CPU studies after RAM became available. See [current measurements and status](PHASE3B_REPORT.md).
+Voice Quality Approval remains pending; GPU execution is still unvalidated.
+
 **Engineering: implemented and validated subsets; sprint acceptance PARTIAL.**
 **Voice Quality Approval: PENDING Owner listening.** No emotional-control or naturalness improvement
 is claimed from metadata, schema validity, a passing WAV check or a small timing experiment.

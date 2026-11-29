@@ -1,5 +1,9 @@
 # Manual-host inference readiness — 2026-11-29
 
+Historical checkpoint. Phase 3B adds a pinned safe hybrid GPU loader, manual transport and new cohorts;
+real GPU execution still remains unvalidated. See [current report](PHASE3B_REPORT.md) and
+[runner guide](GPU_RUNNER_GUIDE.md) for the superseding implementation and acceptance boundaries.
+
 **Local ONNX batch runner implemented. Kaggle/Modal GPU execution NOT READY / NOT DISPATCHED.**
 No remote provider was enabled, account upgraded, paid compute started or model downloaded.
 The same runner entry point is prepared for an Owner-started notebook/container; this is not a tested

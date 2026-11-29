@@ -148,3 +148,33 @@ each validated audio/receipt atomically. Completed hashes/identities are recheck
 or an orphan is preserved and refused. Existing resource/worker guards remain. CPU manual-host preparation
 does not mean Kaggle/Modal/GPU Ready; GPU is refused pending safe loaders and reviewed platform artifacts.
 
+# Phase 3B portable GPU execution — ADR 0025
+
+The preceding CPU-only readiness limitation is superseded by an **experimental**, separately identified
+safe GPU loader and manual transport. There is still no verified GPU execution/READY provider.
+SynthesisRequest gains optional `execution` v1 (backend/runtime/artifacts/cohort). Legacy local requests
+omit it in SQLite, retain existing cache identity and normalize a missing field to None on comparison.
+Only explicit GPU/remote providers accept an execution envelope. Backend/cohort enters remote cache and
+manifest identity; GPU output never populates the legacy CPU cache or CPU EngineCatalog validation.
+
+Existing SQLite schema versions remain unchanged; transfer state uses an additive quality namespace.
+New remote projects/jobs preserve source originals and reserve durable IDs, initially PENDING. Existing
+startup recovery may mark an unclaimed reservation INTERRUPTED with zero attempts; the prepared transfer
+still awaits explicit import. No local RUNNING state is inferred from a remote session.
+Whole-subset integrity validation precedes production publication,
+then existing claims, atomic audio/receipt/manifest finalization and segment version commit are reused.
+Native audio existence/QC/SHA remain authoritative. Duplicate/restart import reconciles existing artifacts
+without another output/version. Conflicting audio, stale source/direction and unsupported preset identity
+are refused; explicit retries remain bounded. See REMOTE_EXECUTION.md for exact bounds and recovery.
+
+Settings/Production prepare/download/import are local operations; no provider SDK/network submission.
+CPU transport readiness does not bypass per-engine model/RAM checks. Kaggle remains EXPERIMENTAL and other
+GPU providers NOT_READY. Imported telemetry is Owner-supplied and unattested, never proof of GPU readiness.
+Current old servers remain available for unsaved work; new GPU cohorts require the Phase 3B runtime.
+
+Gemini local RPM/TPM/rolling-24h attempt caps are explicit configurable backend policy, distinct from
+unknown actual provider quota. OS environment overrides policy. Changes append an audit record and do not
+reset the shared one-key ledger. Owner authorized exactly one additional synthetic Direction generation;
+it succeeded, and the one-off cap was restored to 5 while all six historical attempts remained stored.
+No second generation, key rotation, model substitution, production story transfer or paid fallback.
+

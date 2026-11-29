@@ -74,3 +74,12 @@ Source-bound opt-in plans do not imply emotion control. No remote provider or re
 See [design](VOICE_DIRECTOR_DESIGN.md), [capability research](TTS_CAPABILITY_MATRIX.md),
 [GPU readiness](GPU_READINESS.md) and [report](STORYTELLING_PROSODY_REPORT.md).
 
+# ADR 0025 — Production-bound manual GPU transport (2026-11-30)
+
+Phase 3B explicitly authorizes portable execution preparation. Existing SQLite/Registry/finalization,
+segment versions and Quality Lab remain the production pipeline. A backend change creates a new cohort
+with pinned safetensors/runtime/codec identity. Local preparation/import does not authorize remote upload,
+execution, billing or provider READY. No microservice, paid dispatch or resident production worker.
+See [contract/recovery and disabled Modal design](REMOTE_EXECUTION.md),
+[manual Kaggle runner](GPU_RUNNER_GUIDE.md) and [execution evidence](PHASE3B_REPORT.md).
+

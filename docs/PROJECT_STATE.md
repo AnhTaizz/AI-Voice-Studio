@@ -1,4 +1,45 @@
-# Project state — 2026-11-29 (Asia/Bangkok)
+# Project state — 2026-11-30 (Asia/Bangkok)
+
+Phase 3B (ADR 0025): **local portable transport/recovery Engineering PASS; overall GPU delivery PARTIAL.
+Voice Quality Approval PENDING Owner listening.** Work is on `compute/phase3b`, preserving all five
+quality commits at `eb63428`. Main remains unchanged at `7c5af173`; no push or merge.
+Final gates: **181 offline PASS**, **14 isolated + 1 cached-real browser PASS**, Ruff/Prettier/TypeScript/
+Vite PASS, **1 installed Nano integration PASS**. Review preview: **http://127.0.0.1:7867/quality**.
+
+Manual Kaggle runner/notebook, pinned Linux dependency metadata, safe local CUDA/safetensors loader with
+ONNX CPU codec, per-segment resume, strict result import and separate GPU cohorts are implemented.
+Thirteen input ZIPs / 90 total items are prepared locally, including a two-item authored smoke.
+No Linux installation, weight download, GPU inference, remote upload/dispatch or paid compute occurred.
+Kaggle remains **EXPERIMENTAL**; Local GPU/Modal/Colab **NOT_READY**. Owner-imported metrics are unattested,
+never an automatic GPU READY signal. Original CPU studies/baselines are not mixed with GPU cohorts.
+
+Actual CPU cold/warm batches passed: Nano load 1.615 s, first/warm inference 1.175/1.550 s; Ngọc Huyền
+Turbo load 3.858 s, first/warm 1.905/1.717 s, worker-tree sampled peak 1,154,097,152 bytes. Both batches
+reuse 2/2 validated receipts without launching a worker. Normal Nano production integration passed.
+After RAM availability increased, all three existing studies completed under unchanged guards:
+**14 real exports** across sampling, nine-category storytelling A–E and older A–E; all technical QC PASS.
+Storytelling exports are 86.22–88.19 s; longer-trial worker peak reaches 1,645,826,048 bytes. Repeating the
+completed studies creates zero jobs/attempts and preserves all export hashes/mtimes; no listening winner.
+Short diagnostics do not establish sustained long-form performance or expressive quality.
+
+Owner's one additional synthetic Gemini Direction generation succeeded: **969 tokens, 2.744 s**, schema
+and cache validated. The temporary cap was explicitly restored to 5/rolling24h while all six attempt events
+were retained. Default local limits remain 1 RPM / 16,000 reserved TPM / 5 attempts; actual Gemini quota
+is unknown. No key rotation, paid fallback or real-story transfer. Settings makes local caps explicit.
+
+All pre-phase audio content, approved dictionary/feedback and legacy source data are checked against the
+Phase 3B snapshot/backups; authorized study progress and health telemetry are tracked separately.
+The original 517 WAV baseline is included in the larger 1,109-file pre-phase audit. No database reset,
+audio deletion or Owner application shutdown. One byte-identical Nano cache file had a timestamp refresh
+from the explicit integration test. Secrets remain backend-only; `.env` remains ignored.
+Final snapshot: 1,109 pre-phase WAV hashes preserved / 1,488 current files including cache/attempt copies;
+assets 6,086,863,464 bytes, free 31,398,035,456 bytes, phase-3 growth 2,282,138,075/3,221,225,472 bytes.
+
+See [current results, gates and blockers](PHASE3B_REPORT.md), [portable contract](REMOTE_EXECUTION.md),
+[manual GPU smoke procedure](GPU_RUNNER_GUIDE.md) and sanitized [validation evidence](evidence/phase3b/validation.json).
+The records below describe earlier checkpoints and are superseded by the Phase 3B evidence above.
+
+## Prior Storytelling Prosody checkpoint — 2026-11-29
 
 Storytelling Prosody / Voice Director Lite (ADR 0024): **Engineering acceptance PARTIAL;
 Voice Quality Approval PENDING Owner listening.** Source-bound contextual plans, explicit supported
