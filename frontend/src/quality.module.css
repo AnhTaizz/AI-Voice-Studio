@@ -3,6 +3,25 @@
   margin: auto;
   padding-bottom: 110px;
 }
+.sourceText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-left: 3px solid #a99bd7;
+  padding: 12px;
+  margin: 16px 0;
+  background: #f7f5fc;
+}
+.hash {
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+.json {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+}
 .page header {
   margin-bottom: 28px;
 }

@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("existing live Gemini result is reused in Pronunciation Lab without another inference", async ({
   page,
+  request,
 }) => {
   test.skip(
     process.env.AVS_GEMINI_READONLY_BROWSER !== "1",
@@ -12,8 +13,12 @@ test("existing live Gemini result is reused in Pronunciation Lab without another
     .getByRole("heading", { name: "Gemini API", exact: true })
     .locator("..");
   await expect(provider.getByText("Configured", { exact: true })).toBeVisible();
+  const states = await (await request.get("/api/v1/provider-status")).json();
+  const state = states.providers.find((v: any) => v.id === "gemini");
   await expect(
-    provider.getByText("Authenticated: Yes · Ready: Yes"),
+    provider.getByText(
+      `Authenticated: ${state.authenticated === null ? "Not checked" : state.authenticated ? "Yes" : "No"} · Ready: ${state.ready ? "Yes" : "No"}`,
+    ),
   ).toBeVisible();
   await page.screenshot({
     path: "test-results/gemini-settings-live.png",

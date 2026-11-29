@@ -76,6 +76,15 @@ export function ProviderSettings() {
               </p>
               <p>{reason(p.reason)}</p>
               {p.model && <p>Model: {p.model}</p>}
+              {p.local_budget && (
+                <p>
+                  Giới hạn thử nghiệm của ứng dụng:{" "}
+                  {p.local_budget.used_attempts}/
+                  {p.local_budget.rolling_24h_cap} lượt trong 24 giờ trượt, tối
+                  đa {p.local_budget.rpm_cap}/phút. Quota thực tế của Gemini:
+                  chưa biết.
+                </p>
+              )}
             </div>
           ))}
         </div>

@@ -19,6 +19,7 @@ import {
   type Task,
 } from "./api";
 import s from "./quality.module.css";
+import { DirectorPanel } from "./director";
 
 type Studio = {
   voices: Voice[];
@@ -306,6 +307,22 @@ export function QualityPage({ app }: { app: Studio }) {
             <FlaskConical size={17} />
             Tạo bộ A–E
           </button>
+          <button
+            disabled={busy}
+            onClick={() =>
+              setText(
+                config.storytelling.cases.map((v: any) => v.text).join("\n\n"),
+              )
+            }
+          >
+            Nạp corpus kể chuyện (9 nhóm)
+          </button>
+          <button
+            disabled={busy || !text.trim() || !!(task && active(task))}
+            onClick={() => start("storytelling")}
+          >
+            Tạo A–E storytelling
+          </button>
         </div>
         <details>
           <summary>Các biến được thử</summary>
@@ -322,6 +339,16 @@ export function QualityPage({ app }: { app: Studio }) {
           <p>
             Mặc định tạo production hiện tại được giữ nguyên. Chỉ anh mới chọn
             bản nghe phù hợp.
+          </p>
+        </details>
+        <details>
+          <summary>A–E storytelling thử những gì?</summary>
+          <p>
+            A: baseline; B: cùng raw A, adaptive pause; C: chia theo ngữ
+            cảnh/lượt thoại; D: direction với điều khiển engine hỗ trợ; E: kết
+            hợp C và D. Turbo D/E thử temperature 0,75 và khoảng nghỉ; không có
+            emotion control hay tốc độ trực tiếp. Các bản dùng cùng nội dung/từ
+            điển. Local plan không gửi corpus ra ngoài.
           </p>
         </details>
         <details>
@@ -349,6 +376,12 @@ export function QualityPage({ app }: { app: Studio }) {
           </button>
         </details>
       </section>
+      <DirectorPanel
+        text={text}
+        voice={voice}
+        sample={config?.smoke_text || ""}
+        app={app}
+      />
       <section className={s.card}>
         <label>
           Mở lượt thử
@@ -362,6 +395,7 @@ export function QualityPage({ app }: { app: Studio }) {
             <option value="">Chọn lượt đã lưu</option>
             {runs.rows.map((r) => (
               <option key={r.id} value={r.id}>
+                {r.kind === "storytelling" ? "Storytelling · " : "Sprint 01 · "}
                 {new Date(r.created * 1000).toLocaleString("vi-VN")} ·{" "}
                 {app.voices.find((v) => v.id === r.voice_id)?.name ||
                   r.voice_id}{" "}
@@ -394,6 +428,29 @@ export function QualityPage({ app }: { app: Studio }) {
               chẩn đoán.
             </p>
             <Problem text={run.error || ""} />
+            {!task &&
+              ["blocked", "failed", "cancelled", "pending", "running"].includes(
+                run.status,
+              ) && (
+                <button
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    try {
+                      await api(`/quality/runs/${run.id}/resume`, "POST", {
+                        request_key: uid(),
+                      });
+                      app.reload();
+                    } catch (e) {
+                      setError(msg(e));
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  Tiếp tục study đã lưu
+                </button>
+              )}
             {task && active(task) && (
               <button
                 onClick={() =>
