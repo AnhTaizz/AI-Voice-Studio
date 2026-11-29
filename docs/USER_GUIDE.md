@@ -113,3 +113,21 @@ Gợi ý dấu câu phải được chọn riêng; bản sửa mở thành bản
 JSON thủ công được kiểm tra schema; Gemini hỗ trợ mẫu thử theo quyền hiện tại, CLI chưa bật. Khi thiếu RAM, đóng bớt ứng dụng,
 chọn **Tiếp tục lượt này** hoặc tiếp tục trong Lịch sử. Guard Turbo vẫn là 2 GiB RAM khả dụng.
 Phụ đề mới mặc định dùng nguyên văn đã chỉnh sửa; mục tải xuống có thêm phụ đề spoken/phiên âm.
+
+Trong **Quality Lab → Voice Director Lite**, chọn project hoặc văn bản thử phía trên, rồi chọn **Phân tích
+kế hoạch đọc**. Local không gửi dữ liệu đi. Gemini hiện chỉ cho phép câu smoke cố định; hết giới hạn sẽ
+hiện lý do và dùng Local. Kế hoạch đã lưu hợp lệ được dùng lại, không tự gọi model khi mở trang.
+
+Chọn segment để xem ngữ cảnh, **Ý định đọc** và **Engine thực hiện được**. Có thể sửa kế hoạch rồi **Lưu sửa**;
+chỉ khi bấm **Áp dụng kế hoạch đã lưu vào project** thì điều khiển của project mới đổi. Audio cũ vẫn giữ.
+Turbo chưa thực thi được cảm xúc/nhấn giọng/tốc độ trực tiếp; nhãn cảm xúc không phải bằng chứng giọng đã đổi.
+
+Nghe **segment hiện tại / phiên bản trước**, **Tạo lại segment này**, rồi chọn loại lỗi, mốc giây và **Lưu
+feedback segment**. Feedback gắn đúng checksum audio và revision đã tạo; nếu audio/kế hoạch đổi, hãy nghe
+lại và tạo phiên bản mới trước khi nhận xét. Không có điểm chất lượng tự động.
+
+**Nạp corpus kể chuyện (9 nhóm)** rồi **Tạo A–E storytelling** để thử bộ nghiên cứu mới. Bộ này khác A–E
+Sprint 01; nội dung/từ điển giống nhau giữa các bản. Khi thiếu RAM, study giữ tiến độ và có thể **Tiếp tục
+study đã lưu** sau khi có đủ RAM. Các WAV Nano ngắn và giới hạn chưa kiểm chứng được ghi trong
+[báo cáo prosody](STORYTELLING_PROSODY_REPORT.md). Manual-host runner chỉ dành cho phiên máy được chọn
+thủ công; Kaggle/Modal/GPU chưa được bật trong ứng dụng.

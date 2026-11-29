@@ -1,5 +1,33 @@
 # Project state — 2026-11-29 (Asia/Bangkok)
 
+Storytelling Prosody / Voice Director Lite (ADR 0024): **Engineering acceptance PARTIAL;
+Voice Quality Approval PENDING Owner listening.** Source-bound contextual plans, explicit supported
+realization, Quality Lab editing/segment regeneration/structured feedback, nine-category synthetic corpus
+and manual-host batch/resume runner are implemented in the existing sprint worktree. No push/merge.
+Final gates: **162 offline PASS**, **12 isolated + 1 real cached-Gemini browser PASS**, lint/format/build PASS;
+real Nano normal worker + four-item batch PASS. Direction Gemini live/Turbo A–E/GPU remain unvalidated below.
+Prior validated Sprint 01 checkpoint is local commit `a1fac38`; main deployment remains `7c5af173`.
+
+SDK 3.8.5 source was traced and matches upstream `2e3532fd65c00fc1862cf8ba89f309899453b4f7`.
+Turbo has no verified general emotion/emphasis/direct pace control; `style` is ignored. Nano native speed
+changes duration. Four real short Nano WAVs pass technical QC: speed .92/1/1.08 → 2.22/2.05/1.90 s;
+model load 5.954 s, worker-tree peak 414.60 MiB. Warm repeat was slower in this run; no long-form inference.
+All four batch receipts reused without launching a worker. Separate installed Nano production integration
+PASS (129.64 s). Historical 517 WAV hashes/mtimes and old rows preserved; SQLite integrity `ok`.
+
+New Ngọc Huyền storytelling A–E run `2ef4cfcc71584aaef6c2e4191ddb90f4` is **BLOCKED by unchanged RAM
+guard** (802/2048 MiB at dispatch); no new Turbo WAV or voice winner. New Gemini Direction is **not live
+validated**: unchanged five-attempt local ledger is exhausted, so fixed authorized sample falls back Local
+with zero new inference. Actual provider quota remains unknown, independently of the local cap.
+GPU is **NOT READY**: upstream PyTorch tokenizer/codec uses `trust_remote_code=True`; safe local loaders,
+reviewed Linux/CUDA lock/artifacts and explicit provider dispatch authorization remain necessary.
+No guard lowered, new model/dependency downloaded, remote/paid compute, training or real-story transfer.
+Post-evidence assets: 5,738,855,901 bytes; free 31,850,524,672 bytes; phase-3 growth 1,934,130,512/3 GiB.
+
+See [sprint report and test evidence](STORYTELLING_PROSODY_REPORT.md),
+[capability matrix](TTS_CAPABILITY_MATRIX.md), [GPU readiness](GPU_READINESS.md) and
+[design](VOICE_DIRECTOR_DESIGN.md). The records below are prior checkpoints, not new-sprint acceptance.
+
 Environment/Gemini extension (ADR 0023): **Engineering PASS** with backend dotenv autoload (OS priority),
 credential filtering, placeholder-only example and Settings Configured/Authenticated/Ready states.
 The Owner `.env` remains ignored and unchanged; 20 credential values checked with no source/history/
