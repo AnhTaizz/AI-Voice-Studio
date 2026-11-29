@@ -154,6 +154,35 @@ def test_stale_segment_and_resolved_direction_refused(service, tmp_path):
     assert service.registry.job(t["request"]["items"][0]["job_id"])["attempts"] == 0
 
 
+def test_late_duplicate_conflict_refuses_entire_subset_before_new_claims(service, tmp_path):
+    import hashlib
+
+    w, p, remote = setup(service)
+    t = remote.prepare(p["id"], "late-conflicting-duplicate")
+    remote.import_result(t["id"], bundle(tmp_path, t, count=1))
+    path = bundle(tmp_path, t)
+    with zipfile.ZipFile(path) as archive:
+        contents = {e.filename: archive.read(e) for e in archive.infolist()}
+    value = json.loads(contents["result.json"])
+    old = value["items"][0]
+    name = "audio/" + old["job_id"] + ".wav"
+    changed = bytearray(contents[name])
+    changed[44:46] = b"\x01\x00"  # Still a valid non-silent PCM16 WAV, different content.
+    contents[name] = bytes(changed)
+    old["audio_sha256"] = hashlib.sha256(changed).hexdigest()
+    value["items"] = value["items"][1:] + [old]  # A new item precedes the conflicting duplicate.
+    contents["result.json"] = json.dumps(value).encode()
+    conflict = tmp_path / "valid-wav-conflicting-completion.zip"
+    with zipfile.ZipFile(conflict, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, data in contents.items():
+            archive.writestr(name, data)
+    with pytest.raises(ValueError, match="Existing audio differs"):
+        remote.import_result(t["id"], conflict)
+    project = w.get(t["project_id"])
+    assert sum(bool(s["current"]) for s in project["segments"]) == 1
+    assert service.registry.job(t["request"]["items"][1]["job_id"])["attempts"] == 0
+
+
 def test_import_crash_window_reconciles_actual_audio_once(service, tmp_path, monkeypatch):
     w, p, remote = setup(service, "Mai mỉm cười.")
     t = remote.prepare(p["id"], "crash-recovery")

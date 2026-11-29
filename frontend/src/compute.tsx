@@ -125,6 +125,11 @@ export function ComputePanel({
         dùng GPU cần thao tác riêng của Owner. Không có tự động dispatch hoặc
         chuyển sang trả phí.
       </p>
+      <p>
+        GPU dùng checkpoint riêng so với ONNX CPU, cùng revision và preset. Chất
+        âm tương đương chưa được kiểm chứng; kết quả được lưu thành cohort riêng
+        để so sánh.
+      </p>
       <div className={s.grid}>
         {state?.providers.map((p: any) => (
           <div key={p.id}>

@@ -299,6 +299,9 @@ class RemoteExecution:
                         raise ValueError(
                             "Production changed after remote preparation; preserve result and create a new cohort"
                         )
+                    prior_audio = self.service._output(item["job_id"]) / "narration.wav"
+                    if prior_audio.exists() and sha256(prior_audio) != row["audio_sha256"]:
+                        raise ValueError("Existing audio differs; preserve it and create a new cohort")
                 transfer.update(
                     status="importing",
                     owner=process_identity(),
