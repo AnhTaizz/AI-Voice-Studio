@@ -51,3 +51,18 @@ Owner approved the React/TypeScript presentation redesign. Static Vite build ser
 FastAPI monolith; SQLite workspace v2 adds drafts and durable UI tasks with migration backup.
 Registry/engine/provider/artifact contracts are preserved. See [decision and recovery details](WEB_UI_DESIGN.md).
 
+# ADR 0022 — Opt-in voice quality experiments (2026-11-29)
+
+Versioned pause/segmentation/sampling, additive pronunciation metadata and local/manual text intelligence,
+with controlled studies on cloned productions. Defaults and old artifacts remain compatible; no worker
+lifecycle or remote provider change. See [decision](VOICE_QUALITY_DESIGN.md),
+[execution report](VOICE_QUALITY_SPRINT_01.md) and [provider survey](QUALITY_PROVIDER_SURVEY.md).
+
+# ADR 0023 — Dotenv, credentials and Gemini text intelligence (2026-11-29)
+
+Owner authorized backend dotenv autoload and free-tier Gemini testing with non-sensitive synthetic text.
+OS settings win; credentials remain private; provider presence/authentication/readiness are distinct.
+No implicit network call or remote GPU dispatch. Gemini uses one fixed key/model, local quotas, strict
+JSON validation, cache and existing pronunciation approval. See [design](ENV_GEMINI_DESIGN.md) and
+[execution evidence](ENV_GEMINI_REPORT.md).
+

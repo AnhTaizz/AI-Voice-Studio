@@ -1,5 +1,42 @@
 # Project state — 2026-11-29 (Asia/Bangkok)
 
+Environment/Gemini extension (ADR 0023): **Engineering PASS** with backend dotenv autoload (OS priority),
+credential filtering, placeholder-only example and Settings Configured/Authenticated/Ready states.
+The Owner `.env` remains ignored and unchanged; 20 credential values checked with no source/history/
+bundle/log/artifact findings. Only one fixed numbered key was used; no rotation or paid fallback.
+Live synthetic Gemini `gemini-3.5-flash-lite` smoke succeeded: **538 tokens, 4.319 s, valid JSON**;
+repeat and real-browser use were cache hits with **0 external requests/0 new tokens**.
+Validation: **143 offline tests**, **9 isolated browser tests**, **1 real cached-Gemini browser test**,
+and **1 installed Nano worker integration** after environment filtering. Four development HTTP400
+schema-state refusals are retained; final wire schema is simplified with strict local bounds preserved.
+Only the fixed synthetic sample is authorized. Actual stories remain blocked pending separate Owner consent.
+The local development ledger retains all five generation attempts; cache/Local remain available while
+new requests are locally capped. Kaggle/Modal/CLI dispatch stays disabled; missing credentials are safe.
+See [environment/Gemini report](ENV_GEMINI_REPORT.md) and [ADR 0023](ENV_GEMINI_DESIGN.md).
+
+Original Sprint 01 snapshot below predates the Gemini authorization; ADR 0023 above supersedes its
+Gemini-disabled statements.
+
+Voice Quality Sprint 01 is implemented in isolated branch **`quality/voice-quality-sprint-01`**, worktree
+`E:\Projects\AI\AI-Content-Studio\.local\voice-studio\quality-sprint-01\repo`, from reviewed main `7c5af173`.
+No push/merge; main deployment/source remain unchanged. Preview: **http://127.0.0.1:7865/quality**.
+
+Sprint offline/browser **Engineering PASS**: 127 offline tests, Ruff lint/format, TypeScript/Vite build,
+5 existing + 2 new isolated browser tests and 1 real existing-audio A/B browser playback test.
+Turbo engine inference validation is **SKIPPED/BLOCKED** by unchanged 2 GiB available-RAM guard;
+saved A–E/sampling studies have no measured new audio results yet. Owner indicated RAM cleanup;
+last observed availability was still below the guard. No model downloads or external LLM/remote compute.
+
+Exact `7510c13d` baseline and actual .35 s pause verified/frozen. Raw-preserving adaptive assembly gives
+264.17 → 260.17 s, with A SHA identical to the original. Pronunciation Lab adds compatible scoped candidates,
+explicit approval and selective diff/reapply; local/manual JSON only. Production defaults unchanged.
+All 517 original WAV hashes/mtimes and old project/draft/voice rows preserved; SQLite integrity `ok`.
+Final audit: assets 5,732,911,923 bytes; E free 31,949,381,632 bytes; phase-3 growth 1,928,186,534/3 GiB.
+Exact baseline listening run: `90e51553a218d2b23db965b7697e5ad7`.
+**Voice Quality Approval remains PENDING Owner listening; no winner or verified pronunciation inferred.**
+See [Sprint report and artifact locations](VOICE_QUALITY_SPRINT_01.md), [ADR 0022](VOICE_QUALITY_DESIGN.md)
+and [provider survey](QUALITY_PROVIDER_SURVEY.md).
+
 GitHub origin: `https://github.com/AnhTaizz/AI-Voice-Studio.git`; branch **main**.
 Initial source publication was explicitly authorized by the Owner on 2026-11-29.
 The source snapshot excludes models, audio, databases, environments, cache and secrets;

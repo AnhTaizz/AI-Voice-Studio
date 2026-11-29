@@ -70,7 +70,8 @@ Input tối đa 600 ký tự cho một request; Production Studio chia script d�
 Cache nhận diện chính xác model/voice, tham số và cấu hình thực sự áp dụng.
 Ứng dụng không tự tải model khi generate; chỉ lệnh `install-model` mới thực hiện tải allowlist đã duyệt.
 
-Thiết lập lại: xem [SETUP.md](docs/SETUP.md). `.env.example` liệt kê cấu hình; không tự đọc `.env`.
+Thiết lập lại: xem [SETUP.md](docs/SETUP.md). Backend tự đọc `.env`; biến OS được ưu tiên.
+`.env.example` chỉ chứa placeholder. Xem [cấu hình và Gemini](docs/ENV_GEMINI_REPORT.md).
 Kiểm thử: dùng Python trong `envs/app`, `python -m pytest -q -m 'not integration'` tại repository.
 Đặt `AVS_RUN_INTEGRATION=1` cùng `AVS_ASSETS_DIR`, `AVS_ENGINE_PYTHON` để kiểm thử engine thật.
 

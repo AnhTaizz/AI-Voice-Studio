@@ -78,7 +78,12 @@ export type Task = {
   stage: string;
   error: string | null;
   created: number;
-  payload: { action: string; draft_id?: string; revision?: number };
+  payload: {
+    action: string;
+    draft_id?: string;
+    revision?: number;
+    run_id?: string;
+  };
   result: any;
 };
 export type DraftData = {

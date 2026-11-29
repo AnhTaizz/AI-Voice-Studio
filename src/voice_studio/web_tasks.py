@@ -16,8 +16,9 @@ class Conflict(ValueError):
 
 
 class StudioTasks:
-    def __init__(self, workspace):
+    def __init__(self, workspace, handlers=None):
         self.w = workspace
+        self.handlers = handlers or {}
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="studio")
         self.guard = threading.Lock()
         self.owner = process_identity()
@@ -111,7 +112,7 @@ class StudioTasks:
                 task["status"] = "cancelled"
             elif task["status"] == "running":
                 task["status"] = "stop_requested"
-                if task["project_id"]:
+                if task["project_id"] and task["payload"]["action"] not in self.handlers:
                     try:
                         self.w.cancel(task["project_id"])
                     except KeyError:
@@ -130,7 +131,11 @@ class StudioTasks:
             payload = task["payload"]
             action = payload["action"]
             pid = task["project_id"]
-            if action == "compare":
+            if action in self.handlers:
+                result = self.handlers[action](task, lambda: self.get(key)["status"] == "stop_requested")
+                task = self.get(key)
+                task["result"] = result
+            elif action == "compare":
                 result = {"results": [], "text": payload["text"]}
                 for voice in payload["voice_ids"]:
                     if self.get(key)["status"] == "stop_requested":
@@ -168,7 +173,12 @@ class StudioTasks:
                 if all(self.w.valid(s) for s in p["segments"]):
                     task.update(stage="assembly")
                     self.save(task)
-                    result = self.w.export(pid, payload.get("pause", p["pause"]))
+                    result = self.w.export(
+                        pid,
+                        payload.get("pause", p["pause"]),
+                        payload.get("assembly_policy", "legacy-fixed-v1"),
+                        payload.get("subtitle_source", "original"),
+                    )
                     task["result"] = dict(export_version=result["manifest"]["export_version"])
             task.update(status="succeeded", stage="complete", ended=time.time())
         except Exception as exc:

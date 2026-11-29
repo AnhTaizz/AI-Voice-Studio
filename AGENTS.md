@@ -27,4 +27,4 @@ Shared assets: configure `AVS_ASSETS_DIR`; the owner's initial location is
 - Do not push, merge, publish, train models or start paid compute as part of this bootstrap.
 
 Run commands using `scripts/Invoke-Studio.ps1`, or set the environment explicitly and use the app Python.
-The `.env.example` file is documentation, not an automatically loaded configuration file.
+Backend startup loads `.env` with OS precedence (ADR 0023). `.env.example` is documentation only.

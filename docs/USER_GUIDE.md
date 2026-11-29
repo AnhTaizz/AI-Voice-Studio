@@ -86,3 +86,30 @@ Chạy lại sẽ bỏ qua cài đặt khi lock/dependencies còn hợp lệ. Ru
 
 Engineering PASS không thay thế Voice Quality Approval. Luôn nghe kiểm tra phát âm, nội dung và quyền
 sử dụng giọng trước khi xuất bản. Không suy ra hiệu năng audio dài từ một bản nghe thử ngắn.
+# Voice Quality Sprint 01 · bản thử riêng
+
+**Cấu hình mới:** backend tự đọc `.env` khi khởi động; biến OS được ưu tiên. Worktree sprint dùng chung
+file `.env` ở checkout chính khi không có file riêng. Lưu file rồi khởi động lại backend để nhận thay đổi;
+không dán key vào React hoặc chat. `.env.example` chỉ là danh mục placeholder.
+
+**Cài đặt → Provider & credentials** phân biệt Configured / Authenticated / Ready. Phát hiện key không
+tự gọi API. Gemini hiện chỉ được phép xử lý câu smoke do ứng dụng viết. Trong Pronunciation Lab, chọn
+Gemini rồi **Dùng câu smoke Gemini**, sau đó bấm phân tích. Kết quả đã lưu dùng cache; đọc chỉ số requests/
+tokens/cache trong diagnostics. Phiên âm và native reading vẫn cần anh xác minh/nghe trước khi duyệt.
+Số/viết tắt/ký hiệu cũng là ứng viên cách đọc, không tự sửa nguyên văn. JSON Builder v2 có thể tải và nhập lại.
+Khi lỗi/quota, **Tiếp tục bằng Local** giữ nguyên nội dung. Kaggle/Modal/CLI chưa bật dispatch.
+
+Mở `http://127.0.0.1:7865/quality` trên máy đang chạy bản sprint. Bản main vẫn ở cổng 7864.
+Chọn **Nghe so sánh** để nghe bản gốc, bộ A–E hoặc A/B khoảng nghỉ. Có thể xáo trộn thứ tự,
+ẩn/hiện cấu hình và lưu bản mình thích sau khi nghe. Chỉ số kỹ thuật không chấm chất lượng giọng.
+Trong trình biên tập, **Nghe A/B khoảng nghỉ** tạo hai bản trên dự án sao chép; audio cũ được giữ.
+
+**Từ điển → Pronunciation Lab**: chọn dự án/giọng/phạm vi, phát hiện tên, sửa tối đa 5 ứng viên,
+nghe từng cách đọc trong câu hoàn chỉnh rồi tự chọn **Duyệt cách đọc này**.
+Các phiên âm local là giả thuyết; native reading để trống khi chưa biết. Dùng **Xem diff áp dụng từ điển**
+và **Áp dụng diff đã kiểm tra** để chỉ tạo lại các đoạn thay đổi. Phiên bản audio trước vẫn nghe được.
+Gợi ý dấu câu phải được chọn riêng; bản sửa mở thành bản nháp mới, không ghi đè truyện hiện có.
+
+JSON thủ công được kiểm tra schema; Gemini hỗ trợ mẫu thử theo quyền hiện tại, CLI chưa bật. Khi thiếu RAM, đóng bớt ứng dụng,
+chọn **Tiếp tục lượt này** hoặc tiếp tục trong Lịch sử. Guard Turbo vẫn là 2 GiB RAM khả dụng.
+Phụ đề mới mặc định dùng nguyên văn đã chỉnh sửa; mục tải xuống có thêm phụ đề spoken/phiên âm.

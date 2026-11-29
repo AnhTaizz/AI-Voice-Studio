@@ -16,6 +16,9 @@ class Settings:
 
     @classmethod
     def from_env(cls):
+        from .dotenv import load_project_env
+
+        load_project_env()
         raw = os.environ.get("AVS_ASSETS_DIR")
         if not raw:
             raise ValueError("Set AVS_ASSETS_DIR to an external assets directory (see .env.example)")

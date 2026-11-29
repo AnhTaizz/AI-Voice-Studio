@@ -81,3 +81,45 @@ Cancellation is acknowledged after a segment boundary. Output validation and dom
 Workspace schema 2 adds `studio_drafts`/`studio_tasks`; migration saves a versioned SQLite backup.
 Registry schema remains 3. See [ADR 0020](WEB_UI_DESIGN.md) and [user guide](USER_GUIDE.md).
 
+# Optional quality extension — 2026-11-29
+
+`studio_quality_state` is an additive namespaced JSON table with its own version 1 and a pre-extension
+SQLite backup. Workspace PRAGMA stays 2; registry stays 3. Old readers ignore this table.
+Only explicitly approved, enabled and compatible pronunciation rules participate in the existing
+one-pass dictionary. Reapply requires a fresh diff token, preserves audio history, and invalidates only
+changed spoken segments. Native reading and candidate provenance do not imply verification.
+
+Turbo accepts opt-in `parameters.experiment` with `version=quality-sprint-01-v1`; unknown fields,
+nonfinite/bool values and unsupported seed/speed/emotion are rejected. Fully expanded settings enter
+job manifests and cache identity; actual engine configuration and internal chunk trace enter metrics.
+Study model/voice configuration is pinned; silent substitution on resume is refused.
+
+`legacy-fixed-v1` remains the export default. `adaptive-silence-v1` measures 10 ms edge windows at PCM16
+peak <=64, adds only the deficit to versioned boundary targets, and never trims/fades. Timestamps include
+integer PCM frames. New `subtitles.srt` defaults to current edited original text. Optional
+`subtitles.spoken.srt` is derived from that immutable export manifest; old exports are not rewritten.
+
+Quality studies use their own projects and durable tasks, bounded existing job retries, explicit manual
+resume and resource guards. Completed valid artifacts are reconciled/reused after restart; corruption
+fails visibly instead of overwriting. Owner preference does not automatically approve voice quality.
+Local/disabled/manual JSON modes never send scripts externally. Live Gemini/CLI remain unavailable.
+
+# Credential/Gemini extension — 2026-11-29
+
+ADR 0023 supersedes the Gemini-disabled statement above: Owner authorized a free-tier synthetic smoke.
+`Settings.from_env()` autoloads `.env` with OS precedence; `.env.example` is documentation only.
+An isolated worktree can locate the main checkout's `.env`; `AVS_ENV_FILE` selects a path explicitly.
+Credentials never enter DTOs/manifests/frontend, and TTS child environments remove them. API JSON writes
+reject accidental credential content before persistence. `.env` and `.env.*` remain ignored.
+
+Provider status is an allowlisted DTO: Configured is presence; Authenticated requires explicit verification;
+Ready requires successful validated output and current policy. Startup/status GET performs no live request.
+Readiness is process-local, not a promise of remaining provider quota. Missing optional credentials are safe.
+
+Gemini is text intelligence, independent of TTS/compute. Structured Builder v2 adds unapproved numeric/
+abbreviation/symbol readings and anchored dialogue/thought/narration/boundary suggestions. No story rewrite,
+automatic pronunciation approval or overwrite. Existing compatible approved rules and knowledge are reused;
+only unknown terms are sent, with known terms masked. Cache/budget records are additive namespaces in the
+existing extension table. No SQLite version bump, new dependency, external LLM CLI or remote GPU adapter.
+Current authorization permits only the exact built-in synthetic sample; real scripts require separate consent.
+

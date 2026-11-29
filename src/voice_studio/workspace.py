@@ -13,6 +13,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .artifacts import atomic_copy, atomic_text, write_json
+from .assembly import LEGACY, boundary_plan, policy_config
 from .audio import inspect_wav
 from .contracts import SynthesisRequest
 from .library import default_parameters
@@ -155,10 +156,13 @@ class Workspace:
                 )
         return payload
 
-    def spoken(self, text, channel="", project=""):
+    def spoken(self, text, channel="", project="", voice_id=""):
         applicable = {}
         rank = {"global": 0, "channel": 1, "project": 2}
-        for e in sorted(self.entries(), key=lambda e: rank[e["scope"]]):
+        from .pronunciation import extended_rules
+
+        entries = self.entries() + extended_rules(self, voice_id)
+        for e in sorted(entries, key=lambda e: rank[e["scope"]]):
             if e["enabled"] and (
                 e["scope"] == "global"
                 or e["scope_id"] == ({"channel": channel, "project": project}.get(e["scope"]))
@@ -221,16 +225,24 @@ class Workspace:
         parameters=None,
         profile_id=None,
         production_id=None,
+        segmentation_policy="legacy-280-v1",
+        protected_terms=(),
+        pause=None,
     ):
         preflight(self.settings, 1024**2)
         if not name.strip() or len(text) > 1000000:
             raise ValueError("Name required; script limit 1M characters")
         config = self.snapshot(voice_id, parameters)
+        requested_pause = pause
         pause = 0.2
         if profile_id:
             profile = next(p for p in self.entries("profiles") if p["id"] == profile_id)
             config = profile["configuration"]
             pause = profile["pause"]
+        if requested_pause is not None:
+            if type(requested_pause) not in (int, float) or not 0 <= requested_pause <= 5:
+                raise ValueError("Pause must be 0..5 seconds")
+            pause = float(requested_pause)
         key = production_id or uuid.uuid4().hex
         if not re.fullmatch("[a-f0-9]{32}", key):
             raise ValueError("Invalid production ID")
@@ -246,8 +258,18 @@ class Workspace:
             return existing
         segments = []
         limit = min(limit, config["model"]["capabilities"]["max_input_chars"])
-        for index, original in enumerate(segment_text(text, limit)):
-            spoken, revision = self.spoken(original, channel, key)
+        if segmentation_policy == "legacy-280-v1":
+            chunks = segment_text(text, limit)
+        elif segmentation_policy == "sentence-names-v1":
+            from .segmentation import semantic_segments
+
+            chunks = semantic_segments(text, min(limit, 140), protected_terms)
+        else:
+            raise ValueError("Unsupported segmentation policy")
+        for index, original in enumerate(chunks):
+            from .pronunciation import pronunciation_receipt
+
+            spoken, revision = self.spoken(original, channel, key, config["voice"]["id"])
             if len(spoken) > config["model"]["capabilities"]["max_input_chars"]:
                 raise ValueError("Dictionary expansion exceeds engine limit; shorten segment")
             segments.append(
@@ -263,6 +285,9 @@ class Workspace:
                     versions=[],
                     current=None,
                     error=None,
+                    pronunciation_provenance=pronunciation_receipt(
+                        self, original, channel, key, config["voice"]["id"]
+                    ),
                 )
             )
         p = dict(
@@ -280,6 +305,7 @@ class Workspace:
             status="pending",
             cancel_requested=False,
             archived=False,
+            segmentation_policy=segmentation_policy,
         )
         self.save(p)
         return p
@@ -292,7 +318,7 @@ class Workspace:
                 raise ValueError(
                     "Đoạn đã được sửa ở tab khác. Nội dung đang soạn vẫn được giữ để bạn kiểm tra."
                 )
-            spoken, revision = self.spoken(text, p["channel"], key)
+            spoken, revision = self.spoken(text, p["channel"], key, p["configuration"]["voice"]["id"])
             if (
                 not spoken.strip()
                 or len(spoken) > p["configuration"]["model"]["capabilities"]["max_input_chars"]
@@ -308,6 +334,11 @@ class Workspace:
                 review="UNREVIEWED",
                 job_id=None,
                 error=None,
+            )
+            from .pronunciation import pronunciation_receipt
+
+            s["pronunciation_provenance"] = pronunciation_receipt(
+                self, text, p["channel"], key, p["configuration"]["voice"]["id"]
             )
             # current/version artifacts are retained; stale audio is never exported as current text.
             p["status"] = "pending"
@@ -356,7 +387,7 @@ class Workspace:
                 count = 1
             replacements = []
             for offset, chunk in enumerate(chunks):
-                spoken, revision = self.spoken(chunk, p["channel"], key)
+                spoken, revision = self.spoken(chunk, p["channel"], key, p["configuration"]["voice"]["id"])
                 if (
                     not spoken.strip()
                     or len(spoken) > p["configuration"]["model"]["capabilities"]["max_input_chars"]
@@ -508,7 +539,10 @@ class Workspace:
             self.save(p)
             return p
 
-    def export(self, key, pause=None):
+    def export(self, key, pause=None, assembly_policy=LEGACY, subtitle_source="original"):
+        policy = policy_config(assembly_policy)
+        if subtitle_source not in ("original", "spoken"):
+            raise ValueError("Subtitle source must be original or spoken")
         with self.lock(key):
             p = self.get(key)
             if not all(self.valid(s) for s in p["segments"]):
@@ -520,7 +554,14 @@ class Workspace:
                 Path(self.service._output(s["current"]["job_id"]) / "narration.wav").stat().st_size
                 for s in p["segments"]
             )
-            preflight(self.settings, expected * 3 + 1024**2)
+            paths = [self.service._output(s["current"]["job_id"]) / "narration.wav" for s in p["segments"]]
+            boundaries = [
+                boundary_plan(
+                    paths[i - 1], paths[i], p["segments"][i - 1]["original"], pause, assembly_policy
+                )
+                for i in range(1, len(paths))
+            ]
+            preflight(self.settings, expected * 3 + sum(b["added_frames"] * 2 for b in boundaries) + 1024**2)
             root = self.settings.assets / "productions" / key / "exports"
             version = uuid.uuid4().hex
             temporary = root / (version + ".part")
@@ -541,7 +582,7 @@ class Workspace:
                     if quality["sample_rate"] != rate:
                         raise ValueError("Mixed sample rates require explicit processing; not supported")
                     if i:
-                        gap = round(pause * rate)
+                        gap = boundaries[i - 1]["added_frames"]
                         output.writeframes(b"\0\0" * gap)
                         frame += gap
                     start = frame / rate
@@ -554,22 +595,27 @@ class Workspace:
                         position=i,
                         start=start,
                         end=frame / rate,
+                        start_frame=round(start * rate),
+                        end_frame=frame,
                         original=s["original"],
                         spoken=s["spoken"],
                         artifact=f"segments/{i:05d}.wav",
                         sha256=s["current"]["sha256"],
                         job_id=s["current"]["job_id"],
+                        dictionary_fingerprint=s["dictionary_fingerprint"],
+                        pronunciation_provenance=s.get("pronunciation_provenance", []),
                         review=s["review"],
                     )
                     timestamps.append(item)
                     atomic_copy(path, temporary / item["artifact"])
                     srt.append(
-                        f"{i + 1}\n{srt_time(start)} --> {srt_time(frame / rate)}\n{s['spoken'].strip()}\n"
+                        f"{i + 1}\n{srt_time(start)} --> {srt_time(frame / rate)}\n{s[subtitle_source].strip()}\n"
                     )
             with (temporary / "narration.wav").open("r+b") as stream:
                 os.fsync(stream.fileno())
             quality = technical_qc(temporary / "narration.wav")
             atomic_text(temporary / "script.original.txt", p["original_script"])
+            atomic_text(temporary / "script.edited.txt", "".join(s["original"] for s in p["segments"]))
             atomic_text(temporary / "script.spoken.txt", "".join(s["spoken"] for s in p["segments"]))
             atomic_text(temporary / "subtitles.srt", "\n".join(srt))
             write_json(
@@ -589,6 +635,25 @@ class Workspace:
                 else "UNREVIEWED",
                 commercial_rights_status="NOT_CLEARED_OWNER_RIGHTS_REVIEW_REQUIRED",
                 pause=pause,
+                assembly_policy=policy,
+                assembly_boundaries=boundaries,
+                subtitle_source=subtitle_source,
+                assembly_fingerprint=fingerprint(
+                    dict(
+                        policy=policy,
+                        pause=pause,
+                        subtitle_source=subtitle_source,
+                        segments=[
+                            dict(
+                                id=s["id"],
+                                sha256=s["current"]["sha256"],
+                                original=s["original"],
+                                spoken=s["spoken"],
+                            )
+                            for s in p["segments"]
+                        ],
+                    )
+                ),
                 processing="native mono PCM16; no normalization/resampling",
                 mp3="NOT_EXPORTED_ENCODER_NOT_CONFIGURED",
                 assembly_seconds=time.perf_counter() - started,
@@ -601,6 +666,8 @@ class Workspace:
                     artifact=f"productions/{key}/exports/{version}",
                     duration=quality["duration_seconds"],
                     sha256=manifest["audio_sha256"],
+                    assembly_policy=assembly_policy,
+                    subtitle_source=subtitle_source,
                 )
             )
             self.save(p)

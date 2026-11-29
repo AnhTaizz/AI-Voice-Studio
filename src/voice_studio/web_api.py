@@ -66,6 +66,22 @@ def create_app(service=None, frontend=None, legacy=False):
 
     @app.middleware("http")
     async def local_requests(request, call_next):
+        if (
+            request.method in ("POST", "PUT", "PATCH", "DELETE")
+            and request.url.path.startswith("/api/")
+            and "application/json" in request.headers.get("content-type", "")
+        ):
+            from .dotenv import reject_credentials
+
+            try:
+                payload = await request.body()
+                if payload:
+                    reject_credentials(json.dumps(json.loads(payload), ensure_ascii=False))
+            except (ValueError, UnicodeError):
+                return JSONResponse(
+                    {"message": "JSON không hợp lệ hoặc chứa credential; yêu cầu đã bị từ chối."},
+                    status_code=400,
+                )
         path = request.scope["path"]
         if legacy and (path in ("/config", "/info") or path.startswith("/gradio_api/")):
             request.scope["path"] = "/legacy" + path
@@ -151,6 +167,7 @@ def create_app(service=None, frontend=None, legacy=False):
                 "action": task["payload"]["action"],
                 "draft_id": task["payload"].get("draft_id"),
                 "revision": task["payload"].get("revision"),
+                "run_id": task["payload"].get("run_id"),
             },
             "error": public_error(task["error"]) if task["error"] else None,
         }
@@ -273,6 +290,7 @@ def create_app(service=None, frontend=None, legacy=False):
             body.get("channel", ""),
             parameters=params,
             profile_id=None,
+            pause=body.get("pause"),
         )
         return project(p["id"])
 
@@ -343,7 +361,7 @@ def create_app(service=None, frontend=None, legacy=False):
                     raise Conflict("Đoạn đã được sửa ở tab khác. Nội dung đang soạn vẫn được giữ.")
                 replacements = []
                 for i, chunk in enumerate(chunks):
-                    spoken, revision = w.spoken(chunk, p["channel"], key)
+                    spoken, revision = w.spoken(chunk, p["channel"], key, p["configuration"]["voice"]["id"])
                     if len(spoken) > cap:
                         raise ValueError("Cách đọc quá dài. Hãy rút gọn hoặc chia nhỏ đoạn.")
                     s = {
@@ -373,7 +391,7 @@ def create_app(service=None, frontend=None, legacy=False):
             p = w.get(key)
             cap = p["configuration"]["model"]["capabilities"]["max_input_chars"]
             for chunk in segment_text(body["text"], min(280, cap)):
-                spoken, revision = w.spoken(chunk, p["channel"], key)
+                spoken, revision = w.spoken(chunk, p["channel"], key, p["configuration"]["voice"]["id"])
                 if len(spoken) > cap:
                     raise ValueError("Nội dung đọc quá dài sau khi áp dụng từ điển.")
                 p["segments"].append(
@@ -453,6 +471,7 @@ def create_app(service=None, frontend=None, legacy=False):
                     channel=data.get("channel", ""),
                     parameters=params,
                     profile_id=None,
+                    pause=data.get("pause", 0.2),
                 ),
                 pause=data.get("pause", 0.2),
             ),
@@ -461,6 +480,11 @@ def create_app(service=None, frontend=None, legacy=False):
 
     @app.post("/api/v1/projects/{key}/render", status_code=202)
     def render_project(key, body: dict):
+        from .assembly import policy_config
+
+        policy_config(body.get("assembly_policy", "legacy-fixed-v1"))
+        if body.get("subtitle_source", "original") not in ("original", "spoken"):
+            raise ValueError("Subtitle source không hợp lệ")
         p = w.get(safe_id(key))
         action = body.get("action", "generate")
         if action not in ("generate", "regenerate", "export"):
@@ -469,7 +493,13 @@ def create_app(service=None, frontend=None, legacy=False):
         if selected and any(s not in {x["id"] for x in p["segments"]} for s in selected):
             raise ValueError("Không tìm thấy đoạn")
         return tasks.submit(
-            dict(action=action, segment_ids=selected, pause=body.get("pause", p["pause"])),
+            dict(
+                action=action,
+                segment_ids=selected,
+                pause=body.get("pause", p["pause"]),
+                assembly_policy=body.get("assembly_policy", "legacy-fixed-v1"),
+                subtitle_source=body.get("subtitle_source", "original"),
+            ),
             body["request_key"],
             key,
         )
@@ -534,7 +564,7 @@ def create_app(service=None, frontend=None, legacy=False):
         if task["status"] not in ("failed", "interrupted", "cancelled"):
             raise Conflict("Tác vụ này không cần tiếp tục.")
         payload = task["payload"]
-        if task["project_id"]:
+        if task["project_id"] and payload["action"] not in tasks.handlers:
             try:
                 p = w.get(task["project_id"])
                 payload = dict(action="generate", pause=p["pause"])
@@ -560,6 +590,18 @@ def create_app(service=None, frontend=None, legacy=False):
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
         if sha256(directory / "narration.wav") != manifest["audio_sha256"]:
             raise ValueError("Audio đã thay đổi hoặc bị hỏng. Hãy xuất lại bản thu.")
+        if name == "subtitles.spoken.srt":
+            from .workspace import srt_time
+
+            text = "\n".join(
+                f"{i + 1}\n{srt_time(s['start'])} --> {srt_time(s['end'])}\n{s['spoken'].strip()}\n"
+                for i, s in enumerate(manifest["segments"])
+            )
+            return Response(
+                text,
+                media_type="text/plain; charset=utf-8",
+                headers={"Content-Disposition": f'attachment; filename="{key[:8]}-subtitles.spoken.srt"'},
+            )
         if name == "bundle.zip":
             for segment in manifest["segments"]:
                 if sha256(directory / segment["artifact"]) != segment["sha256"]:
@@ -584,6 +626,7 @@ def create_app(service=None, frontend=None, legacy=False):
                 "quality_report.json",
                 "script.original.txt",
                 "script.spoken.txt",
+                "script.edited.txt",
             ):
                 raise KeyError(name)
             path = directory / name
@@ -601,7 +644,12 @@ def create_app(service=None, frontend=None, legacy=False):
 
     @app.post("/api/v1/pronunciation-preview")
     def preview_dictionary(body: dict):
-        spoken, revision = w.spoken(body.get("text", ""), body.get("channel", ""), body.get("project", ""))
+        voice_id = body.get("voice_id", "")
+        if body.get("project"):
+            voice_id = w.get(safe_id(body["project"]))["configuration"]["voice"]["id"]
+        spoken, revision = w.spoken(
+            body.get("text", ""), body.get("channel", ""), body.get("project", ""), voice_id
+        )
         return dict(spoken=spoken, fingerprint=revision)
 
     @app.get("/api/v1/profiles")
@@ -625,6 +673,10 @@ def create_app(service=None, frontend=None, legacy=False):
             ram_available=psutil.virtual_memory().available,
             providers=list(service.providers),
         )
+
+    from .quality_api import register_quality_routes
+
+    register_quality_routes(app, w, tasks, idle, safe_id, public_error)
 
     if legacy:
         import gradio as gr
