@@ -12,7 +12,7 @@ from .library import default_parameters
 from .pronunciation import PronunciationLab
 from .quality_service import QualityStudio, substitute
 from .quality_store import QualityStore
-from .resources import sha256
+from .resources import exclusive_lock, sha256
 from .text_intelligence import TextIntelligenceRouter, bounded_text, text_hash
 
 
@@ -21,6 +21,11 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
     lab = PronunciationLab(w, store)
     intelligence = TextIntelligenceRouter(store)
     quality = QualityStudio(w, store)
+    from .direction_service import DirectionStudio
+
+    director = DirectionStudio(w, store, intelligence.gemini)
+    quality.director = director
+    app.state.director = director
     tasks.handlers.update(
         quality_benchmark=quality.execute, quality_ab=quality.execute, quality_sampling=quality.execute
     )
@@ -58,6 +63,7 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
             policies=[policy_config(LEGACY), policy_config(ADAPTIVE)],
             providers=intelligence.status(),
             smoke_text=SMOKE_TEXT,
+            storytelling=quality.storytelling_corpus(),
         )
 
     @app.get("/api/v1/quality/baseline/audio")
@@ -78,11 +84,38 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
     def run(key):
         return dto(store.get("run", safe_id(key)))
 
+    @app.post("/api/v1/quality/runs/{key}/resume", status_code=202)
+    def resume_run(key, body: dict):
+        key = safe_id(key)
+        run = store.get("run", key)
+        with exclusive_lock(w.settings.assets / "locks/quality-submit" / (key + ".lock")):
+            active = next(
+                (
+                    t
+                    for t in tasks.list()
+                    if t["payload"].get("run_id") == key
+                    and t["status"] in ("queued", "running", "stop_requested")
+                ),
+                None,
+            )
+            task = active or tasks.submit(
+                dict(
+                    action="quality_sampling"
+                    if run["kind"] == "sampling"
+                    else "quality_ab"
+                    if run["kind"] == "assembly_ab"
+                    else "quality_benchmark",
+                    run_id=key,
+                ),
+                body["request_key"],
+            )
+            return dict(run_id=key, task_id=task["id"], status=task["status"])
+
     @app.post("/api/v1/quality/runs", status_code=202)
     def create_run(body: dict):
         kind = body.get("kind", "benchmark")
-        if kind not in ("benchmark", "sampling"):
-            raise ValueError("Chọn benchmark hoặc sampling study")
+        if kind not in ("benchmark", "sampling", "storytelling"):
+            raise ValueError("Chọn benchmark, storytelling hoặc sampling study")
         key = body["request_key"]
         frozen = {k: v for k, v in body.items() if k != "request_key"}
         result = quality.prepare(frozen, key, kind)
@@ -241,3 +274,35 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
     @app.post("/api/v1/intelligence/apply")
     def apply_suggestions(body: dict):
         return intelligence.apply(body["text"], body["cache_key"], body["approved_indices"])
+
+    @app.post("/api/v1/quality/direction")
+    def create_direction(body: dict):
+        binding = director.binding(
+            body.get("text"),
+            body.get("voice_id"),
+            safe_id(body["project_id"]) if body.get("project_id") else None,
+        )
+        return director.create(binding, body.get("mode", "local"), body.get("response"))
+
+    @app.get("/api/v1/quality/direction/{key}")
+    def get_direction(key):
+        return director.get(safe_id(key))
+
+    @app.put("/api/v1/quality/direction/{key}")
+    def edit_direction(key, body: dict):
+        return director.edit(safe_id(key), body["revision"], body["directions"])
+
+    @app.post("/api/v1/quality/direction/{key}/apply")
+    def apply_direction(key, body: dict):
+        pid = safe_id(body["project_id"])
+        idle(pid)
+        return director.apply_to_project(safe_id(key), pid)
+
+    @app.post("/api/v1/quality/direction/{key}/feedback")
+    def direction_feedback(key, body: dict):
+        return director.feedback(safe_id(key), body)
+
+    @app.get("/api/v1/quality/direction/{key}/feedback")
+    def get_feedback(key):
+        director.get(safe_id(key))
+        return [row for row in store.list("direction_feedback") if row["plan_id"] == key]

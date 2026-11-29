@@ -123,3 +123,28 @@ only unknown terms are sent, with known terms masked. Cache/budget records are a
 existing extension table. No SQLite version bump, new dependency, external LLM CLI or remote GPU adapter.
 Current authorization permits only the exact built-in synthetic sample; real scripts require separate consent.
 
+# Voice Director Lite — ADR 0024
+
+Direction plans are source/configuration/dictionary-bound, versioned annotations with before/after context.
+Narration type, speaker/emotional intent, intensity, pace, exact emphasis anchors, pause intent,
+pronunciation references and confidence remain separate from effective controls. Mutable voice favorites
+are excluded from plan identity. Original script is never rewritten. Valid plans and Owner edits are reused;
+schema/source checks, CAS revisions and cache locks prevent silent replacement. Local fallback is explicit.
+Gemini shares the prior free-model policy, one-key ledger and disclosure gate; no new paid/remote route.
+
+Only explicit apply attaches effective direction to segments. Native pace is Nano/Piper-only; Turbo
+sampling remains bounded/versioned. Source hash/request parameter mismatch rejects generation/recovery.
+Effective changes invalidate the segment state while preserving all current/version artifacts. Exports
+record actual generation receipts and measured additive direction pauses; no raw frames are removed.
+Unsupported emotion, emphasis, custom reference style, phoneme override, pitch and stretch are visible.
+
+Owner feedback is append-only and bound to plan revision, segment/source, actual job/WAV SHA, timestamp,
+issue types, intended/effective controls and configuration. It never implies voice approval/training consent.
+Storytelling A–E is a separate study kind; same original and approved dictionary across variants.
+Manual resume deduplicates active tasks and retains whole-job retry limits. No automatic retry.
+
+Portable research runner is dry-run by default; explicit local execution reuses one model and commits
+each validated audio/receipt atomically. Completed hashes/identities are rechecked on resume; corruption
+or an orphan is preserved and refused. Existing resource/worker guards remain. CPU manual-host preparation
+does not mean Kaggle/Modal/GPU Ready; GPU is refused pending safe loaders and reviewed platform artifacts.
+

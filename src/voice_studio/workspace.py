@@ -13,7 +13,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .artifacts import atomic_copy, atomic_text, write_json
-from .assembly import LEGACY, boundary_plan, policy_config
+from .assembly import DIRECTED, LEGACY, boundary_plan, policy_config
 from .audio import inspect_wav
 from .contracts import SynthesisRequest
 from .library import default_parameters
@@ -264,6 +264,10 @@ class Workspace:
             from .segmentation import semantic_segments
 
             chunks = semantic_segments(text, min(limit, 140), protected_terms)
+        elif segmentation_policy == "context-turns-v1":
+            from .voice_direction import contextual_segments
+
+            chunks = contextual_segments(text, min(limit, 140), protected_terms)
         else:
             raise ValueError("Unsupported segmentation policy")
         for index, original in enumerate(chunks):
@@ -335,6 +339,7 @@ class Workspace:
                 job_id=None,
                 error=None,
             )
+            s.pop("direction", None)
             from .pronunciation import pronunciation_receipt
 
             s["pronunciation_provenance"] = pronunciation_receipt(
@@ -349,6 +354,11 @@ class Workspace:
         if s["status"] != "succeeded" or not s.get("current"):
             return False
         try:
+            if s.get("direction"):
+                if s["direction"]["original_text_hash"] != hashlib.sha256(s["original"].encode()).hexdigest():
+                    return False
+                if s["current"].get("direction_fingerprint") != s["direction"]["realization_fingerprint"]:
+                    return False
             result = self.service._existing_result(self.service.registry.job(s["current"]["job_id"]))
             return bool(result and sha256(Path(result["audio"])) == s["current"]["sha256"])
         except (OSError, ValueError, KeyError):
@@ -436,6 +446,12 @@ class Workspace:
             return p
 
     def commit_segment(self, s, result, job):
+        if s.get("direction"):
+            if (
+                job["request"]["text"] != s["spoken"]
+                or job["request"]["parameters"] != s["direction"]["effective"]["parameters"]
+            ):
+                raise ValueError("Audio request differs from effective direction")
         quality = technical_qc(Path(result["audio"]))
         version = dict(
             job_id=result["job_id"],
@@ -447,6 +463,14 @@ class Workspace:
             attempts=job["attempts"],
             spoken=s["spoken"],
             dictionary_fingerprint=s["dictionary_fingerprint"],
+            **(
+                {
+                    "direction_fingerprint": s["direction"]["realization_fingerprint"],
+                    "direction": s["direction"],
+                }
+                if s.get("direction")
+                else {}
+            ),
         )
         if not any(v["job_id"] == version["job_id"] for v in s["versions"]):
             s["versions"].append(version)
@@ -481,8 +505,16 @@ class Workspace:
                         voice.id,
                         language=p["language"],
                         provider=config["provider"],
-                        parameters=config["parameters"],
+                        parameters=s["direction"]["effective"]["parameters"]
+                        if s.get("direction")
+                        else config["parameters"],
                     )
+                    if (
+                        s.get("direction")
+                        and s["direction"]["original_text_hash"]
+                        != hashlib.sha256(s["original"].encode()).hexdigest()
+                    ):
+                        raise ValueError("Stale direction source; create/apply a new plan")
                     request.validate(model, voice)
                     if regenerate or not s["job_id"]:
                         s["job_id"] = uuid.uuid4().hex
@@ -557,7 +589,14 @@ class Workspace:
             paths = [self.service._output(s["current"]["job_id"]) / "narration.wav" for s in p["segments"]]
             boundaries = [
                 boundary_plan(
-                    paths[i - 1], paths[i], p["segments"][i - 1]["original"], pause, assembly_policy
+                    paths[i - 1],
+                    paths[i],
+                    p["segments"][i - 1]["original"],
+                    pause,
+                    assembly_policy,
+                    p["segments"][i - 1].get("direction", {}).get("effective", {}).get("pause_target_seconds")
+                    if assembly_policy == DIRECTED
+                    else None,
                 )
                 for i in range(1, len(paths))
             ]
@@ -605,6 +644,7 @@ class Workspace:
                         dictionary_fingerprint=s["dictionary_fingerprint"],
                         pronunciation_provenance=s.get("pronunciation_provenance", []),
                         review=s["review"],
+                        **({"direction": s["current"]["direction"]} if s["current"].get("direction") else {}),
                     )
                     timestamps.append(item)
                     atomic_copy(path, temporary / item["artifact"])
@@ -643,6 +683,11 @@ class Workspace:
                         policy=policy,
                         pause=pause,
                         subtitle_source=subtitle_source,
+                        **(
+                            {"direction_plan": p["direction_plan"], "boundaries": boundaries}
+                            if assembly_policy == DIRECTED
+                            else {}
+                        ),
                         segments=[
                             dict(
                                 id=s["id"],

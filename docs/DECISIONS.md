@@ -66,3 +66,11 @@ No implicit network call or remote GPU dispatch. Gemini uses one fixed key/model
 JSON validation, cache and existing pronunciation approval. See [design](ENV_GEMINI_DESIGN.md) and
 [execution evidence](ENV_GEMINI_REPORT.md).
 
+# ADR 0024 — Voice Director Lite (2026-11-29)
+
+Owner-authorized context plans, truthful capability realization, append-only listening feedback and
+manual-host batch research reuse the existing monolith/SQLite/job and credential contracts.
+Source-bound opt-in plans do not imply emotion control. No remote provider or resident production worker.
+See [design](VOICE_DIRECTOR_DESIGN.md), [capability research](TTS_CAPABILITY_MATRIX.md),
+[GPU readiness](GPU_READINESS.md) and [report](STORYTELLING_PROSODY_REPORT.md).
+

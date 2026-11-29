@@ -7,15 +7,16 @@ from array import array
 
 LEGACY = "legacy-fixed-v1"
 ADAPTIVE = "adaptive-silence-v1"
+DIRECTED = "director-pause-v1"
 TARGETS = {"paragraph": 0.70, "sentence": 0.50, "clause": 0.30, "continuation": 0.12}
 
 
 def policy_config(policy):
-    if policy not in (LEGACY, ADAPTIVE):
+    if policy not in (LEGACY, ADAPTIVE, DIRECTED):
         raise ValueError("Unsupported versioned assembly policy")
     return {
         "id": policy,
-        "targets_seconds": TARGETS if policy == ADAPTIVE else None,
+        "targets_seconds": TARGETS if policy in (ADAPTIVE, DIRECTED) else None,
         "edge_window_ms": 10,
         "edge_peak_threshold_pcm16": 64,
         "trim": False,
@@ -75,7 +76,7 @@ def quiet_edges(path, threshold=64):
     )
 
 
-def boundary_plan(previous, following, original, pause, policy=LEGACY):
+def boundary_plan(previous, following, original, pause, policy=LEGACY, intended_target=None):
     policy_config(policy)
     if type(pause) not in (float, int) or not math.isfinite(pause) or not 0 <= pause <= 5:
         raise ValueError("Pause must be finite and within 0..5 seconds")
@@ -85,11 +86,16 @@ def boundary_plan(previous, following, original, pause, policy=LEGACY):
     rate = left["sample_rate"]
     kind = boundary_kind(original)
     target = pause if policy == LEGACY else TARGETS[kind]
+    if policy == DIRECTED:
+        if type(intended_target) not in (int, float) or intended_target not in (0.12, 0.30, 0.50, 0.70):
+            raise ValueError("Directed pause needs a validated source-bound target")
+        target = intended_target
     measured = left["trailing_frames"] + right["leading_frames"]
     added = round(pause * rate) if policy == LEGACY else max(0, round(target * rate) - measured)
     return dict(
         kind=kind,
         target_seconds=target,
+        **({"intended_target_seconds": intended_target} if policy == DIRECTED else {}),
         trailing_frames=left["trailing_frames"],
         leading_frames=right["leading_frames"],
         added_frames=added,

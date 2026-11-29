@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .acoustics import acoustic_profile
 from .artifacts import write_json
-from .assembly import ADAPTIVE, LEGACY
+from .assembly import ADAPTIVE, DIRECTED, LEGACY
 from .quality_settings import EXPERIMENT_VERSION
 from .quality_store import QualityStore
 from .resources import exclusive_lock, preflight, sha256
@@ -47,6 +47,11 @@ class QualityStudio:
             .strip()
         )
 
+    def storytelling_corpus(self):
+        return json.loads(
+            (Path(__file__).parents[2] / "examples/storytelling-prosody.vi.json").read_text(encoding="utf-8")
+        )
+
     def baseline(self):
         root = self.w.settings.assets / "evidence/quality-sprint-01"
         try:
@@ -64,7 +69,7 @@ class QualityStudio:
     def prepare(self, body, request_key, kind="benchmark", project_id=None):
         if not isinstance(request_key, str) or not 1 <= len(request_key) <= 100:
             raise ValueError("Request key không hợp lệ")
-        if kind not in ("benchmark", "assembly_ab", "sampling"):
+        if kind not in ("benchmark", "assembly_ab", "sampling", "storytelling"):
             raise ValueError("Study kind không hợp lệ")
         run_id = text_hash("quality-run:" + request_key)[:32]
         identity = fingerprint(dict(body=body, kind=kind, project_id=project_id))
@@ -164,6 +169,45 @@ class QualityStudio:
                             parameters={"experiment": {"version": EXPERIMENT_VERSION, **setting}},
                         )
                     )
+            if kind == "storytelling":
+                variants = [
+                    dict(
+                        label="A",
+                        description="Ngọc Huyền baseline configuration",
+                        segmentation="legacy-280-v1",
+                        limit=280,
+                        assembly_policy=LEGACY,
+                    ),
+                    dict(
+                        label="B",
+                        description="Adaptive pause; identical A raw PCM",
+                        reuse_label="A",
+                        assembly_policy=ADAPTIVE,
+                    ),
+                    dict(
+                        label="C",
+                        description="Context/turn segmentation only",
+                        segmentation="context-turns-v1",
+                        limit=120,
+                        assembly_policy=LEGACY,
+                    ),
+                    dict(
+                        label="D",
+                        description="Supported direction controls; no verified emotion",
+                        segmentation="legacy-280-v1",
+                        limit=280,
+                        assembly_policy=DIRECTED,
+                        direction=True,
+                    ),
+                    dict(
+                        label="E",
+                        description="Context segmentation + supported direction",
+                        segmentation="context-turns-v1",
+                        limit=120,
+                        assembly_policy=DIRECTED,
+                        direction=True,
+                    ),
+                ]
         self.w.snapshot(voice_id, body.get("parameters"))
         # Freeze eligible baseline dictionary rules once. Existing legacy rows are never changed.
         from .pronunciation import extended_rules
@@ -380,6 +424,20 @@ class QualityStudio:
                             ],
                         )
                     self.w.save(project)
+                    if variant.get("direction"):
+                        from .voice_direction import normalize_punctuation
+
+                        plan = self.director.create(self.director.binding(project_id=pid), "local")
+                        project = self.director.apply_to_project(plan["id"], pid)
+                        if any(
+                            s["spoken"] != normalize_punctuation(substitute(s["original"], mapping))
+                            for s in project["segments"]
+                        ):
+                            raise ValueError(
+                                "Dictionary changed during storytelling study; start a new study"
+                            )
+                        variant["direction_plan_id"] = plan["id"]
+                        variant["direction_revision"] = plan["revision"]
                     variant["status"] = "running"
                     self.save(run)
                     for progress in self.w.run(pid):
