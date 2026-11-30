@@ -1,0 +1,3 @@
+# Reviewed public CLI/SDK; isolated backend environment, never the TTS environment.
+kaggle==2.2.5
+kagglesdk==0.1.38

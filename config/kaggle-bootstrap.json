@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "python_release": "20261124",
+  "python_archive": {
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.11.18%2B20261124-x86_64-unknown-linux-gnu-install_only.tar.gz",
+    "bytes": 49288374,
+    "sha256": "ef0764e884b5e123692281b91bf388f8ebfd0afb41d6a212bb4f2779e51abf0e"
+  },
+  "session_timeout_seconds": 1800,
+  "setup_timeout_seconds": 1200,
+  "inference_timeout_seconds": 300,
+  "max_sessions": 1,
+  "accelerator": "NvidiaTeslaT4",
+  "free_only": true
+}

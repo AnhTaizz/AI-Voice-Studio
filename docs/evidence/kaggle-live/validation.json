@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-30 Asia/Bangkok",
+  "engineering_status": "PASS: single authorized private free Kaggle smoke and native import",
+  "voice_quality_approval": "PENDING_OWNER_REVIEW",
+  "offline_tests": 191,
+  "offline_seconds": 392.17,
+  "integration_deselected": 5,
+  "isolated_browser_pass": 15,
+  "isolated_browser_skipped": 4,
+  "real_gpu_browser_pass": 1,
+  "real_gpu_browser_seconds": 8.7,
+  "lint": "Ruff check/format entire repo PASS (121 files)",
+  "frontend": "Prettier/TypeScript/Vite PASS",
+  "inherited_cpu_nano_integration": "Previous Phase 3B PASS; not rerun during Kaggle closeout",
+  "new_gemini_requests": 0,
+  "paid_compute": false,
+  "remote_gpu_sessions": 1,
+  "remaining_authorized_sessions": 0,
+  "username": "nguynhuanhti",
+  "quota_after": {
+    "used_seconds": 218.76,
+    "reserved_seconds": 0.0,
+    "total_seconds": 108000.0,
+    "minimum_seconds": 108000.0,
+    "pay_to_scale_enabled": false
+  },
+  "notebook_url": "https://www.kaggle.com/code/nguynhuanhti/avs-turbo-smoke-181970e3-20261130",
+  "notebook_version": 1,
+  "notebook_private": true,
+  "uploaded_notebook_sha256": "9591594a00341a0c164ebe8e385e9487044bca1c7191eb3fe97cd30a9cdd5a90",
+  "uploaded_code_sha256": "9225b201a5dae2789bb930d0ecf8b660df3fb7c2e0c50d256ecd375478cd2547",
+  "decoded_source_files_verified": 61,
+  "decoded_source_secret_findings": 0,
+  "transfer_id": "181970e3460dbe2ef526f3547cbab2ba",
+  "request_sha256": "0ad42906117e2a86c80235665eb2f932c10e409168c73abf49a12e066d26a99f",
+  "execution": {
+    "version": 1,
+    "backend": "pytorch-cuda-fp32-onnx-codec-v1",
+    "runtime_fingerprint": "b00b11914fae29253ebfe3ae35eb03b32c337cbba24db4a6b2a950a0b6a89bd4",
+    "artifact_fingerprint": "ac3a0eb68c45077894c628987b61607ae5e031df8506615ddb0ba4ed25f0fd7f",
+    "cohort": "788ab5bacb325f5e0d9f529f6bdba3b120b797fc5e5db2262b9da03143bad612"
+  },
+  "runtime": {
+    "backend": "pytorch-cuda-fp32-onnx-codec-v1",
+    "versions": {
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.3.4",
+      "onnxruntime": "1.24.4",
+      "psutil": "7.2.2",
+      "safetensors": "0.7.0",
+      "sea-g2p": "0.9.1",
+      "soundfile": "0.13.1",
+      "tokenizers": "0.22.2",
+      "transformers": "4.57.6",
+      "torch": "2.8.0",
+      "vieneu": "3.8.5"
+    },
+    "cuda_device": "Tesla T4",
+    "cuda_version": "12.8"
+  },
+  "gpu_proof": {
+    "version": 1,
+    "request_sha256": "0ad42906117e2a86c80235665eb2f932c10e409168c73abf49a12e066d26a99f",
+    "execution": {
+      "version": 1,
+      "backend": "pytorch-cuda-fp32-onnx-codec-v1",
+      "runtime_fingerprint": "b00b11914fae29253ebfe3ae35eb03b32c337cbba24db4a6b2a950a0b6a89bd4",
+      "artifact_fingerprint": "ac3a0eb68c45077894c628987b61607ae5e031df8506615ddb0ba4ed25f0fd7f",
+      "cohort": "788ab5bacb325f5e0d9f529f6bdba3b120b797fc5e5db2262b9da03143bad612"
+    },
+    "model_parameters_cuda": true,
+    "parameter_tensors": 165,
+    "parameter_count": 123977664,
+    "dtype": "torch.float32",
+    "gpu_device": "Tesla T4",
+    "cuda_version": "12.8"
+  },
+  "gpu_benchmark": {
+    "load_seconds": 9.00116099600001,
+    "process_wall_seconds": 13.061464210999986,
+    "batch_size": 1,
+    "model_loads": 1,
+    "resumed_items": 0,
+    "note": "sequential batch; GPU backbone/acoustic plus CPU codec; no concurrency speed claim"
+  },
+  "gpu_telemetry": {
+    "samples": 59,
+    "physical_device": 0,
+    "sample_interval_seconds": 0.2,
+    "gpu_utilization_max_percent": 38,
+    "device_peak_vram_bytes": 711983104
+  },
+  "process": {
+    "cli_wall_seconds": 13.096678111000017,
+    "os_peak_rss_bytes": 1998209024,
+    "scope": "Linux inference CLI; excludes notebook setup, queue and transfer"
+  },
+  "gpu_inference_seconds": 3.923550121000062,
+  "gpu_audio_seconds": 4.64,
+  "gpu_inference_rtf": 0.8455926984913927,
+  "gpu_inference_throughput_audio_seconds_per_second": 1.1826024536210904,
+  "cpu_inference_seconds": 3.6217042999342084,
+  "cpu_audio_seconds": 4.4,
+  "cpu_inference_rtf": 0.8231146136214109,
+  "cpu_inference_throughput_audio_seconds_per_second": 1.2148976381312881,
+  "upload_seconds": 4.8394722999073565,
+  "upload_bytes": 312177,
+  "download_seconds": 21.032613400020637,
+  "download": {
+    "downloaded_files": 15,
+    "bytes": 817042,
+    "reused": 0
+  },
+  "remote_bootstrap": {
+    "started": 1796005737.4766395,
+    "request_sha256": "0ad42906117e2a86c80235665eb2f932c10e409168c73abf49a12e066d26a99f",
+    "status": "completed",
+    "stage": "finished",
+    "setup_seconds": 179.720368785,
+    "notebook_wall_seconds": 193.874949383
+  },
+  "first_import_seconds": 150.50813059997745,
+  "observed_send_to_audio_seconds": 627.8398926258087,
+  "end_to_end_rtf": 135.31032168659672,
+  "observed_end_to_end_throughput": 0.0073904192047978545,
+  "idempotency": {
+    "repeat_collect_seconds": 0.2108497000299394,
+    "repeat_import_seconds": 10.33779930009041,
+    "original_session_timings_preserved": 627.8398926258087,
+    "jobs_unchanged": true,
+    "project_content_and_versions_unchanged": true,
+    "project_metadata_refreshed": [
+      "updated_at"
+    ],
+    "all_audio_hashes_unchanged": true,
+    "committed_audio_mtimes_unchanged": true,
+    "staging_mtimes_refreshed": [
+      "transfers\\181970e3460dbe2ef526f3547cbab2ba\\staging\\a06ca73fc3d35b849eff99241a8aa4b3a430a506729071aa39b1a6cfcc8213db\\304150986aa4308de020c050e278aea4.wav",
+      "transfers\\181970e3460dbe2ef526f3547cbab2ba\\staging\\a06ca73fc3d35b849eff99241a8aa4b3a430a506729071aa39b1a6cfcc8213db\\ca507119a11546c0fd64637d1fa150f0.wav"
+    ],
+    "wav_count": 1499,
+    "import_status": "completed",
+    "new_gpu_sessions": 0
+  },
+  "preservation": {
+    "checked": 1796007763.6575925,
+    "before_wavs": 1488,
+    "current_wavs": 1499,
+    "changed_audio": [],
+    "old_audio_mtime_changes": [],
+    "integrity": {
+      "production.sqlite3": "ok",
+      "registry.sqlite3": "ok"
+    },
+    "tables": {
+      "production.sqlite3:projects": {
+        "before": 57,
+        "after": 57,
+        "changed": 1
+      },
+      "production.sqlite3:dictionary": {
+        "before": 0,
+        "after": 0,
+        "changed": 0
+      },
+      "production.sqlite3:profiles": {
+        "before": 0,
+        "after": 0,
+        "changed": 0
+      },
+      "production.sqlite3:studio_drafts": {
+        "before": 6,
+        "after": 6,
+        "changed": 0
+      },
+      "production.sqlite3:studio_tasks": {
+        "before": 9,
+        "after": 9,
+        "changed": 0
+      },
+      "production.sqlite3:studio_quality_state": {
+        "before": 55,
+        "after": 59,
+        "changed": 1
+      },
+      "registry.sqlite3:models": {
+        "before": 4,
+        "after": 4,
+        "changed": 0
+      },
+      "registry.sqlite3:voices": {
+        "before": 38,
+        "after": 38,
+        "changed": 0
+      },
+      "registry.sqlite3:jobs": {
+        "before": 384,
+        "after": 384,
+        "changed": 2
+      },
+      "registry.sqlite3:attempts": {
+        "before": 288,
+        "after": 290,
+        "changed": 0
+      },
+      "registry.sqlite3:voice_discovery": {
+        "before": 37,
+        "after": 37,
+        "changed": 0
+      },
+      "registry.sqlite3:voice_reviews": {
+        "before": 0,
+        "after": 0,
+        "changed": 0
+      },
+      "registry.sqlite3:voice_previews": {
+        "before": 77,
+        "after": 77,
+        "changed": 0
+      },
+      "registry.sqlite3:engine_validation": {
+        "before": 3,
+        "after": 3,
+        "changed": 0
+      }
+    },
+    "authorized_record_changes": [
+      {
+        "record": "production.sqlite3:projects:431f0e60ee5bc94554c5b8ca7ff5bc31",
+        "authorized": true
+      },
+      {
+        "record": "production.sqlite3:studio_quality_state:remote_transfer:181970e3460dbe2ef526f3547cbab2ba",
+        "authorized": true
+      },
+      {
+        "record": "registry.sqlite3:jobs:304150986aa4308de020c050e278aea4",
+        "authorized": true
+      },
+      {
+        "record": "registry.sqlite3:jobs:ca507119a11546c0fd64637d1fa150f0",
+        "authorized": true
+      }
+    ],
+    "unexpected_record_changes": [],
+    "dotenv_unchanged": true,
+    "resources": {
+      "assets_logical_bytes": 6119426815,
+      "free_bytes": 31319347200,
+      "planned_bytes": 0,
+      "phase2_growth_bytes": 3337113976,
+      "phase2_limit_bytes": 5368709120,
+      "phase3_growth_bytes": 2314701426,
+      "phase3_limit_bytes": 3221225472
+    }
+  },
+  "security": {
+    "secret_values_printed": false,
+    "credential_count_checked": 14,
+    "commits_checked": 12,
+    "committed_secret_findings": [],
+    "artifact_leak_paths": [],
+    "tracked_env_files": [
+      ".env.example"
+    ],
+    "dotenv_ignored": true,
+    "publication_blocked": false
+  },
+  "quality_run_id": "5c9004643fe5f95e979811d4d46cf7d8",
+  "project_id": "431f0e60ee5bc94554c5b8ca7ff5bc31",
+  "export_id": "5c1c29146ac549dc91afb7cf169a14a2",
+  "audio_seconds_including_pause": 4.84,
+  "audio_sha256": "3299e8df4d606cbcdf3eaab061fc72d63f66821f12f2800c7dde49deb120081d",
+  "limitations": [
+    "Two short sequential items only; no sustained GPU batch/long-form evidence",
+    "GPU safetensors artifact differs from CPU ONNX; acoustic equivalence unverified",
+    "GPU G2P 0.9.1 versus CPU 0.11.0; no fixed Turbo seed",
+    "GPU init includes SDK imports/hash checks; CPU reported model-load scope differs",
+    "First observed E2E includes setup/polling/orchestration and 150.508 s historical recovery scan, now scoped",
+    "Duplicate import revalidates files and refreshes staging mtimes/project updated_at; committed audio/jobs/versions unchanged",
+    "No human listening/voice approval"
+  ],
+  "test_log_hashes": {
+    "kaggle-regression-delivery.log": "aba3323f2abc5dac7ac13b97fc00780f29388017da85cda89e824d28124b212f",
+    "kaggle-browser-delivery.log": "a896732f5fe7ccae741415c30c8d796dbeda164faf8b506b86c2e6493605b09e",
+    "kaggle-browser-real-delivery.log": "e0585d0bb2b4c02fbad7659112fcc444c44b40981a68a04dfa742ef3229d13c0",
+    "kaggle-recovery-final.log": "86a67bf8aaf41467384afb16bbaac7bddad93bfd23ee0219bf8371c9880690b2"
+  }
+}

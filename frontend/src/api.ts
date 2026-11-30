@@ -56,7 +56,10 @@ export type Project = {
   pause: number;
   segments: Segment[];
   exports: Export[];
-  configuration: { parameters: Record<string, number> };
+  configuration: {
+    parameters: Record<string, number>;
+    execution?: Record<string, unknown>;
+  };
   archived: boolean;
 };
 export type ProjectSummary = {
@@ -78,7 +81,12 @@ export type Task = {
   stage: string;
   error: string | null;
   created: number;
-  payload: { action: string; draft_id?: string; revision?: number };
+  payload: {
+    action: string;
+    draft_id?: string;
+    revision?: number;
+    run_id?: string;
+  };
   result: any;
 };
 export type DraftData = {

@@ -54,8 +54,18 @@ class SynthesisRequest:
     provider: str = "local"
     parameters: dict = field(default_factory=dict)
     audio_format: str = "wav"
+    execution: dict | None = None
 
     def validate(self, model: Model, voice: Voice):
+        from .dotenv import reject_credentials
+
+        reject_credentials(self.text)
+        if self.execution is not None:
+            from .remote_contract import validate_execution
+
+            validate_execution(self.execution)
+            if self.provider not in ("kaggle", "modal", "colab", "local-gpu"):
+                raise ValueError("Explicit remote/GPU execution needs a compatible provider")
         cap = model.capabilities
         if not self.text.strip() or len(self.text) > cap.max_input_chars:
             raise ValueError(f"Text must contain 1..{cap.max_input_chars} characters")
@@ -68,8 +78,14 @@ class SynthesisRequest:
         allowed = {"seed"} if model.engine in ("mock", "vieneu-nano") else set()
         if cap.speed_control:
             allowed.add("speed")
+        if model.engine == "vieneu-turbo":
+            allowed.add("experiment")
         if set(self.parameters) - allowed:
             raise ValueError(f"Unsupported parameters: {sorted(set(self.parameters) - allowed)}")
+        if "experiment" in self.parameters:
+            from .quality_settings import turbo_experiment
+
+            turbo_experiment(self.parameters["experiment"])
         if "speed" in self.parameters and (
             type(self.parameters["speed"]) not in (int, float) or not 0.75 <= self.parameters["speed"] <= 1.25
         ):
@@ -79,6 +95,10 @@ class SynthesisRequest:
             raise ValueError("seed must be a uint32")
 
     def resolved_parameters(self, engine=None):
+        if engine == "vieneu-turbo" and "experiment" in self.parameters:
+            from .quality_settings import turbo_experiment
+
+            return {"experiment": turbo_experiment(self.parameters["experiment"])}
         return (
             {"seed": 0, **self.parameters}
             if engine in (None, "mock", "vieneu-nano")

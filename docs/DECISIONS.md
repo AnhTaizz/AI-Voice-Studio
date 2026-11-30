@@ -1,5 +1,10 @@
 # Architecture decisions
 
+ADR 0029 (2026-11-30): Prepare a review-only integration branch from Phase 3B `62b860a`, retaining
+the twelve original commits after main. Exclude Phase 3C/VoxCPM2 research; keep staging WIP intact.
+No contract/schema change, merge, push, production migration or new compute permission. Owner approval
+is required for later integration. See [consolidation audit](REPOSITORY_CONSOLIDATION_AUDIT.md).
+
 ADR 0021 (2026-11-29): Owner requested AI-Content-Studio as a parent workspace for independent child
 projects. Voice Studio is the only active scope. Archive old staging/source copies; expose the sole live
 repo and unchanged assets through workspace junctions while running applications hold the original source
@@ -51,3 +56,45 @@ Owner approved the React/TypeScript presentation redesign. Static Vite build ser
 FastAPI monolith; SQLite workspace v2 adds drafts and durable UI tasks with migration backup.
 Registry/engine/provider/artifact contracts are preserved. See [decision and recovery details](WEB_UI_DESIGN.md).
 
+# ADR 0022 — Opt-in voice quality experiments (2026-11-29)
+
+Versioned pause/segmentation/sampling, additive pronunciation metadata and local/manual text intelligence,
+with controlled studies on cloned productions. Defaults and old artifacts remain compatible; no worker
+lifecycle or remote provider change. See [decision](VOICE_QUALITY_DESIGN.md),
+[execution report](VOICE_QUALITY_SPRINT_01.md) and [provider survey](QUALITY_PROVIDER_SURVEY.md).
+
+# ADR 0023 — Dotenv, credentials and Gemini text intelligence (2026-11-29)
+
+Owner authorized backend dotenv autoload and free-tier Gemini testing with non-sensitive synthetic text.
+OS settings win; credentials remain private; provider presence/authentication/readiness are distinct.
+No implicit network call or remote GPU dispatch. Gemini uses one fixed key/model, local quotas, strict
+JSON validation, cache and existing pronunciation approval. See [design](ENV_GEMINI_DESIGN.md) and
+[execution evidence](ENV_GEMINI_REPORT.md).
+
+# ADR 0024 — Voice Director Lite (2026-11-29)
+
+Owner-authorized context plans, truthful capability realization, append-only listening feedback and
+manual-host batch research reuse the existing monolith/SQLite/job and credential contracts.
+Source-bound opt-in plans do not imply emotion control. No remote provider or resident production worker.
+See [design](VOICE_DIRECTOR_DESIGN.md), [capability research](TTS_CAPABILITY_MATRIX.md),
+[GPU readiness](GPU_READINESS.md) and [report](STORYTELLING_PROSODY_REPORT.md).
+
+# ADR 0025 — Production-bound manual GPU transport (2026-11-30)
+
+Phase 3B explicitly authorizes portable execution preparation. Existing SQLite/Registry/finalization,
+segment versions and Quality Lab remain the production pipeline. A backend change creates a new cohort
+with pinned safetensors/runtime/codec identity. Local preparation/import does not authorize remote upload,
+execution, billing or provider READY. No microservice, paid dispatch or resident production worker.
+See [contract/recovery and disabled Modal design](REMOTE_EXECUTION.md),
+[manual Kaggle runner](GPU_RUNNER_GUIDE.md) and [execution evidence](PHASE3B_REPORT.md).
+
+
+# ADR 0026 — One explicitly authorized free/private Kaggle session (2026-11-30)
+
+The Owner authorizes the exact two-item authored smoke, pinned setup and one private free GPU session.
+Durable pre-submit reservation, version/source-bound collection, CUDA proof and native audio import are
+required. This supersedes ADR 0025's no-dispatch limit only for that one request. No implicit network,
+production story upload, paid fallback, second session or push/merge. Imported results reuse existing
+SQLite/production/Quality Lab. Recovery during import scopes to its own jobs; global startup policy is
+unchanged. See [authorization and safeguards](KAGGLE_LIVE_EXECUTION.md),
+[actual execution](PHASE3B_REPORT.md) and [operator guide](GPU_RUNNER_GUIDE.md).

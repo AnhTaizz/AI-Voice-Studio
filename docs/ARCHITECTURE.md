@@ -40,7 +40,7 @@ flowchart LR
 | Artifact Storage | External immutable job directories and cache | UTF-8 JSON/text, SHA-256 audio; atomic JSON publication |
 | Training Pipeline | Dataset lineage, checkpoint states, resume/rollback | Designed in contracts, deferred |
 | Benchmark | Reproducible corpus/config/environment/results | Methodology now, one technical sample is not quality ranking |
-| Voice Director | Channel preferences and pronunciation scope | Deferred; no LLM service dependencies |
+| Voice Director | Contextual intended plans, explicit supported realization and structured Owner feedback | Opt-in Quality Lab extension, existing Gemini/local/manual and SQLite; no new service |
 | UI and CLI | Input/output adapters only | React static frontend + local FastAPI, Gradio legacy and argparse; same ProductionService |
 
 Logical modules do not require one package per noun. Related responsibilities share small files until

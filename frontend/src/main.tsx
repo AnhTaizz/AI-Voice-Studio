@@ -50,6 +50,7 @@ import {
   AlertCircle,
   LoaderCircle,
   CheckCircle2,
+  FlaskConical,
 } from "lucide-react";
 import {
   api,
@@ -72,6 +73,9 @@ import {
   type DraftData,
 } from "./api";
 import css from "./style.module.css";
+import { ProviderSettings } from "./providers";
+import { ComputePanel } from "./compute";
+import { AssemblyABButton, QualityPage, PronunciationLabPage } from "./quality";
 
 type Player = { url: string; title: string };
 type AppState = {
@@ -280,6 +284,14 @@ function App() {
     };
   }, [reloadVoices, reload]);
   const running = tasks.filter(active);
+  const appState: AppState = {
+    voices,
+    tasks,
+    reload,
+    reloadVoices,
+    play: setPlayer,
+    error: (e) => setError(message(e)),
+  };
   return (
     <Context.Provider
       value={{
@@ -312,6 +324,7 @@ function App() {
               ["/projects", FolderOpen, "Dự án"],
               ["/voices", AudioLines, "Thư viện giọng"],
               ["/pronunciation", BookOpen, "Từ điển"],
+              ["/quality", FlaskConical, "Nghe so sánh"],
               ["/history", History, "Lịch sử"],
             ].map(([url, Icon, label]) => {
               const I = Icon as typeof Mic2;
@@ -369,6 +382,11 @@ function App() {
             <Route path="/voices" element={<VoicesPage />} />
             <Route path="/voices/compare" element={<ComparePage />} />
             <Route path="/pronunciation" element={<DictionaryPage />} />
+            <Route
+              path="/pronunciation/lab"
+              element={<PronunciationLabPage app={appState} />}
+            />
+            <Route path="/quality" element={<QualityPage app={appState} />} />
             <Route path="/history" element={<HistoryPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<CreatePage />} />
@@ -1115,7 +1133,9 @@ function CreatePage() {
           <div className={css.generateRow}>
             <button
               className={css.secondary}
-              disabled={locked || !!previewTask || !draft.data.text.trim()}
+              disabled={
+                locked || !ready || !!previewTask || !draft.data.text.trim()
+              }
               onClick={preview}
             >
               <Play size={16} />
@@ -1124,7 +1144,7 @@ function CreatePage() {
             <button
               className={css.primary}
               onClick={generate}
-              disabled={locked || !ready}
+              disabled={locked || !ready || app.voices.length === 0}
             >
               {locked ? (
                 <LoaderCircle className={css.spin} size={19} />
@@ -1230,7 +1250,7 @@ function CreatePage() {
           voiceId={draft.data.voice_id}
           parameters={draft.data.parameters}
           pause={draft.data.pause}
-          disabled={locked}
+          disabled={locked || !ready}
           profile={draft.data.profile_id}
           onProfile={(id, channel) =>
             update({ profile_id: id || undefined, channel })
@@ -1420,6 +1440,11 @@ function EditorPage() {
       voiceConfig.pause !== p?.pause);
   async function render(action = "generate", segment_ids?: string[]) {
     try {
+      if (p?.configuration.execution && action !== "export") {
+        throw new Error(
+          "Cohort GPU dùng notebook và import bundle trong Compute. Không tự chuyển sang CPU.",
+        );
+      }
       if (changed) {
         await api("/projects/" + id, "PATCH", {
           voice_id: voiceConfig!.voice,
@@ -1471,6 +1496,21 @@ function EditorPage() {
         </div>
         <div className={css.row}>
           {latest && <ExportMenu p={p} />}
+          <Link
+            className={css.secondary}
+            to={`/pronunciation/lab?project=${id}`}
+          >
+            Thử cách đọc tên
+          </Link>
+          <AssemblyABButton
+            projectId={id}
+            disabled={
+              !!task ||
+              !!changed ||
+              Object.values(dirty).some(Boolean) ||
+              p.completed !== p.total
+            }
+          />
           <button
             className={css.primary}
             disabled={!!task || Object.values(dirty).some(Boolean)}
@@ -1548,13 +1588,18 @@ function EditorPage() {
             </div>
           )}
         </section>
+        <ComputePanel
+          projectId={id}
+          engine={p.engine}
+          onChanged={data.reload}
+        />
         <VoicePanel
           voiceId={voiceConfig?.voice || p.voice_id}
           parameters={
             voiceConfig ? voiceConfig.parameters : p.configuration.parameters
           }
           pause={voiceConfig?.pause ?? p.pause}
-          disabled={!!task}
+          disabled={!!task || !!p.configuration.execution}
           onChange={(voice, parameters, pause) =>
             setVoiceConfig({ voice, parameters, pause })
           }
@@ -1616,6 +1661,12 @@ function ExportMenu({ p }: { p: Project }) {
           download
         >
           Phụ đề SRT · cấp đoạn
+        </a>
+        <a
+          href={`/api/v1/projects/${p.id}/exports/${e.version}/subtitles.spoken.srt`}
+          download
+        >
+          Phụ đề spoken · phiên âm
         </a>
         <a href={e.download_url} download>
           Toàn bộ bundle ZIP
@@ -2271,6 +2322,9 @@ function DictionaryPage() {
         <div>
           <span className={css.eyebrow}>ĐỌC ĐÚNG THEO CÁCH CỦA BẠN</span>
           <h1>Từ điển phát âm</h1>
+          <Link to="/pronunciation/lab">
+            Mở Pronunciation Lab · thử và duyệt nhiều cách đọc
+          </Link>
           <p>Tên riêng, từ viết tắt và cách đọc bạn muốn dùng.</p>
         </div>
         <button
@@ -2544,7 +2598,11 @@ function HistoryPage() {
                   {list.value.find((p) => p.id === t.project_id)?.name ||
                     (t.payload.action === "compare"
                       ? "So sánh giọng"
-                      : "Bản thu mới")}
+                      : t.payload.run_id
+                        ? "Lượt thử chất lượng"
+                        : t.payload.action === "pronunciation_preview"
+                          ? "Nghe thử cách đọc tên"
+                          : "Bản thu mới")}
                 </strong>
                 <small>
                   {new Date(t.created * 1000).toLocaleString("vi-VN")} ·{" "}
@@ -2553,6 +2611,29 @@ function HistoryPage() {
                 {t.error && <p className={css.errorText}>{t.error}</p>}
               </div>
               <div className={css.row}>
+                {t.payload.run_id && (
+                  <Link
+                    className={css.textButton}
+                    to={`/quality?run=${t.payload.run_id}`}
+                  >
+                    Mở lượt so sánh
+                  </Link>
+                )}
+                {t.payload.action === "pronunciation_preview" &&
+                  t.status === "succeeded" &&
+                  t.result?.audio_url && (
+                    <button
+                      className={css.secondary}
+                      onClick={() =>
+                        app.play({
+                          url: t.result.audio_url,
+                          title: "Câu thử cách đọc tên",
+                        })
+                      }
+                    >
+                      Nghe câu thử
+                    </button>
+                  )}
                 {["failed", "interrupted", "cancelled"].includes(t.status) && (
                   <button
                     className={css.secondary}
@@ -2635,6 +2716,8 @@ function SettingsPage() {
           <p>Cấu hình kênh và thông tin ứng dụng trên máy.</p>
         </div>
       </header>
+      <ProviderSettings />
+      <ComputePanel />
       <section className={css.settingsCard}>
         <h2>Cấu hình kênh</h2>
         <p className={css.muted}>

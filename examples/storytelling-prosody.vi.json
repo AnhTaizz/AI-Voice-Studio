@@ -1,0 +1,16 @@
+{
+  "version": "storytelling-prosody-v1",
+  "authorship": "Original synthetic research corpus written for this sprint; not an Owner story",
+  "external_transfer": "not_authorized; local synthesis only",
+  "cases": [
+    {"id": "gentle", "category": "Kể chuyện nhẹ nhàng", "text": "Buổi sớm, bà mở cửa đón nắng. Con mèo nằm yên trên bậc thềm, nghe tiếng chổi tre khẽ chạm vào sân. Hôm nay, mọi việc có thể bắt đầu chậm hơn một chút."},
+    {"id": "romcom", "category": "Romcom tình cảm", "text": "Lan đưa chiếc ô cho Minh rồi quay mặt đi. “Tớ chỉ sợ cậu làm ướt sách thôi.” Minh nhìn cuốn vở khô ráo trong túi, cố giấu nụ cười. Tai Lan đã đỏ lên từ lúc nào."},
+    {"id": "thought", "category": "Độc thoại nội tâm", "text": "Mình đã định nói gì nhỉ? An tự nhủ, tay vẫn giữ lá thư chưa gửi. Nếu bước thêm một bước, liệu mọi chuyện có khác? Cậu đứng lại, nghe lòng mình dịu xuống."},
+    {"id": "dialogue", "category": "Hội thoại", "text": "“Cậu có nghe thấy không?” Mai hỏi. “Có. Nhưng chắc chỉ là gió.” Huy đáp, rồi khẽ kéo cửa lại. “Nếu là gió, sao nó biết gõ đúng ba lần?” Cả hai nhìn nhau."},
+    {"id": "humour", "category": "Hài hước", "text": "Bố tuyên bố đã sửa xong chiếc đồng hồ. Đúng lúc ấy, nó điểm mười hai tiếng giữa buổi chiều. Em bé gật gù: “Nhà mình được ăn cơm tối hai lần rồi!” Bố bật cười."},
+    {"id": "sad", "category": "Buồn và xúc động", "text": "Chiếc ghế bên cửa vẫn để trống. Mẹ đặt chén trà xuống, như thể ông sắp trở về. Không ai nói gì. Chỉ có làn hơi mỏng bay lên, rồi tan vào khoảng sáng cuối ngày."},
+    {"id": "tension", "category": "Căng thẳng", "text": "Tiếng động dừng ngay sau cánh cửa. Linh nín thở, giữ chặt chiếc đèn đã tắt. Một bóng đen lướt qua khe sáng. Rồi điện thoại rung lên trong túi áo, rất khẽ, mà quá rõ."},
+    {"id": "names", "category": "Tên riêng nước ngoài", "text": "Touya hẹn Masachika ở thư viện. Yuki mang theo bản đồ, còn Elena-senpai ghi lại địa chỉ. Họ đọc từng tên phố thật chậm, rồi đối chiếu lần nữa trước khi lên đường."},
+    {"id": "transition", "category": "Chuyển cảnh", "text": "Đêm xuống, ánh đèn cuối phố tắt dần. Bên kia đồi, chuyến tàu đầu tiên chuẩn bị rời ga. Sáng hôm sau, một lá thư mới nằm trước cửa, mang theo câu chuyện chưa ai biết."}
+  ]
+}

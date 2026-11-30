@@ -32,6 +32,8 @@ def cache_identity(request, model, voice):
         "parameters": request.resolved_parameters(model.engine),
     }
     identity["voice"].pop("favorite")
+    if request.execution is not None:
+        identity["execution"] = request.execution
     if model.engine not in ("mock", "vieneu-nano"):
         from .model_manager import read_lock
 
@@ -107,7 +109,9 @@ class ProductionService:
                     },
                 )
                 job = self.registry.job(job_id)
-            if job["request"] != asdict(request) or (job["cache_key"] and job["cache_key"] != key):
+            if asdict(SynthesisRequest(**job["request"])) != asdict(request) or (
+                job["cache_key"] and job["cache_key"] != key
+            ):
                 raise ValueError("Job ID already belongs to a different immutable request")
             result = self._existing_result(job)
             if result:
@@ -280,6 +284,7 @@ class ProductionService:
             "voice": asdict(voice),
             "provider": request.provider,
             "parameters": request.resolved_parameters(model.engine),
+            **({"execution": request.execution} if request.execution is not None else {}),
             "cache_key": key,
             "audio_sha256": digest,
             "metrics": metrics,
@@ -315,6 +320,7 @@ class ProductionService:
             audio = output / "narration.wav"
             if (
                 manifest["job_id"] != job["id"]
+                or manifest.get("execution") != request.execution
                 or manifest["cache_key"] != key
                 or manifest["audio_sha256"] != sha256(audio)
             ):
@@ -336,9 +342,12 @@ class ProductionService:
         except ARTIFACT_ERRORS:
             return None
 
-    def recover_jobs(self):
+    def recover_jobs(self, *, job_ids=None):
         actions = []
-        for snapshot in self.registry.jobs():
+        snapshots = (
+            self.registry.jobs() if job_ids is None else [self.registry.job(key) for key in set(job_ids)]
+        )
+        for snapshot in snapshots:
             try:
                 with self._job_lock(snapshot["id"]):
                     job = self.registry.job(snapshot["id"])

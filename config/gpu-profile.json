@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "backend": "pytorch-cuda-fp32-onnx-codec-v1",
+  "model_id": "vieneu-turbo-fp32",
+  "model_revision": "61b85e3d937fbbacb387714180e8182823512523",
+  "sdk_commit": "2e3532fd65c00fc1862cf8ba89f309899453b4f7",
+  "dtype": "float32",
+  "sample_rate": 48000,
+  "batch_size": 1,
+  "min_ram_mib": 4096,
+  "min_free_vram_mib": 3072,
+  "timeout_seconds": 1800,
+  "files": [
+    {
+      "name": "graphs/config.json",
+      "remote": "onnx_update/config.json",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 2152,
+      "sha256": "17d89d414ee302a82db7b330bf57b4cdf8541569392119c81f552178cafcb79b"
+    },
+    {
+      "name": "graphs/tokenizer.json",
+      "remote": "onnx_update/tokenizer.json",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 22320,
+      "sha256": "6cc6bcbe380b8c37bd9f2514e37c5dfa3e00e122c6e3125dae5c4afe48e39158"
+    },
+    {
+      "name": "codec/moss_audio_tokenizer_decode_full.onnx",
+      "remote": "moss_audio_tokenizer_decode_full.onnx",
+      "source": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "bytes": 681902,
+      "sha256": "0fbbafe3fd4afa2a019af5c5ced204af6e2d1db044fa40f021525d2aee95b4ac"
+    },
+    {
+      "name": "codec/moss_audio_tokenizer_decode_shared.data",
+      "remote": "moss_audio_tokenizer_decode_shared.data",
+      "source": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "bytes": 44198912,
+      "sha256": "e69d52e0f4e84ca27850557ee54face46632d3a5a16c89bd246c7c408466dcad"
+    },
+    {
+      "name": "gpu/model.safetensors",
+      "remote": "update/model.safetensors",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 247974928,
+      "sha256": "119003a9e121760d1c3b9b50bd675bfde8d5f3de2b12641cf97a17d3883a5da7"
+    },
+    {
+      "name": "gpu/config.json",
+      "remote": "update/config.json",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 2152,
+      "sha256": "a9f8d9c4b4736448ab355d1a98cfe48f5e39aecf2916c37b0806c228612e9a2d"
+    },
+    {
+      "name": "voices_v3_turbo.json",
+      "bytes": 180332,
+      "sha256": "e1f13cd2c2e0d29fdab5e15bfd7a30f3d7b768e6132bb43dd2b853f8efefdce9",
+      "source": "installed-sdk-3.8.5",
+      "revision": "2e3532fd65c00fc1862cf8ba89f309899453b4f7"
+    }
+  ],
+  "sdk_source_sha256": {
+    "vieneu/_v3_turbo_engine/modeling_v3_turbo.py": "d8e580576d8db7ab829f7e88a706469f44e31500d6fffa281a01245a86a40cb8",
+    "vieneu/_v3_turbo_engine/configuration_v3_turbo.py": "8d2c22d15ce2760017bd59a60e8d7da0dd767b2e4d86518c14bf29e49b73e13b",
+    "vieneu/_v3_turbo_engine/inference_v3_turbo.py": "8176e9df8e017e22e867b50ab6617bd25c9820bf8a5ee33647fade3a1018d021",
+    "vieneu/_v3_turbo_engine/rep_history.py": "2cfc52f9a860fb53450e5b3b364fa5955fba03acf558195c423b476535104a2b",
+    "vieneu/_v3_turbo_engine/prompt_v3_turbo.py": "f576ae702b2443f2ff3f2c208e317a78404f557b2a061e74751478e96950c755",
+    "vieneu/_v3_turbo_engine/capture_lock.py": "80fd6e15ecd9d962ff04d90821f112506431afe734ae394f060d7955168b579b",
+    "vieneu_utils/core_utils.py": "87e991f12ebfc13ba4fab97fb60e0d748eb4e3db0bdee1053ee32ae50decec56",
+    "vieneu_utils/phonemize_text.py": "ce3c0ab79b1232cb9a62dc8360aedbdd7646318f46d59036603615a957dfe6a7"
+  },
+  "runtime_versions": {
+    "huggingface-hub": "0.36.0",
+    "numpy": "2.3.4",
+    "onnxruntime": "1.24.4",
+    "psutil": "7.2.2",
+    "safetensors": "0.7.0",
+    "sea-g2p": "0.9.1",
+    "soundfile": "0.13.1",
+    "tokenizers": "0.22.2",
+    "transformers": "4.57.6",
+    "torch": "2.8.0",
+    "vieneu": "3.8.5"
+  },
+  "linux_environment_verified": false,
+  "compatibility": "same_source_revision; different_checkpoint_artifact; acoustic_equivalence_unverified",
+  "python": "3.11",
+  "cuda": "12.8"
+}

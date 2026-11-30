@@ -1,5 +1,4 @@
 import json
-import os
 import subprocess
 import time
 from pathlib import Path
@@ -27,6 +26,12 @@ class IsolatedEngine:
         python = self.runtime_python()
         if python is None or not python.is_file():
             raise ValueError("AVS_ENGINE_PYTHON must point to the isolated VieNeu Python executable")
+        options = dict(lock.get("engine_options", {}))
+        if model.engine == "vieneu-turbo" and "experiment" in request.parameters:
+            from ..quality_settings import turbo_experiment
+
+            options.update(turbo_experiment(request.parameters["experiment"]))
+            options["adapter_version"] = "quality-sprint-01-v1"
         payload = {
             "engine": self.id,
             "text": request.text,
@@ -38,7 +43,7 @@ class IsolatedEngine:
             "runtime_version": model.runtime_version,
             "presets_sha256": lock.get("presets_sha256"),
             "presets_file": lock.get("presets_file", "voices_v3_nano.json"),
-            "engine_options": lock.get("engine_options", {}),
+            "engine_options": options,
         }
         from ..engine_catalog import runtime_fingerprint
 
@@ -46,7 +51,7 @@ class IsolatedEngine:
         return {
             **self.run_payload(payload, target.parent),
             "runtime_fingerprint": fingerprint,
-            "engine_configuration": lock.get("engine_options", {}),
+            "engine_configuration": options,
         }
 
     def runtime_python(self):
@@ -68,8 +73,10 @@ class IsolatedEngine:
         attempt_file = directory / "attempt.json"
         attempt = json.loads(attempt_file.read_text(encoding="utf-8")) if attempt_file.exists() else {}
         cache = self.settings.assets / "cache"
+        from ..dotenv import worker_environment
+
         env = {
-            **os.environ,
+            **worker_environment(),
             "HF_HOME": str(cache / "huggingface"),
             "HF_HUB_OFFLINE": "1",
             "TRANSFORMERS_OFFLINE": "1",

@@ -1,0 +1,13 @@
+{
+  "scope": "disposable fixture only",
+  "production_database_opened": false,
+  "pre_extension_backup_exact": true,
+  "legacy_tables_and_rows_preserved": true,
+  "dictionary_profiles_project_preserved": true,
+  "feedback_pronunciation_reopen_preserved": true,
+  "extension_reopen_idempotent": true,
+  "unknown_extension_schema_refused_without_mutation": true,
+  "workspace_version": 2,
+  "registry_version": 3,
+  "registry_rows_unchanged": true
+}

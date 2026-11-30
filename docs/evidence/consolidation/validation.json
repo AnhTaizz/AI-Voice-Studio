@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-30 Asia/Bangkok",
+  "tested_code_ref": "62b860a9c62e08a26503599f48352103c7eccad4",
+  "branch": "integration/voice-stable-20261130",
+  "offline": {
+    "tests": 191,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 332.312,
+    "integration_deselected": 5,
+    "scope": "mock/offline; no real engines"
+  },
+  "browser": {
+    "passed": 15,
+    "skipped": 4,
+    "failed": 0,
+    "seconds": 76.147523,
+    "scope": "isolated localhost mock fixture"
+  },
+  "build": {
+    "status": "PASS",
+    "typescript": true,
+    "vite": true,
+    "isolated_output": true,
+    "production_dist_modified": false,
+    "files": {
+      "index.html": "a6f1a247d0cbdf6bf7ca6c140a797824f78576de5f6ae102f2efdee3c035419f",
+      "assets\\index-CQdWvTNg.js": "14fbee45f248d07ccb61bbeb60267304305c88673cb3e8fda2a6a67bd9d55675",
+      "assets\\index-rM8nviQ8.css": "29c1bfb3699c4e727eac6e0f7ccc86f0d7800ddc8ada8640171b5d6d48e3a257"
+    }
+  },
+  "ruff_check": "PASS",
+  "ruff_format": "PASS, 121 files",
+  "prettier": "PASS, installed 3.10.1, end-of-line auto",
+  "git_whitespace": "PASS",
+  "preservation": {
+    "wav_count": 1532,
+    "databases": {
+      "production.sqlite3": {
+        "integrity": "ok",
+        "version": 2
+      },
+      "registry.sqlite3": {
+        "integrity": "ok",
+        "version": 3
+      }
+    },
+    "wav_changed_or_missing": 0,
+    "databases_equal": true,
+    "dotenv_equal": true,
+    "staging_uncommitted_equal": true
+  },
+  "security": {
+    "credential_values_checked": 14,
+    "values_or_matching_lines_printed": false,
+    "commits_checked": 19,
+    "history_blobs_checked": 405,
+    "working_and_build_files_checked": 546,
+    "history_findings": [],
+    "working_findings": [],
+    "tracked_env_files": [
+      ".env.example"
+    ],
+    "dotenv_ignored": true,
+    "tracked_forbidden_artifacts": []
+  },
+  "integration_commits": [
+    {
+      "sha": "a1fac38d36dca0e75cc58982399e9bd438e78079",
+      "subject": "feat: checkpoint quality sprint and secure Gemini text intelligence"
+    },
+    {
+      "sha": "1624989ea7bc79640abfabaf872a8ffe58665184",
+      "subject": "feat: add guarded manual-host batch runner with artifact resume"
+    },
+    {
+      "sha": "90a9c99ad4349c1f701f045a7b3856fe21fa6feb",
+      "subject": "feat: add source-bound voice direction and truthful prosody studies"
+    },
+    {
+      "sha": "925fcd0cee6c2ba4a02d5582ba53b4385e0a3cd7",
+      "subject": "feat: extend Quality Lab with direction editing and listening feedback"
+    },
+    {
+      "sha": "eb6342810398ccc36f4a3796720154fc25766d8b",
+      "subject": "docs: report verified prosody results and remaining acceptance blockers"
+    },
+    {
+      "sha": "6115e9c6cdf4d100b3b3378280179afc741d95d6",
+      "subject": "feat: bind manual GPU batches to durable production jobs and separate cohorts"
+    },
+    {
+      "sha": "a1d0aa2167121e6d8276b8bade2412fb30d0c754",
+      "subject": "feat: expose honest compute readiness and manual artifact import in Studio"
+    },
+    {
+      "sha": "c519e36c2b2460f395ee033015a5772362abde4e",
+      "subject": "fix: reject conflicting completion bundles before claiming new items"
+    },
+    {
+      "sha": "c3663969b504e4f7a1bfadc8204365797ac5d9d7",
+      "subject": "docs: record Phase 3B evidence, CPU study completion and GPU acceptance boundaries"
+    },
+    {
+      "sha": "69b788c50607c0af2b87bb792163c5d2509dec72",
+      "subject": "feat: authorize one private free Kaggle smoke with pinned setup and artifact recovery"
+    },
+    {
+      "sha": "5b67c466d251c3bb8f43c004981b87b68df52793",
+      "subject": "fix: reconcile live Kaggle identity and scope artifact recovery to its jobs"
+    },
+    {
+      "sha": "62b860a9c62e08a26503599f48352103c7eccad4",
+      "subject": "docs: close Phase 3B with real free Kaggle CUDA import and measured limits"
+    }
+  ],
+  "excluded_phase3c_commits": [
+    {
+      "sha": "6de89b99c9862ec3ddb4bb248d1c956cee5a0fd7",
+      "subject": "research: prepare pinned expressive voice study and checksum-bound Quality Lab review"
+    },
+    {
+      "sha": "249778dfdd2abf24b5476fe8f5520ad748cb87cb",
+      "subject": "docs: record expressive voice research, rights blockers and unexecuted GPU pilot"
+    },
+    {
+      "sha": "14f41c9f6ba4bd3267c0c322b5f9aa4d24b4af77",
+      "subject": "research: audit VoxCPM2 loader gate and prepare isolated conversion proposal"
+    },
+    {
+      "sha": "edfc1a4af053d59bf22fec291a7fbb62460d0abf",
+      "subject": "security: isolate the approved VoxCPM2 AudioVAE conversion with patched CPU Torch"
+    },
+    {
+      "sha": "fda19aa2ab156aa505bc1c8574ffe3da2267e70d",
+      "subject": "fix: expose pinned runtime read-only in converter and record blocked CPU execution"
+    }
+  ],
+  "research_closeout_commit": "c00e9e90cbe64b284fda230c650bdfe03b48488e",
+  "new_cpu_sessions": 0,
+  "new_gpu_sessions": 0,
+  "model_payload_downloads": 0,
+  "local_pickle_loads": 0,
+  "main_mutated": false,
+  "staging_wip_mutated": false,
+  "merge": false,
+  "push": false,
+  "owner_integration_approval": "PENDING"
+}

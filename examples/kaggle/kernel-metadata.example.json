@@ -1,0 +1,11 @@
+{
+  "id": "OWNER/voice-studio-gpu-smoke",
+  "title": "Voice Studio GPU smoke",
+  "code_file": "vieneu_gpu_runner.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": []
+}

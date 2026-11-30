@@ -10,6 +10,18 @@ from .model_manager import model_status, read_lock
 from .resources import sha256
 
 
+def runtime_packages(python):
+    """Locate a venv without resolving its bin/python symlink to the global interpreter."""
+    root = python.parent.parent
+    windows = root / "Lib/site-packages"
+    if windows.is_dir():
+        return windows
+    unix = list((root / "lib").glob("python3.*/site-packages"))
+    if len(unix) != 1:
+        raise ValueError("Expected one isolated engine site-packages directory")
+    return unix[0]
+
+
 def runtime_fingerprint(settings, model):
     manifest = read_lock(model.id)
     python = (
@@ -19,7 +31,7 @@ def runtime_fingerprint(settings, model):
     )
     if python is None or not python.is_file():
         raise ValueError("Engine Python executable is not configured")
-    packages = python.parent.parent / "Lib/site-packages"
+    packages = runtime_packages(python)
     actual = {
         d.metadata["Name"].lower().replace("_", "-"): d.version
         for d in importlib.metadata.distributions(path=[str(packages)])

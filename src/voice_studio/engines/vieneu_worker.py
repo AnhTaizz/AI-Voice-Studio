@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib.metadata
+import importlib.util
 import json
 import os
 import sys
@@ -27,29 +28,76 @@ class TurboPresetAdapter:
         )
         self.engine.babble_retries = 0
         self.presets = presets["presets"]
+        self.options = request.get("engine_options", {})
+        self.trace = []
 
     def infer(self, text, voice, **parameters):
-        if parameters:
+        if set(parameters) - {"experiment"}:
             raise ValueError("Turbo preset adapter supports no seed/speed/emotion parameters")
+        if "experiment" in parameters:
+            path = Path(__file__).parents[1] / "quality_settings.py"
+            spec = importlib.util.spec_from_file_location("studio_quality_settings", path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            resolved = module.turbo_experiment(parameters["experiment"])
+            if any(self.options.get(k) != v for k, v in resolved.items()):
+                raise ValueError("Experimental request/effective configuration mismatch")
         import numpy as np
-        from vieneu_utils.core_utils import gaps_to_silence, join_audio_chunks
+        from vieneu_utils.core_utils import gaps_to_silence, join_audio_chunks, max_expected_frames
         from vieneu_utils.phonemize_text import normalize_to_chunks_v3_with_gaps, phonemize_text_with_emotions
 
         preset = self.presets[voice]
-        chunks, gaps = normalize_to_chunks_v3_with_gaps(text, max_chars=140)
-        wavs = [
-            self.engine.infer(
-                phonemes=phonemize_text_with_emotions(chunk),
+        chunks, gaps = normalize_to_chunks_v3_with_gaps(text, max_chars=self.options.get("max_chars", 140))
+        sampling = {
+            key: self.options.get(key, default)
+            for key, default in dict(
+                temperature=0.8, top_k=25, top_p=0.95, max_new_frames=300, repetition_penalty=1.2
+            ).items()
+        }
+        wavs = []
+        traces = []
+        for chunk in chunks:
+            phonemes = phonemize_text_with_emotions(chunk)
+            frame_cap = min(sampling["max_new_frames"], max_expected_frames(phonemes))
+            tokens = len(self.engine.tokenizer.encode(phonemes, add_special_tokens=False).ids)
+            prompt = tokens + 3 + len(preset["codes"])
+            context = self.engine.cfg["max_position_embeddings"]
+            if prompt + frame_cap > context:
+                raise ValueError("Turbo prompt and frame budget exceed pinned model context")
+            started = time.perf_counter()
+            audio = self.engine.infer(
+                phonemes=phonemes,
                 speaker_emb=np.asarray(preset["speaker_emb"], dtype=np.float32),
                 ref_codes=np.asarray(preset["codes"], dtype=np.int64),
-                temperature=0.8,
-                top_k=25,
-                top_p=0.95,
-                max_new_frames=300,
-                repetition_penalty=1.2,
+                **sampling,
             )
-            for chunk in chunks
-        ]
+            wavs.append(audio)
+            traces.append(
+                dict(
+                    text=chunk,
+                    phonemes=phonemes,
+                    phone_tokens=tokens,
+                    prompt_rows=prompt,
+                    max_position_embeddings=context,
+                    effective_frame_cap=frame_cap,
+                    audio_seconds=len(audio) / self.sample_rate,
+                    inference_seconds=time.perf_counter() - started,
+                    frame_cap_contact_possible=len(audio) / 3840 >= frame_cap,
+                )
+            )
+        self.trace.append(
+            dict(
+                source=text,
+                chunks=traces,
+                gaps=gaps,
+                target_gap_seconds=gaps_to_silence(gaps),
+                sampling=sampling,
+                internal_max_chars=self.options.get("max_chars", 140),
+                deterministic=False,
+                seed_supported=False,
+                automatic_retries=0,
+            )
+        )
         return join_audio_chunks(wavs, self.sample_rate, silence_ps=gaps_to_silence(gaps))
 
     def save(self, audio, target):
@@ -258,6 +306,15 @@ def main():
         if request.get("operation") == "benchmark":
             results = []
             for item in request["items"]:
+                if isinstance(engine, TurboPresetAdapter):
+                    engine.options = dict(request.get("engine_options", {}))
+                    if "experiment" in item["parameters"]:
+                        spec = importlib.util.spec_from_file_location(
+                            "studio_batch_quality", Path(__file__).parents[1] / "quality_settings.py"
+                        )
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                        engine.options.update(module.turbo_experiment(item["parameters"]["experiment"]))
                 started = time.perf_counter()
                 audio = engine.infer(item["text"], voice=item["voice"], **item["parameters"])
                 elapsed = time.perf_counter() - started
@@ -268,16 +325,29 @@ def main():
                     os.fsync(stream.fileno())
                 temporary.replace(target)
                 duration = len(audio) / engine.sample_rate
-                results.append(
-                    {
-                        "id": item["id"],
-                        "audio": str(target),
-                        "inference_seconds": elapsed,
-                        "audio_seconds": duration,
-                        "rtf": elapsed / duration,
-                        "worker_os_peak_rss_bytes_so_far": peak_rss_bytes(),
-                    }
-                )
+                import wave
+
+                with wave.open(str(target), "rb") as stream:
+                    if stream.getnchannels() != 1 or stream.getsampwidth() != 2 or stream.getnframes() <= 0:
+                        raise ValueError("Invalid batch audio; receipt refused")
+                item_result = {
+                    "id": item["id"],
+                    "audio": str(target),
+                    "inference_seconds": elapsed,
+                    "audio_seconds": duration,
+                    "rtf": elapsed / duration,
+                    "worker_os_peak_rss_bytes_so_far": peak_rss_bytes(),
+                    "request_sha256": item.get("request_sha256"),
+                    "audio_sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                    "load_seconds": load_seconds if not results else 0,
+                    "internal_trace": list(getattr(engine, "trace", [])),
+                }
+                # A receipt commits each validated item before the next starts. Parent death retains
+                # completed items; a WAV without a receipt is never silently treated as completed.
+                write_result(target.with_suffix(".receipt.json"), item_result)
+                results.append(item_result)
+                if hasattr(engine, "trace"):
+                    engine.trace.clear()
                 write_result(
                     Path(sys.argv[2]),
                     {
@@ -292,7 +362,9 @@ def main():
                     "load_seconds": load_seconds,
                     "items": results,
                     "complete": True,
-                    "engine_preset_names": [v[1] for v in engine.list_preset_voices()],
+                    "engine_preset_names": list(engine.presets)
+                    if isinstance(engine, TurboPresetAdapter)
+                    else [v[1] for v in engine.list_preset_voices()],
                     "worker_os_peak_rss_bytes": peak_rss_bytes(),
                 },
             )
@@ -313,6 +385,8 @@ def main():
             "applied_parameters": request["parameters"],
             "model_vram_mib": 0,
             "backend": "onnx-cpu",
+            "internal_trace": getattr(engine, "trace", None),
+            "adapter_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         }
         write_result(Path(sys.argv[2]), result)
     finally:

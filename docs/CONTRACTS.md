@@ -81,3 +81,121 @@ Cancellation is acknowledged after a segment boundary. Output validation and dom
 Workspace schema 2 adds `studio_drafts`/`studio_tasks`; migration saves a versioned SQLite backup.
 Registry schema remains 3. See [ADR 0020](WEB_UI_DESIGN.md) and [user guide](USER_GUIDE.md).
 
+# Optional quality extension — 2026-11-29
+
+`studio_quality_state` is an additive namespaced JSON table with its own version 1 and a pre-extension
+SQLite backup. Workspace PRAGMA stays 2; registry stays 3. Old readers ignore this table.
+Only explicitly approved, enabled and compatible pronunciation rules participate in the existing
+one-pass dictionary. Reapply requires a fresh diff token, preserves audio history, and invalidates only
+changed spoken segments. Native reading and candidate provenance do not imply verification.
+
+Turbo accepts opt-in `parameters.experiment` with `version=quality-sprint-01-v1`; unknown fields,
+nonfinite/bool values and unsupported seed/speed/emotion are rejected. Fully expanded settings enter
+job manifests and cache identity; actual engine configuration and internal chunk trace enter metrics.
+Study model/voice configuration is pinned; silent substitution on resume is refused.
+
+`legacy-fixed-v1` remains the export default. `adaptive-silence-v1` measures 10 ms edge windows at PCM16
+peak <=64, adds only the deficit to versioned boundary targets, and never trims/fades. Timestamps include
+integer PCM frames. New `subtitles.srt` defaults to current edited original text. Optional
+`subtitles.spoken.srt` is derived from that immutable export manifest; old exports are not rewritten.
+
+Quality studies use their own projects and durable tasks, bounded existing job retries, explicit manual
+resume and resource guards. Completed valid artifacts are reconciled/reused after restart; corruption
+fails visibly instead of overwriting. Owner preference does not automatically approve voice quality.
+Local/disabled/manual JSON modes never send scripts externally. Live Gemini/CLI remain unavailable.
+
+# Credential/Gemini extension — 2026-11-29
+
+ADR 0023 supersedes the Gemini-disabled statement above: Owner authorized a free-tier synthetic smoke.
+`Settings.from_env()` autoloads `.env` with OS precedence; `.env.example` is documentation only.
+An isolated worktree can locate the main checkout's `.env`; `AVS_ENV_FILE` selects a path explicitly.
+Credentials never enter DTOs/manifests/frontend, and TTS child environments remove them. API JSON writes
+reject accidental credential content before persistence. `.env` and `.env.*` remain ignored.
+
+Provider status is an allowlisted DTO: Configured is presence; Authenticated requires explicit verification;
+Ready requires successful validated output and current policy. Startup/status GET performs no live request.
+Readiness is process-local, not a promise of remaining provider quota. Missing optional credentials are safe.
+
+Gemini is text intelligence, independent of TTS/compute. Structured Builder v2 adds unapproved numeric/
+abbreviation/symbol readings and anchored dialogue/thought/narration/boundary suggestions. No story rewrite,
+automatic pronunciation approval or overwrite. Existing compatible approved rules and knowledge are reused;
+only unknown terms are sent, with known terms masked. Cache/budget records are additive namespaces in the
+existing extension table. No SQLite version bump, new dependency, external LLM CLI or remote GPU adapter.
+Current authorization permits only the exact built-in synthetic sample; real scripts require separate consent.
+
+# Voice Director Lite — ADR 0024
+
+Direction plans are source/configuration/dictionary-bound, versioned annotations with before/after context.
+Narration type, speaker/emotional intent, intensity, pace, exact emphasis anchors, pause intent,
+pronunciation references and confidence remain separate from effective controls. Mutable voice favorites
+are excluded from plan identity. Original script is never rewritten. Valid plans and Owner edits are reused;
+schema/source checks, CAS revisions and cache locks prevent silent replacement. Local fallback is explicit.
+Gemini shares the prior free-model policy, one-key ledger and disclosure gate; no new paid/remote route.
+
+Only explicit apply attaches effective direction to segments. Native pace is Nano/Piper-only; Turbo
+sampling remains bounded/versioned. Source hash/request parameter mismatch rejects generation/recovery.
+Effective changes invalidate the segment state while preserving all current/version artifacts. Exports
+record actual generation receipts and measured additive direction pauses; no raw frames are removed.
+Unsupported emotion, emphasis, custom reference style, phoneme override, pitch and stretch are visible.
+
+Owner feedback is append-only and bound to plan revision, segment/source, actual job/WAV SHA, timestamp,
+issue types, intended/effective controls and configuration. It never implies voice approval/training consent.
+Storytelling A–E is a separate study kind; same original and approved dictionary across variants.
+Manual resume deduplicates active tasks and retains whole-job retry limits. No automatic retry.
+
+Portable research runner is dry-run by default; explicit local execution reuses one model and commits
+each validated audio/receipt atomically. Completed hashes/identities are rechecked on resume; corruption
+or an orphan is preserved and refused. Existing resource/worker guards remain. CPU manual-host preparation
+does not mean Kaggle/Modal/GPU Ready; GPU is refused pending safe loaders and reviewed platform artifacts.
+
+# Phase 3B portable GPU execution — ADR 0025
+
+The preceding CPU-only readiness limitation is superseded by an **experimental**, separately identified
+safe GPU loader and manual transport. There is still no verified GPU execution/READY provider.
+SynthesisRequest gains optional `execution` v1 (backend/runtime/artifacts/cohort). Legacy local requests
+omit it in SQLite, retain existing cache identity and normalize a missing field to None on comparison.
+Only explicit GPU/remote providers accept an execution envelope. Backend/cohort enters remote cache and
+manifest identity; GPU output never populates the legacy CPU cache or CPU EngineCatalog validation.
+
+Existing SQLite schema versions remain unchanged; transfer state uses an additive quality namespace.
+New remote projects/jobs preserve source originals and reserve durable IDs, initially PENDING. Existing
+startup recovery may mark an unclaimed reservation INTERRUPTED with zero attempts; the prepared transfer
+still awaits explicit import. No local RUNNING state is inferred from a remote session.
+Whole-subset integrity validation precedes production publication,
+then existing claims, atomic audio/receipt/manifest finalization and segment version commit are reused.
+Native audio existence/QC/SHA remain authoritative. Duplicate/restart import reconciles existing artifacts
+without another output/version. Conflicting audio, stale source/direction and unsupported preset identity
+are refused; explicit retries remain bounded. See REMOTE_EXECUTION.md for exact bounds and recovery.
+
+Settings/Production prepare/download/import are local operations; no provider SDK/network submission.
+CPU transport readiness does not bypass per-engine model/RAM checks. Kaggle remains EXPERIMENTAL and other
+GPU providers NOT_READY. Imported telemetry is Owner-supplied and unattested, never proof of GPU readiness.
+Current old servers remain available for unsaved work; new GPU cohorts require the Phase 3B runtime.
+
+Gemini local RPM/TPM/rolling-24h attempt caps are explicit configurable backend policy, distinct from
+unknown actual provider quota. OS environment overrides policy. Changes append an audit record and do not
+reset the shared one-key ledger. Owner authorized exactly one additional synthetic Direction generation;
+it succeeded, and the one-off cap was restored to 5 while all six historical attempts remained stored.
+No second generation, key rotation, model substitution, production story transfer or paid fallback.
+
+
+# Kaggle live execution — ADR 0026
+
+For the one Owner-authorized synthetic request, backend Kaggle SDK supports explicit verify/submit/
+refresh/collect. Startup and credential detection do not call remote APIs. Only token/username reach the
+isolated local SDK process; no credential enters uploaded notebook/input/output or public DTO.
+Account free quota and pay-to-scale=false are checked before dispatch. A durable one-session reservation
+precedes the sole mutating API call; double submit/restart/ambiguous response cannot dispatch again.
+Provider timeout and separate setup/inference/child budgets bound the one execution.
+
+Collection binds private notebook version/uploaded code/request SHA, checks a bounded delivery manifest,
+resumes checked partials and validates CUDA parameter/utilization evidence before native result import.
+Manual unattested import cannot mark GPU READY. Readiness requires actual matching audio/import evidence,
+distinct from configuration, explicit authentication, current quota and Owner voice-quality approval.
+Failed reauthentication clears the current authenticated/Ready claim without deleting historical audio.
+
+Native import recovers only the exact transfer job IDs, avoiding unrelated queued jobs/global QC scans.
+Global startup recovery remains unchanged. Recollect/reimport must not generate audio, add attempts or
+duplicate segment versions. Staging timestamps/project updated_at can refresh during full validation;
+committed WAV content/timestamps and identities remain stable. The completed live authorization is consumed.
+See KAGGLE_LIVE_EXECUTION.md and evidence/kaggle-live/validation.json for exact measured scope.

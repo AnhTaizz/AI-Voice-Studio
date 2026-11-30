@@ -86,3 +86,48 @@ Chạy lại sẽ bỏ qua cài đặt khi lock/dependencies còn hợp lệ. Ru
 
 Engineering PASS không thay thế Voice Quality Approval. Luôn nghe kiểm tra phát âm, nội dung và quyền
 sử dụng giọng trước khi xuất bản. Không suy ra hiệu năng audio dài từ một bản nghe thử ngắn.
+# Voice Quality Sprint 01 · bản thử riêng
+
+**Cấu hình mới:** backend tự đọc `.env` khi khởi động; biến OS được ưu tiên. Worktree sprint dùng chung
+file `.env` ở checkout chính khi không có file riêng. Lưu file rồi khởi động lại backend để nhận thay đổi;
+không dán key vào React hoặc chat. `.env.example` chỉ là danh mục placeholder.
+
+**Cài đặt → Provider & credentials** phân biệt Configured / Authenticated / Ready. Phát hiện key không
+tự gọi API. Gemini hiện chỉ được phép xử lý câu smoke do ứng dụng viết. Trong Pronunciation Lab, chọn
+Gemini rồi **Dùng câu smoke Gemini**, sau đó bấm phân tích. Kết quả đã lưu dùng cache; đọc chỉ số requests/
+tokens/cache trong diagnostics. Phiên âm và native reading vẫn cần anh xác minh/nghe trước khi duyệt.
+Số/viết tắt/ký hiệu cũng là ứng viên cách đọc, không tự sửa nguyên văn. JSON Builder v2 có thể tải và nhập lại.
+Khi lỗi/quota, **Tiếp tục bằng Local** giữ nguyên nội dung. Kaggle/Modal/CLI chưa bật dispatch.
+
+Mở `http://127.0.0.1:7865/quality` trên máy đang chạy bản sprint. Bản main vẫn ở cổng 7864.
+Chọn **Nghe so sánh** để nghe bản gốc, bộ A–E hoặc A/B khoảng nghỉ. Có thể xáo trộn thứ tự,
+ẩn/hiện cấu hình và lưu bản mình thích sau khi nghe. Chỉ số kỹ thuật không chấm chất lượng giọng.
+Trong trình biên tập, **Nghe A/B khoảng nghỉ** tạo hai bản trên dự án sao chép; audio cũ được giữ.
+
+**Từ điển → Pronunciation Lab**: chọn dự án/giọng/phạm vi, phát hiện tên, sửa tối đa 5 ứng viên,
+nghe từng cách đọc trong câu hoàn chỉnh rồi tự chọn **Duyệt cách đọc này**.
+Các phiên âm local là giả thuyết; native reading để trống khi chưa biết. Dùng **Xem diff áp dụng từ điển**
+và **Áp dụng diff đã kiểm tra** để chỉ tạo lại các đoạn thay đổi. Phiên bản audio trước vẫn nghe được.
+Gợi ý dấu câu phải được chọn riêng; bản sửa mở thành bản nháp mới, không ghi đè truyện hiện có.
+
+JSON thủ công được kiểm tra schema; Gemini hỗ trợ mẫu thử theo quyền hiện tại, CLI chưa bật. Khi thiếu RAM, đóng bớt ứng dụng,
+chọn **Tiếp tục lượt này** hoặc tiếp tục trong Lịch sử. Guard Turbo vẫn là 2 GiB RAM khả dụng.
+Phụ đề mới mặc định dùng nguyên văn đã chỉnh sửa; mục tải xuống có thêm phụ đề spoken/phiên âm.
+
+Trong **Quality Lab → Voice Director Lite**, chọn project hoặc văn bản thử phía trên, rồi chọn **Phân tích
+kế hoạch đọc**. Local không gửi dữ liệu đi. Gemini hiện chỉ cho phép câu smoke cố định; hết giới hạn sẽ
+hiện lý do và dùng Local. Kế hoạch đã lưu hợp lệ được dùng lại, không tự gọi model khi mở trang.
+
+Chọn segment để xem ngữ cảnh, **Ý định đọc** và **Engine thực hiện được**. Có thể sửa kế hoạch rồi **Lưu sửa**;
+chỉ khi bấm **Áp dụng kế hoạch đã lưu vào project** thì điều khiển của project mới đổi. Audio cũ vẫn giữ.
+Turbo chưa thực thi được cảm xúc/nhấn giọng/tốc độ trực tiếp; nhãn cảm xúc không phải bằng chứng giọng đã đổi.
+
+Nghe **segment hiện tại / phiên bản trước**, **Tạo lại segment này**, rồi chọn loại lỗi, mốc giây và **Lưu
+feedback segment**. Feedback gắn đúng checksum audio và revision đã tạo; nếu audio/kế hoạch đổi, hãy nghe
+lại và tạo phiên bản mới trước khi nhận xét. Không có điểm chất lượng tự động.
+
+**Nạp corpus kể chuyện (9 nhóm)** rồi **Tạo A–E storytelling** để thử bộ nghiên cứu mới. Bộ này khác A–E
+Sprint 01; nội dung/từ điển giống nhau giữa các bản. Khi thiếu RAM, study giữ tiến độ và có thể **Tiếp tục
+study đã lưu** sau khi có đủ RAM. Các WAV Nano ngắn và giới hạn chưa kiểm chứng được ghi trong
+[báo cáo prosody](STORYTELLING_PROSODY_REPORT.md). Manual-host runner chỉ dành cho phiên máy được chọn
+thủ công; Kaggle/Modal/GPU chưa được bật trong ứng dụng.

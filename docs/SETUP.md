@@ -1,5 +1,9 @@
 # Windows setup and reproducibility
 
+Backend dotenv autoload is now supported (ADR 0023). OS variables override `.env`; credentials stay backend-only.
+Use `.env.example` as a placeholder catalog, remove unused placeholder settings, then restart the backend.
+See [environment/Gemini report](ENV_GEMINI_REPORT.md) for path selection and provider readiness.
+
 Development entry: `E:\Projects\AI\AI-Content-Studio\AI-Voice-Studio`, inside the multi-project
 AI-Content-Studio workspace. This is a junction to the sole physical repository at
 `E:\AI-Content-Studio\AI-Voice-Studio`; assets are the linked sibling `AI-Assets\voice-studio`, physically

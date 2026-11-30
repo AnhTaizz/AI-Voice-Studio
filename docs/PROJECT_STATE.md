@@ -1,4 +1,158 @@
-# Project state — 2026-11-29 (Asia/Bangkok)
+# Repository consolidation candidate — 2026-11-30
+
+`integration/voice-stable-20261130` preserves the 12 engineering commits through `62b860a`;
+Owner approval pending before merge/publication. Current checks: 191 offline PASS, 15 mock browser
+PASS / 4 opt-in skipped, migration/build/quality gates PASS. Main remains `7c5af173`; no push/merge
+or new CPU/GPU/model execution. Phase 3C/VoxCPM2 stays separate and DEFERRED; see the
+[integration audit](REPOSITORY_CONSOLIDATION_AUDIT.md) and [alternatives](VOICE_ALTERNATIVES_CLOSEOUT.md).
+
+---
+
+# Historical project state — Kaggle live closeout, 2026-11-30 (Asia/Bangkok)
+
+Branch `compute/phase3b`: **Engineering PASS for one authorized private/free Kaggle GPU smoke and local
+Quality Lab import. Voice Quality Approval PENDING Owner listening.** Local commits only, no push/merge;
+canonical main `7c5af173` and existing Owner servers unchanged.
+
+Kaggle token authenticated as `nguynhuanhti` using CLI 2.2.5 / SDK 0.1.38 and the existing OS-priority
+dotenv loader. One private notebook v1 completed on **Tesla T4 / CUDA 12.8**. All model parameters verified
+CUDA; Turbo FP32 backbone/acoustic with CPU ONNX codec, original pinned revision/Ngọc Huyền identity,
+one load/two authored segments. Native SHA/QC/segment identity validated; both jobs succeeded once.
+Only the minimal source/pins/synthetic request were uploaded. No paid compute, Modal, training, new model,
+production story, Gemini call or credential transfer. Quota after: 218.76/108,000 s used, zero reserved,
+pay-to-scale false. **Zero authorized sessions remain**; no automatic dispatch or rerun.
+
+Cold initialization 9.001 s (broader scope than CPU load); first/warm inference 2.226/1.697 s, 4.64 s raw
+audio, combined RTF 0.846. Torch peak VRAM 515,592,192 B; sampled whole-device peak 711,983,104 B;
+host OS peak RSS 1,998,209,024 B. Tiny smoke shows no meaningful speedup versus retained CPU baseline.
+Remote setup 179.720 s, observed submit-to-Quality-Lab 627.840 s includes polling/orchestration and first
+historical recovery scan. Recovery is now scoped per transfer. Duplicate collect/import 0.211/10.338 s,
+no new attempts/versions/audio; these are not replacement fresh-first-import measurements.
+
+Final gates: **191 offline PASS**, **15 isolated browser PASS + 1 real GPU-playback browser PASS**;
+Ruff (entire repository), Prettier, TypeScript and Vite PASS. Real GPU inference/import PASS. Prior Nano
+integration retained, not rerun this turn. All **1,488** start-of-session WAV hashes/mtimes preserved;
+**1,499** current paths include download/staging/native/export copies of two new segments. SQLite integrity
+`ok`, unrelated records/ratings/dictionaries/cache/credentials preserved. `.env` ignored/unchanged,
+private source/history/artifact scans found zero secret leaks. Resource guards unchanged.
+
+Review: **http://127.0.0.1:7869/quality?run=5c9004643fe5f95e979811d4d46cf7d8** and
+**http://127.0.0.1:7869/settings**. Export is 4.84 s including pause. Twelve other GPU study transfers /
+88 items remain local. No sustained/long-form GPU or voice-quality approval is claimed.
+See [full measured closeout and audio paths](PHASE3B_REPORT.md), [operator guide](GPU_RUNNER_GUIDE.md),
+[ADR 0026](KAGGLE_LIVE_EXECUTION.md) and [sanitized validation](evidence/kaggle-live/validation.json).
+
+The following pre-live checkpoints are historical and superseded where this closeout differs.
+
+---
+
+# Project state — 2026-11-30 (Asia/Bangkok)
+
+Phase 3B (ADR 0025): **local portable transport/recovery Engineering PASS; overall GPU delivery PARTIAL.
+Voice Quality Approval PENDING Owner listening.** Work is on `compute/phase3b`, preserving all five
+quality commits at `eb63428`. Main remains unchanged at `7c5af173`; no push or merge.
+Final gates: **181 offline PASS**, **14 isolated + 1 cached-real browser PASS**, Ruff/Prettier/TypeScript/
+Vite PASS, **1 installed Nano integration PASS**. Review preview: **http://127.0.0.1:7867/quality**.
+
+Manual Kaggle runner/notebook, pinned Linux dependency metadata, safe local CUDA/safetensors loader with
+ONNX CPU codec, per-segment resume, strict result import and separate GPU cohorts are implemented.
+Thirteen input ZIPs / 90 total items are prepared locally, including a two-item authored smoke.
+No Linux installation, weight download, GPU inference, remote upload/dispatch or paid compute occurred.
+Kaggle remains **EXPERIMENTAL**; Local GPU/Modal/Colab **NOT_READY**. Owner-imported metrics are unattested,
+never an automatic GPU READY signal. Original CPU studies/baselines are not mixed with GPU cohorts.
+
+Actual CPU cold/warm batches passed: Nano load 1.615 s, first/warm inference 1.175/1.550 s; Ngọc Huyền
+Turbo load 3.858 s, first/warm 1.905/1.717 s, worker-tree sampled peak 1,154,097,152 bytes. Both batches
+reuse 2/2 validated receipts without launching a worker. Normal Nano production integration passed.
+After RAM availability increased, all three existing studies completed under unchanged guards:
+**14 real exports** across sampling, nine-category storytelling A–E and older A–E; all technical QC PASS.
+Storytelling exports are 86.22–88.19 s; longer-trial worker peak reaches 1,645,826,048 bytes. Repeating the
+completed studies creates zero jobs/attempts and preserves all export hashes/mtimes; no listening winner.
+Short diagnostics do not establish sustained long-form performance or expressive quality.
+
+Owner's one additional synthetic Gemini Direction generation succeeded: **969 tokens, 2.744 s**, schema
+and cache validated. The temporary cap was explicitly restored to 5/rolling24h while all six attempt events
+were retained. Default local limits remain 1 RPM / 16,000 reserved TPM / 5 attempts; actual Gemini quota
+is unknown. No key rotation, paid fallback or real-story transfer. Settings makes local caps explicit.
+
+All pre-phase audio content, approved dictionary/feedback and legacy source data are checked against the
+Phase 3B snapshot/backups; authorized study progress and health telemetry are tracked separately.
+The original 517 WAV baseline is included in the larger 1,109-file pre-phase audit. No database reset,
+audio deletion or Owner application shutdown. One byte-identical Nano cache file had a timestamp refresh
+from the explicit integration test. Secrets remain backend-only; `.env` remains ignored.
+Final snapshot: 1,109 pre-phase WAV hashes preserved / 1,488 current files including cache/attempt copies;
+assets 6,086,863,464 bytes, free 31,398,035,456 bytes, phase-3 growth 2,282,138,075/3,221,225,472 bytes.
+
+See [current results, gates and blockers](PHASE3B_REPORT.md), [portable contract](REMOTE_EXECUTION.md),
+[manual GPU smoke procedure](GPU_RUNNER_GUIDE.md) and sanitized [validation evidence](evidence/phase3b/validation.json).
+The records below describe earlier checkpoints and are superseded by the Phase 3B evidence above.
+
+## Prior Storytelling Prosody checkpoint — 2026-11-29
+
+Storytelling Prosody / Voice Director Lite (ADR 0024): **Engineering acceptance PARTIAL;
+Voice Quality Approval PENDING Owner listening.** Source-bound contextual plans, explicit supported
+realization, Quality Lab editing/segment regeneration/structured feedback, nine-category synthetic corpus
+and manual-host batch/resume runner are implemented in the existing sprint worktree. No push/merge.
+Final gates: **162 offline PASS**, **12 isolated + 1 real cached-Gemini browser PASS**, lint/format/build PASS;
+real Nano normal worker + four-item batch PASS. Direction Gemini live/Turbo A–E/GPU remain unvalidated below.
+Prior validated Sprint 01 checkpoint is local commit `a1fac38`; main deployment remains `7c5af173`.
+
+SDK 3.8.5 source was traced and matches upstream `2e3532fd65c00fc1862cf8ba89f309899453b4f7`.
+Turbo has no verified general emotion/emphasis/direct pace control; `style` is ignored. Nano native speed
+changes duration. Four real short Nano WAVs pass technical QC: speed .92/1/1.08 → 2.22/2.05/1.90 s;
+model load 5.954 s, worker-tree peak 414.60 MiB. Warm repeat was slower in this run; no long-form inference.
+All four batch receipts reused without launching a worker. Separate installed Nano production integration
+PASS (129.64 s). Historical 517 WAV hashes/mtimes and old rows preserved; SQLite integrity `ok`.
+
+New Ngọc Huyền storytelling A–E run `2ef4cfcc71584aaef6c2e4191ddb90f4` is **BLOCKED by unchanged RAM
+guard** (802/2048 MiB at dispatch); no new Turbo WAV or voice winner. New Gemini Direction is **not live
+validated**: unchanged five-attempt local ledger is exhausted, so fixed authorized sample falls back Local
+with zero new inference. Actual provider quota remains unknown, independently of the local cap.
+GPU is **NOT READY**: upstream PyTorch tokenizer/codec uses `trust_remote_code=True`; safe local loaders,
+reviewed Linux/CUDA lock/artifacts and explicit provider dispatch authorization remain necessary.
+No guard lowered, new model/dependency downloaded, remote/paid compute, training or real-story transfer.
+Post-evidence assets: 5,738,855,901 bytes; free 31,850,524,672 bytes; phase-3 growth 1,934,130,512/3 GiB.
+
+See [sprint report and test evidence](STORYTELLING_PROSODY_REPORT.md),
+[capability matrix](TTS_CAPABILITY_MATRIX.md), [GPU readiness](GPU_READINESS.md) and
+[design](VOICE_DIRECTOR_DESIGN.md). The records below are prior checkpoints, not new-sprint acceptance.
+
+Environment/Gemini extension (ADR 0023): **Engineering PASS** with backend dotenv autoload (OS priority),
+credential filtering, placeholder-only example and Settings Configured/Authenticated/Ready states.
+The Owner `.env` remains ignored and unchanged; 20 credential values checked with no source/history/
+bundle/log/artifact findings. Only one fixed numbered key was used; no rotation or paid fallback.
+Live synthetic Gemini `gemini-3.5-flash-lite` smoke succeeded: **538 tokens, 4.319 s, valid JSON**;
+repeat and real-browser use were cache hits with **0 external requests/0 new tokens**.
+Validation: **143 offline tests**, **9 isolated browser tests**, **1 real cached-Gemini browser test**,
+and **1 installed Nano worker integration** after environment filtering. Four development HTTP400
+schema-state refusals are retained; final wire schema is simplified with strict local bounds preserved.
+Only the fixed synthetic sample is authorized. Actual stories remain blocked pending separate Owner consent.
+The local development ledger retains all five generation attempts; cache/Local remain available while
+new requests are locally capped. Kaggle/Modal/CLI dispatch stays disabled; missing credentials are safe.
+See [environment/Gemini report](ENV_GEMINI_REPORT.md) and [ADR 0023](ENV_GEMINI_DESIGN.md).
+
+Original Sprint 01 snapshot below predates the Gemini authorization; ADR 0023 above supersedes its
+Gemini-disabled statements.
+
+Voice Quality Sprint 01 is implemented in isolated branch **`quality/voice-quality-sprint-01`**, worktree
+`E:\Projects\AI\AI-Content-Studio\.local\voice-studio\quality-sprint-01\repo`, from reviewed main `7c5af173`.
+No push/merge; main deployment/source remain unchanged. Preview: **http://127.0.0.1:7865/quality**.
+
+Sprint offline/browser **Engineering PASS**: 127 offline tests, Ruff lint/format, TypeScript/Vite build,
+5 existing + 2 new isolated browser tests and 1 real existing-audio A/B browser playback test.
+Turbo engine inference validation is **SKIPPED/BLOCKED** by unchanged 2 GiB available-RAM guard;
+saved A–E/sampling studies have no measured new audio results yet. Owner indicated RAM cleanup;
+last observed availability was still below the guard. No model downloads or external LLM/remote compute.
+
+Exact `7510c13d` baseline and actual .35 s pause verified/frozen. Raw-preserving adaptive assembly gives
+264.17 → 260.17 s, with A SHA identical to the original. Pronunciation Lab adds compatible scoped candidates,
+explicit approval and selective diff/reapply; local/manual JSON only. Production defaults unchanged.
+All 517 original WAV hashes/mtimes and old project/draft/voice rows preserved; SQLite integrity `ok`.
+Final audit: assets 5,732,911,923 bytes; E free 31,949,381,632 bytes; phase-3 growth 1,928,186,534/3 GiB.
+Exact baseline listening run: `90e51553a218d2b23db965b7697e5ad7`.
+**Voice Quality Approval remains PENDING Owner listening; no winner or verified pronunciation inferred.**
+See [Sprint report and artifact locations](VOICE_QUALITY_SPRINT_01.md), [ADR 0022](VOICE_QUALITY_DESIGN.md)
+and [provider survey](QUALITY_PROVIDER_SURVEY.md).
 
 GitHub origin: `https://github.com/AnhTaizz/AI-Voice-Studio.git`; branch **main**.
 Initial source publication was explicitly authorized by the Owner on 2026-11-29.
