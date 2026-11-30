@@ -1,3 +1,41 @@
+# Project state — Kaggle live closeout, 2026-11-30 (Asia/Bangkok)
+
+Branch `compute/phase3b`: **Engineering PASS for one authorized private/free Kaggle GPU smoke and local
+Quality Lab import. Voice Quality Approval PENDING Owner listening.** Local commits only, no push/merge;
+canonical main `7c5af173` and existing Owner servers unchanged.
+
+Kaggle token authenticated as `nguynhuanhti` using CLI 2.2.5 / SDK 0.1.38 and the existing OS-priority
+dotenv loader. One private notebook v1 completed on **Tesla T4 / CUDA 12.8**. All model parameters verified
+CUDA; Turbo FP32 backbone/acoustic with CPU ONNX codec, original pinned revision/Ngọc Huyền identity,
+one load/two authored segments. Native SHA/QC/segment identity validated; both jobs succeeded once.
+Only the minimal source/pins/synthetic request were uploaded. No paid compute, Modal, training, new model,
+production story, Gemini call or credential transfer. Quota after: 218.76/108,000 s used, zero reserved,
+pay-to-scale false. **Zero authorized sessions remain**; no automatic dispatch or rerun.
+
+Cold initialization 9.001 s (broader scope than CPU load); first/warm inference 2.226/1.697 s, 4.64 s raw
+audio, combined RTF 0.846. Torch peak VRAM 515,592,192 B; sampled whole-device peak 711,983,104 B;
+host OS peak RSS 1,998,209,024 B. Tiny smoke shows no meaningful speedup versus retained CPU baseline.
+Remote setup 179.720 s, observed submit-to-Quality-Lab 627.840 s includes polling/orchestration and first
+historical recovery scan. Recovery is now scoped per transfer. Duplicate collect/import 0.211/10.338 s,
+no new attempts/versions/audio; these are not replacement fresh-first-import measurements.
+
+Final gates: **191 offline PASS**, **15 isolated browser PASS + 1 real GPU-playback browser PASS**;
+Ruff (entire repository), Prettier, TypeScript and Vite PASS. Real GPU inference/import PASS. Prior Nano
+integration retained, not rerun this turn. All **1,488** start-of-session WAV hashes/mtimes preserved;
+**1,499** current paths include download/staging/native/export copies of two new segments. SQLite integrity
+`ok`, unrelated records/ratings/dictionaries/cache/credentials preserved. `.env` ignored/unchanged,
+private source/history/artifact scans found zero secret leaks. Resource guards unchanged.
+
+Review: **http://127.0.0.1:7869/quality?run=5c9004643fe5f95e979811d4d46cf7d8** and
+**http://127.0.0.1:7869/settings**. Export is 4.84 s including pause. Twelve other GPU study transfers /
+88 items remain local. No sustained/long-form GPU or voice-quality approval is claimed.
+See [full measured closeout and audio paths](PHASE3B_REPORT.md), [operator guide](GPU_RUNNER_GUIDE.md),
+[ADR 0026](KAGGLE_LIVE_EXECUTION.md) and [sanitized validation](evidence/kaggle-live/validation.json).
+
+The following pre-live checkpoints are historical and superseded where this closeout differs.
+
+---
+
 # Project state — 2026-11-30 (Asia/Bangkok)
 
 Phase 3B (ADR 0025): **local portable transport/recovery Engineering PASS; overall GPU delivery PARTIAL.

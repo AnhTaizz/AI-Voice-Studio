@@ -36,3 +36,9 @@ human Voice Quality Approval remain distinct. Owner feedback/approval is never f
 Primary references: [Kaggle authentication](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md),
 [kernel API/timeout](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md),
 [current image](https://github.com/Kaggle/docker-python/blob/main/Dockerfile.tmpl).
+
+Post-live compatibility/recovery findings: normalize provider `/code/owner/slug` acknowledgements to the
+canonical SDK slug, retain `v1` API labels, and recover only the importing transfer's jobs. A failed explicit
+reauthentication invalidates the current success flag. Global startup recovery and immutable execution
+fingerprints are unchanged. One private Tesla T4 session actually completed and imported; no authorization
+remains. See PHASE3B_REPORT.md for measurements and Owner listening links.

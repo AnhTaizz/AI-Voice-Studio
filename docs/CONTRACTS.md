@@ -178,3 +178,24 @@ reset the shared one-key ledger. Owner authorized exactly one additional synthet
 it succeeded, and the one-off cap was restored to 5 while all six historical attempts remained stored.
 No second generation, key rotation, model substitution, production story transfer or paid fallback.
 
+
+# Kaggle live execution — ADR 0026
+
+For the one Owner-authorized synthetic request, backend Kaggle SDK supports explicit verify/submit/
+refresh/collect. Startup and credential detection do not call remote APIs. Only token/username reach the
+isolated local SDK process; no credential enters uploaded notebook/input/output or public DTO.
+Account free quota and pay-to-scale=false are checked before dispatch. A durable one-session reservation
+precedes the sole mutating API call; double submit/restart/ambiguous response cannot dispatch again.
+Provider timeout and separate setup/inference/child budgets bound the one execution.
+
+Collection binds private notebook version/uploaded code/request SHA, checks a bounded delivery manifest,
+resumes checked partials and validates CUDA parameter/utilization evidence before native result import.
+Manual unattested import cannot mark GPU READY. Readiness requires actual matching audio/import evidence,
+distinct from configuration, explicit authentication, current quota and Owner voice-quality approval.
+Failed reauthentication clears the current authenticated/Ready claim without deleting historical audio.
+
+Native import recovers only the exact transfer job IDs, avoiding unrelated queued jobs/global QC scans.
+Global startup recovery remains unchanged. Recollect/reimport must not generate audio, add attempts or
+duplicate segment versions. Staging timestamps/project updated_at can refresh during full validation;
+committed WAV content/timestamps and identities remain stable. The completed live authorization is consumed.
+See KAGGLE_LIVE_EXECUTION.md and evidence/kaggle-live/validation.json for exact measured scope.

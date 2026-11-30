@@ -1,3 +1,71 @@
+# Kaggle GPU operator guide — verified live path
+
+2026-11-30: **Kaggle GPU READY on actual Tesla T4 / CUDA 12.8 audio imported into local Quality Lab**.
+Engineering acceptance covers the completed two-item synthetic smoke only. Voice Quality Approval pending.
+Owner authorized one free/private session and it is **consumed**. Do not rerun the notebook, create a new
+version/session, reset/delete the reservation or upload a production story without new authorization.
+
+## Current local workflow
+
+Use **http://127.0.0.1:7869/settings**, Kaggle live execution panel. Credentials belong only in backend
+`.env`: `KAGGLE_API_TOKEN`, `KAGGLE_USERNAME`; OS values take precedence. Do not paste them into a notebook,
+browser form, command argument or request manifest. The local isolated CLI/SDK environment is pinned by
+`config/kaggle-cli.lock.txt`; `.env.example` documents the optional `AVS_KAGGLE_PYTHON` path override.
+
+1. **Verify authentication & quota** is an explicit read-only account check; startup does not call Kaggle.
+   Configured means credentials exist, Authenticated means verified now, READY requires real CUDA/native
+   import evidence. A failed explicit auth check clears the current authentication/Ready claim. Historical
+   audio stays available even when auth/quota later fails. Provider quota is separate from local authorization.
+2. **Submit smoke** accepts only the exact authored request bound to durable Owner authorization. It is
+   disabled now because the one session already exists. Repeated calls return the reservation; they do
+   not submit again. An ambiguous acknowledgement must be recovered on the same notebook/version.
+3. **Refresh notebook** polls the acknowledged version/source/privacy. It never calls push/save again.
+   The panel polls every ten seconds only for a known active session; no fake segment percentage.
+4. **Download & import** verifies delivery manifest and all sizes/SHA-256, resumes Range downloads,
+   atomically promotes valid partials, retains corrupt partials, validates model/voice/segment/runtime
+   identity, then uses native audio QC/claims/finalization/export. Completed local recollect reuses evidence
+   without an SDK call. A partial transfer/import can be explicitly retried without remote regeneration.
+5. **Listen in Quality Lab** opens the imported smoke and existing feedback workflow. Browser playback
+   success does not provide a human voice-quality judgement.
+
+Notebook: [private version 1](https://www.kaggle.com/code/nguynhuanhti/avs-turbo-smoke-181970e3-20261130).
+Quality Lab: http://127.0.0.1:7869/quality?run=5c9004643fe5f95e979811d4d46cf7d8
+
+Output root: `AVS_ASSETS_DIR/transfers/kaggle-live/181970e3460dbe2ef526f3547cbab2ba/download/`.
+Final audio: `AVS_ASSETS_DIR/productions/431f0e60ee5bc94554c5b8ca7ff5bc31/exports/5c1c29146ac549dc91afb7cf169a14a2/narration.wav`.
+Raw logs/telemetry, result bundle/receipts and delivery SHA manifest are retained; credentials are absent.
+Do not edit request/receipts, mix cohorts or infer CPU checkpoint equivalence from a shared model name.
+
+## Runtime and diagnosis
+
+Live bootstrap pins standalone Python 3.11.18 even though the Kaggle base image runs 3.13. It verifies
+`config/kaggle-bootstrap.json`, all wheel hashes, seven public model assets and SDK sources. Frozen install
+uses `--no-deps` intentionally: the reviewed upstream lock overrides NCCL. Do not re-resolve/upgrade/relax
+hashes or use the older unbounded manual setup for this live flow. Runtime and model remain in `/tmp`;
+only output artifacts are published privately. GPU backend is CUDA FP32 acoustic/backbone plus CPU codec.
+
+Timeouts are provider 1,800 s / outer child 1,650 s / setup 1,200 s / inference 300 s, with unchanged
+4 GiB free host RAM / 3 GiB free VRAM guards. A failure retains safe diagnostics and never starts a second
+session. Inspect `bootstrap.json` stage, `setup.log`, `inference.log`, `cuda-proof.json`,
+`gpu-telemetry.json` and `process-metrics.json`. Share only sanitized evidence.
+
+If download stops, retry collection for the same acknowledged version; valid files are reused, checked
+partials resumed when supported. If import stops, retry the same validated `result.zip`; existing jobs,
+audio and versions are reused. Conflicting/stale identity is refused and artifacts retained. Import now
+recovers only jobs in that transfer; global startup recovery still audits the complete registry.
+Duplicate native import can refresh staging timestamps/project update metadata, never committed WAVs.
+
+Measured first E2E was 627.840 s for 4.64 s raw audio, largely setup/polling and historical local recovery;
+warm inference 1.697 s versus CPU 1.717 s is insufficient speedup evidence. No sustained GPU benchmark.
+See [full measurements, preservation, gates and limitations](PHASE3B_REPORT.md) and
+[authorization/recovery contract](KAGGLE_LIVE_EXECUTION.md).
+
+The manual runner documentation below is retained as historical preparation/provenance. Its original
+no-authorization/no-live-validation statements describe the earlier checkpoint. The bounded live flow
+above and ADR 0026 supersede them for the completed smoke only; manual examples authorize no new run.
+
+---
+
 # Manual Kaggle GPU runner — Phase 3B
 
 Status: **EXPERIMENTAL; no real GPU synthesis or Linux installation validated yet.**
@@ -41,7 +109,7 @@ Example **manual setup**, only after reviewing storage and dependency preparatio
 
 ```bash
 python3.11 -m venv /kaggle/working/voice-env
-/kaggle/working/voice-env/bin/python -m pip install --require-hashes --only-binary=:all: \
+/kaggle/working/voice-env/bin/python -m pip install --no-deps --require-hashes --only-binary=:all: \
   --extra-index-url https://download.pytorch.org/whl/cu128 \
   -r /kaggle/input/voice-studio-code/config/gpu-linux.lock.txt
 ```

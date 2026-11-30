@@ -83,3 +83,13 @@ execution, billing or provider READY. No microservice, paid dispatch or resident
 See [contract/recovery and disabled Modal design](REMOTE_EXECUTION.md),
 [manual Kaggle runner](GPU_RUNNER_GUIDE.md) and [execution evidence](PHASE3B_REPORT.md).
 
+
+# ADR 0026 — One explicitly authorized free/private Kaggle session (2026-11-30)
+
+The Owner authorizes the exact two-item authored smoke, pinned setup and one private free GPU session.
+Durable pre-submit reservation, version/source-bound collection, CUDA proof and native audio import are
+required. This supersedes ADR 0025's no-dispatch limit only for that one request. No implicit network,
+production story upload, paid fallback, second session or push/merge. Imported results reuse existing
+SQLite/production/Quality Lab. Recovery during import scopes to its own jobs; global startup policy is
+unchanged. See [authorization and safeguards](KAGGLE_LIVE_EXECUTION.md),
+[actual execution](PHASE3B_REPORT.md) and [operator guide](GPU_RUNNER_GUIDE.md).
