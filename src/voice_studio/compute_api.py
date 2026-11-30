@@ -84,6 +84,13 @@ def register_compute_routes(app, w, safe_id, idle):
                     "compatibility",
                     "linux_environment_verified",
                 )
+            }
+            | {
+                "linux_environment_verified": bool(
+                    kaggle_status.get("session", {}).get("status") == "imported"
+                )
+                if kaggle_status.get("session")
+                else False
             },
         )
 
@@ -181,7 +188,7 @@ def register_compute_routes(app, w, safe_id, idle):
             await run_in_threadpool(reconcile_study, remote, result.get("source_run_id"))
             return public(result)
         except Exception:
-            w.service.recover_jobs()
+            w.service.recover_jobs(job_ids=[item["job_id"] for item in t["request"]["items"]])
             t.update(
                 status="import_failed",
                 failure="Artifact validation/import refused; prior audio preserved",

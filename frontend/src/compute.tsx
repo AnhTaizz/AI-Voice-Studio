@@ -167,8 +167,11 @@ export function ComputePanel({
             </h3>
             <p>{p.compatibility}</p>
             <p>Quota/cost: {p.quota_cost}</p>
-            {p.id !== "local" && (
+            {p.id !== "local" && !p.real_gpu_execution_verified && (
               <p>Chưa có bằng chứng GPU do ứng dụng trực tiếp xác minh.</p>
+            )}
+            {p.real_gpu_execution_verified && (
+              <p>Đã xác minh CUDA và import audio thành công.</p>
             )}
           </div>
         ))}

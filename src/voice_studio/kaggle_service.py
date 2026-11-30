@@ -27,6 +27,7 @@ class KaggleStudio:
         self.settings = remote.w.settings
         self.transport = transport or self._transport
         self._authenticated_signature = None
+        self._failed_signature = None
 
     def _get(self, key):
         try:
@@ -85,9 +86,15 @@ class KaggleStudio:
     def verify(self):
         if not self._signature():
             raise ValueError("Kaggle API token and username are required in backend configuration")
-        value = self.transport("auth", {})
+        self._authenticated_signature = None
+        try:
+            value = self.transport("auth", {})
+        except Exception:
+            self._failed_signature = self._signature()
+            raise
         self._put("authentication", value)
         self._authenticated_signature = self._signature()
+        self._failed_signature = None
         return self.status()
 
     def status(self):
@@ -110,12 +117,16 @@ class KaggleStudio:
             )
         return dict(
             configured=bool(signature),
-            authenticated=(signature == self._authenticated_signature)
-            if self._authenticated_signature
+            authenticated=True
+            if signature and signature == self._authenticated_signature
+            else False
+            if signature and signature == self._failed_signature
             else None,
             last_authentication=auth,
-            ready=bool(signature and ready),
-            gpu_readiness="READY" if signature and ready else "EXPERIMENTAL",
+            ready=bool(signature and ready and signature != self._failed_signature),
+            gpu_readiness="READY"
+            if signature and ready and signature != self._failed_signature
+            else "EXPERIMENTAL",
             authorized_smoke=self._get("authorization") is not None,
             remaining_sessions=0 if session else 1 if self._get("authorization") else 0,
             session=session,

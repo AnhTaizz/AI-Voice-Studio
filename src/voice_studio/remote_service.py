@@ -241,8 +241,8 @@ class RemoteExecution:
     def import_result(self, key, bundle, *, verified_execution=None):
         import_started = time.perf_counter()
         with exclusive_lock(self.w.settings.assets / "locks/remote-import" / (key + ".lock")):
-            self.service.recover_jobs()
             transfer = self.get(key)
+            self.service.recover_jobs(job_ids=[item["job_id"] for item in transfer["request"]["items"]])
             if verified_execution is not None:
                 safe_json(verified_execution)
                 if (

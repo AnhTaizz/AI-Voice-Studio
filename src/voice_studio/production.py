@@ -342,9 +342,12 @@ class ProductionService:
         except ARTIFACT_ERRORS:
             return None
 
-    def recover_jobs(self):
+    def recover_jobs(self, *, job_ids=None):
         actions = []
-        for snapshot in self.registry.jobs():
+        snapshots = (
+            self.registry.jobs() if job_ids is None else [self.registry.job(key) for key in set(job_ids)]
+        )
+        for snapshot in snapshots:
             try:
                 with self._job_lock(snapshot["id"]):
                     job = self.registry.job(snapshot["id"])

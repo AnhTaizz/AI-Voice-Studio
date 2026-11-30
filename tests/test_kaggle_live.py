@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from voice_studio.contracts import SynthesisRequest
 from voice_studio.kaggle_client import download_verified
 from voice_studio.kaggle_service import SMOKE_TEXT, SMOKE_TRANSFER, KaggleStudio
 from voice_studio.model_manager import read_lock, register_model
@@ -51,6 +52,29 @@ def test_startup_presence_is_not_authentication_or_dispatch(service, monkeypatch
     with pytest.raises(ValueError, match="authorization"):
         studio.submit()
     assert not calls
+
+
+def test_import_recovery_scope_preserves_unrelated_queued_jobs(service):
+    for key in ("a" * 32, "b" * 32):
+        service.registry.create_job(key, SynthesisRequest("Isolated mock fixture.", "mock-tone"))
+    service.recover_jobs(job_ids=["a" * 32])
+    assert service.registry.job("a" * 32)["status"] == "interrupted"
+    assert service.registry.job("b" * 32)["status"] == "pending"
+    service.recover_jobs()
+    assert service.registry.job("b" * 32)["status"] == "interrupted"
+
+
+def test_failed_reverification_does_not_retain_authenticated_status(service, monkeypatch):
+    studio, _ = setup(service, monkeypatch)
+    assert studio.verify()["authenticated"] is True
+
+    def expired(*args):
+        raise ValueError("fixture expired token")
+
+    studio.transport = expired
+    with pytest.raises(ValueError, match="expired"):
+        studio.verify()
+    assert studio.status()["authenticated"] is False and not studio.status()["ready"]
 
 
 def test_one_session_reservation_deduplicates_and_excludes_credentials(service, monkeypatch):

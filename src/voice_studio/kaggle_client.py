@@ -102,7 +102,7 @@ def operate(operation, payload):
                 ),
                 refresh_time=quota.quota_refresh_time.isoformat() if quota.quota_refresh_time else None,
             )
-        slug = payload["slug"]
+        slug = payload["slug"].removeprefix("https://www.kaggle.com/code/").removeprefix("/code/")
         if not re.fullmatch(re.escape(expected.lower()) + r"/[a-z0-9-]{5,80}", slug):
             raise ValueError("Kaggle notebook identity mismatch")
         owner, name = slug.split("/")
@@ -124,7 +124,9 @@ def operate(operation, payload):
             if result.error:
                 reject_credentials(result.error)
                 raise ValueError("Kaggle rejected private notebook: " + result.error[:300])
-            return dict(slug=result.ref, version=result.version_number, kernel_id=result.kernel_id)
+            if result.ref.removeprefix("/code/").removeprefix("https://www.kaggle.com/code/") != slug:
+                raise ValueError("Acknowledged Kaggle notebook differs from reserved identity")
+            return dict(slug=slug, version=result.version_number, kernel_id=result.kernel_id)
         if type(version) is not int or version < 1:
             raise ValueError("Pinned Kaggle notebook version required")
         req = ApiGetKernelRequest()
