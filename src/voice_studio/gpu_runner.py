@@ -72,6 +72,26 @@ def run_gpu(request, assets, output, *, backend_factory=None, pack_only=False):
             started = time.perf_counter()
             backend = backend_factory(assets) if backend_factory else SafeTurboGPU(assets)
             loaded = time.perf_counter() - started
+            if backend_factory is None:
+                parameters = list(backend.engine.model.parameters())
+                if not parameters or not all(p.device.type == "cuda" for p in parameters):
+                    backend.close()
+                    raise ValueError("Model parameters are not exclusively on CUDA; refusing inference")
+                write_json(
+                    output / "cuda-proof.json",
+                    dict(
+                        version=1,
+                        request_sha256=digest,
+                        execution=request["execution"],
+                        model_parameters_cuda=True,
+                        parameter_tensors=len(parameters),
+                        parameter_count=sum(p.numel() for p in parameters),
+                        dtype=str(parameters[0].dtype),
+                        gpu_device=backend.torch.cuda.get_device_name(0),
+                        cuda_version=backend.torch.version.cuda,
+                    ),
+                )
+                del parameters
             runtime = dict(
                 backend=BACKEND,
                 versions={k: v.split("+")[0] for k, v in backend.versions.items()},
@@ -218,7 +238,20 @@ def main():
     os.environ.update(
         HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1", AVS_DOTENV="0"
     )
+    started = time.perf_counter()
     target = run_gpu(request, args.assets, args.output, pack_only=args.pack_only)
+    metrics_path = args.output / "process-metrics.json"
+    if not args.pack_only and not metrics_path.exists():
+        import resource
+
+        write_json(
+            metrics_path,
+            dict(
+                cli_wall_seconds=time.perf_counter() - started,
+                os_peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+                scope="Linux inference CLI; excludes notebook setup, queue and transfer",
+            ),
+        )
     print(
         json.dumps(
             dict(

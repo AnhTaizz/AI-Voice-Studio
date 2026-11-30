@@ -46,6 +46,35 @@ export function ComputePanel({
     const timer = setInterval(() => load().catch(() => {}), 1500);
     return () => clearInterval(timer);
   }, [busy, importing]);
+  const remoteActive =
+    !!state?.kaggle?.session?.version &&
+    ["submitted", "queued", "running"].includes(state.kaggle.session.status);
+  useEffect(() => {
+    if (!remoteActive) return;
+    const timer = setInterval(() => {
+      api("/compute/kaggle/refresh", "POST", {})
+        .then(load)
+        .catch((e) => setError(e.message));
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [remoteActive]);
+  async function kaggleAction(action: string) {
+    setBusy(true);
+    setError("");
+    try {
+      await api("/compute/kaggle/" + action, "POST", {});
+      await load();
+      setProgress(
+        "Đã cập nhật Kaggle. Không có tự động retry hoặc phiên GPU bổ sung.",
+      );
+      onChanged?.();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      await load().catch(() => {});
+    } finally {
+      setBusy(false);
+    }
+  }
   async function prepare() {
     setBusy(true);
     setError("");
@@ -144,6 +173,102 @@ export function ComputePanel({
           </div>
         ))}
       </div>
+      {state?.kaggle && (
+        <section aria-label="Kaggle live execution">
+          <h3>Kaggle GPU · {state.kaggle.gpu_readiness}</h3>
+          <p>
+            {state.kaggle.configured ? "Configured" : "Not configured"} ·
+            Authenticated:{" "}
+            {state.kaggle.authenticated === null
+              ? "Chưa kiểm tra trong phiên ứng dụng này"
+              : state.kaggle.authenticated
+                ? "Yes"
+                : "No"}
+          </p>
+          {state.kaggle.last_authentication && (
+            <p>
+              Tài khoản đã kiểm tra: {state.kaggle.last_authentication.username}{" "}
+              · Quota GPU:{" "}
+              {Math.max(
+                0,
+                (state.kaggle.last_authentication.quota.total_seconds -
+                  state.kaggle.last_authentication.quota.used_seconds -
+                  state.kaggle.last_authentication.quota.reserved_seconds) /
+                  3600,
+              ).toFixed(2)}{" "}
+              giờ còn lại · Pay-to-scale:{" "}
+              {state.kaggle.last_authentication.quota.pay_to_scale_enabled
+                ? "Bật — chặn submit"
+                : "Tắt"}
+            </p>
+          )}
+          <p>
+            Chỉ gói smoke hai đoạn tự viết được Owner cho phép; tối đa một phiên
+            miễn phí, timeout 30 phút. Chưa cấp quyền gửi truyện production.
+          </p>
+          <div className={s.row}>
+            <button
+              disabled={busy || !state.kaggle.configured}
+              onClick={() => kaggleAction("verify")}
+            >
+              Xác thực Kaggle &amp; quota
+            </button>
+            <button
+              disabled={
+                busy ||
+                !state.kaggle.authorized_smoke ||
+                state.kaggle.remaining_sessions < 1
+              }
+              onClick={() => kaggleAction("submit")}
+            >
+              Submit smoke GPU miễn phí
+            </button>
+            <button
+              disabled={busy || !state.kaggle.session?.version}
+              onClick={() => kaggleAction("refresh")}
+            >
+              Cập nhật notebook
+            </button>
+            <button
+              disabled={busy || !state.kaggle.session?.version}
+              onClick={() => kaggleAction("collect")}
+            >
+              Tải &amp; import kết quả Kaggle
+            </button>
+          </div>
+          {state.kaggle.session && (
+            <>
+              <p role="status">
+                Notebook: {state.kaggle.session.slug} ·{" "}
+                {state.kaggle.session.status} · Đã tải vào local:{" "}
+                {((state.kaggle.local_download_bytes || 0) / 1024 ** 2).toFixed(
+                  2,
+                )}{" "}
+                MiB
+              </p>
+              {state.kaggle.session.failure && (
+                <p role="alert" className={s.error}>
+                  {state.kaggle.session.failure}
+                </p>
+              )}
+              {state.kaggle.session.remote?.failure && (
+                <p>{state.kaggle.session.remote.failure}</p>
+              )}
+              <p>
+                Tiến độ từng segment được xác minh khi có artifact; không suy
+                đoán từ thời gian notebook đang chạy.
+              </p>
+              {state.kaggle.session.quality_run_id && (
+                <Link
+                  to={"/quality?run=" + state.kaggle.session.quality_run_id}
+                >
+                  Nghe audio GPU trong Quality Lab
+                </Link>
+              )}
+            </>
+          )}
+        </section>
+      )}
       {projectId && (
         <button disabled={busy || engine !== "vieneu-turbo"} onClick={prepare}>
           Chuẩn bị gói Kaggle từ project

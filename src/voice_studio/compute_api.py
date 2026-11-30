@@ -15,8 +15,12 @@ from .resources import preflight
 
 
 def register_compute_routes(app, w, safe_id, idle):
+    from .kaggle_service import KaggleStudio
+
     remote = RemoteExecution(w)
     app.state.remote = remote
+    kaggle = KaggleStudio(remote)
+    app.state.kaggle = kaggle
 
     def public(t):
         return {k: v for k, v in t.items() if k not in ("request", "owner")}
@@ -56,8 +60,20 @@ def register_compute_routes(app, w, safe_id, idle):
                     real_gpu_execution_verified=False,
                 )
             )
+        kaggle_status = kaggle.status()
+        for row in rows:
+            if row["id"] == "kaggle":
+                row.update(
+                    status=kaggle_status["gpu_readiness"],
+                    configured=kaggle_status["configured"],
+                    authenticated=kaggle_status["authenticated"],
+                    real_gpu_execution_verified=kaggle_status["ready"],
+                    quota_cost=kaggle_status["quota_cost"],
+                    compatibility="Pinned Turbo hybrid CUDA/ONNX codec; separate cohort; one authorized smoke",
+                )
         return dict(
             providers=rows,
+            kaggle=kaggle_status,
             transfers=[public(t) for t in remote.store.list("remote_transfer")],
             gpu_profile={
                 k: gpu_profile()[k]
@@ -70,6 +86,24 @@ def register_compute_routes(app, w, safe_id, idle):
                 )
             },
         )
+
+    @app.post("/api/v1/compute/kaggle/verify")
+    def verify_kaggle():
+        return kaggle.verify()
+
+    @app.post("/api/v1/compute/kaggle/submit")
+    def submit_kaggle(body: dict):
+        if body:
+            raise ValueError("Only the fixed Owner-authorized minimal smoke is accepted")
+        return kaggle.submit()
+
+    @app.post("/api/v1/compute/kaggle/refresh")
+    def refresh_kaggle():
+        return kaggle.refresh()
+
+    @app.post("/api/v1/compute/kaggle/collect")
+    def collect_kaggle():
+        return kaggle.collect()
 
     @app.post("/api/v1/compute/prepare")
     def prepare(body: dict):

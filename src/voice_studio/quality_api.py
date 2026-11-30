@@ -37,7 +37,20 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
     def provider_health():
         from .provider_config import provider_status
 
-        return provider_status(intelligence.gemini)
+        value = provider_status(intelligence.gemini)
+        if hasattr(app.state, "kaggle"):
+            status = app.state.kaggle.status()
+            for provider in value["providers"]:
+                if provider["id"] == "kaggle":
+                    provider.update(
+                        configured=status["configured"],
+                        authenticated=status["authenticated"],
+                        ready=status["ready"],
+                        reason="real_cuda_audio_imported"
+                        if status["ready"]
+                        else "authorized_smoke_pending_live_evidence",
+                    )
+        return value
 
     @app.post("/api/v1/providers/gemini/verify")
     def verify_gemini():

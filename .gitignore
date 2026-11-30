@@ -10,6 +10,7 @@ test-results/
 .venv/
 .env
 frontend/dist-phase3b/
+frontend/dist-kaggle-live/
 build/
 dist/
 *.sqlite*

@@ -238,11 +238,22 @@ class RemoteExecution:
         temporary.replace(target)
         return target
 
-    def import_result(self, key, bundle):
+    def import_result(self, key, bundle, *, verified_execution=None):
         import_started = time.perf_counter()
         with exclusive_lock(self.w.settings.assets / "locks/remote-import" / (key + ".lock")):
             self.service.recover_jobs()
             transfer = self.get(key)
+            if verified_execution is not None:
+                safe_json(verified_execution)
+                if (
+                    set(verified_execution) != {"request_sha256", "slug", "version", "peak_worker_rss_bytes"}
+                    or verified_execution["request_sha256"] != transfer["request_sha256"]
+                    or type(verified_execution["version"]) is not int
+                    or verified_execution["version"] < 1
+                    or type(verified_execution["peak_worker_rss_bytes"]) is not int
+                    or verified_execution["peak_worker_rss_bytes"] <= 0
+                ):
+                    raise ValueError("Verified Kaggle execution receipt invalid")
             result = read_bundle(bundle)
             if (
                 result["transfer_id"] != key
@@ -358,6 +369,14 @@ class RemoteExecution:
                                 ),
                                 transfer_bytes=Path(bundle).stat().st_size,
                             )
+                            if verified_execution is not None:
+                                metrics.update(
+                                    evidence="authenticated_private_kaggle_session; CUDA proof and artifact integrity verified",
+                                    kaggle_notebook=verified_execution["slug"],
+                                    kaggle_version=verified_execution["version"],
+                                    peak_worker_rss_bytes=verified_execution["peak_worker_rss_bytes"],
+                                    worker_os_peak_rss_bytes=verified_execution["peak_worker_rss_bytes"],
+                                )
                             write_json(
                                 attempt / "artifact.json",
                                 dict(
