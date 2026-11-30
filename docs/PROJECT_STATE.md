@@ -1,4 +1,14 @@
-# Project state — Kaggle live closeout, 2026-11-30 (Asia/Bangkok)
+# Repository consolidation candidate — 2026-11-30
+
+`integration/voice-stable-20261130` preserves the 12 engineering commits through `62b860a`;
+Owner approval pending before merge/publication. Current checks: 191 offline PASS, 15 mock browser
+PASS / 4 opt-in skipped, migration/build/quality gates PASS. Main remains `7c5af173`; no push/merge
+or new CPU/GPU/model execution. Phase 3C/VoxCPM2 stays separate and DEFERRED; see the
+[integration audit](REPOSITORY_CONSOLIDATION_AUDIT.md) and [alternatives](VOICE_ALTERNATIVES_CLOSEOUT.md).
+
+---
+
+# Historical project state — Kaggle live closeout, 2026-11-30 (Asia/Bangkok)
 
 Branch `compute/phase3b`: **Engineering PASS for one authorized private/free Kaggle GPU smoke and local
 Quality Lab import. Voice Quality Approval PENDING Owner listening.** Local commits only, no push/merge;

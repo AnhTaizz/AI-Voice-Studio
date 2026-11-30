@@ -1,5 +1,10 @@
 # Architecture decisions
 
+ADR 0029 (2026-11-30): Prepare a review-only integration branch from Phase 3B `62b860a`, retaining
+the twelve original commits after main. Exclude Phase 3C/VoxCPM2 research; keep staging WIP intact.
+No contract/schema change, merge, push, production migration or new compute permission. Owner approval
+is required for later integration. See [consolidation audit](REPOSITORY_CONSOLIDATION_AUDIT.md).
+
 ADR 0021 (2026-11-29): Owner requested AI-Content-Studio as a parent workspace for independent child
 projects. Voice Studio is the only active scope. Archive old staging/source copies; expose the sole live
 repo and unchanged assets through workspace junctions while running applications hold the original source
