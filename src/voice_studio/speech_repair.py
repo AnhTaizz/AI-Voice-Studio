@@ -252,3 +252,162 @@ class SpeechRepair:
             approval="NOT_A_PRODUCTION_APPROVAL",
         )
         return self.store.put("listening_mark", record["id"], record)
+
+    def apply(self, key, body):
+        """Owner listening selection is required; never rank/apply from an ASR signal."""
+        run, variant, path = self.artifact(key, body["variant"])
+        if (
+            body.get("listening_approved") is not True
+            or (run.get("owner_review") or {}).get("preferred_variant") != variant["label"]
+        ):
+            raise ValueError("Choose this candidate after listening before replacing a segment")
+        if not run.get("repair_segment_id") or not variant.get("candidate_job_id"):
+            raise ValueError("A complete, source-bound segment candidate is required")
+        if body.get("audio_sha256") != sha256(path):
+            raise ValueError("Candidate audio changed; listen again")
+        p = self.w.get(run["source_project_id"])
+        segment = next(s for s in p["segments"] if s["id"] == run["repair_segment_id"])
+        if (
+            text_hash(segment["spoken"]) != run["source_spoken_sha256"]
+            or text_hash(segment["original"]) != run["source_original_sha256"]
+        ):
+            raise ValueError("Source text changed after the candidate was prepared")
+        job = self.w.service.registry.job(variant["candidate_job_id"])
+        result = self.w.service._existing_result(job)
+        if not result or sha256(Path(result["audio"])) != sha256(path):
+            raise ValueError("Candidate native job and listening artifact differ")
+        self.w.select_audio_version(
+            p["id"],
+            segment["id"],
+            job["id"],
+            body["expected_audio_sha256"],
+            allow_new=True,
+            source_hashes={"original": run["source_original_sha256"], "spoken": run["source_spoken_sha256"]},
+        )
+        return dict(
+            project_id=p["id"],
+            segment_id=segment["id"],
+            job_id=job["id"],
+            status="SELECTED_EXPORT_STALE",
+            other_segments_preserved=True,
+            export_created=False,
+        )
+
+    def generate(self, task, should_stop):
+        """One explicit same-text candidate, using existing native jobs and unchanged guards."""
+        from .contracts import SynthesisRequest
+        from .quality_settings import EXPERIMENT_VERSION
+        from .resources import exclusive_lock
+
+        key, option = task["payload"]["run_id"], task["payload"]["option"]
+        options = {
+            "repeat-baseline": {},
+            "temperature-0.70": {"experiment": {"version": EXPERIMENT_VERSION, "temperature": 0.70}},
+            "repetition-1.10": {"experiment": {"version": EXPERIMENT_VERSION, "repetition_penalty": 1.10}},
+        }
+        if option not in options:
+            raise ValueError("Choose a reviewed one-factor Turbo trial")
+        with exclusive_lock(self.w.settings.assets / "locks/repair-run" / (key + ".lock")):
+            run = self.store.get("run", key)
+            p = self.w.get(run["source_project_id"])
+            segment = next(s for s in p["segments"] if s["id"] == run["repair_segment_id"])
+            if (
+                text_hash(segment["spoken"]) != run["source_spoken_sha256"]
+                or text_hash(segment["original"]) != run["source_original_sha256"]
+            ):
+                raise ValueError("Source changed; prepare a new listening group")
+            if any(
+                p["configuration"]["voice"].get(field) != run["configuration"]["voice"].get(field)
+                for field in ("id", "model_id", "model_revision", "reference", "version")
+            ):
+                raise ValueError("Voice/reference changed after listening group preparation")
+            if (
+                p["configuration"].get("parameters") != run["configuration"].get("parameters")
+                or segment.get("direction")
+                or (option != "repeat-baseline" and p["configuration"].get("parameters"))
+            ):
+                raise ValueError(
+                    "This one-factor pilot requires the frozen baseline parameters and no Director override"
+                )
+            reserved = run.setdefault("candidate_requests", {})
+            if option in reserved and reserved[option].get("status") == "succeeded":
+                return dict(status="REUSED_CANDIDATE", job_id=reserved[option]["job_id"])
+            complete = sum(bool(v.get("candidate_job_id")) for v in run["variants"])
+            if complete >= 2:
+                raise ValueError(
+                    "At most three listening versions including baseline; listen before another experiment"
+                )
+            if should_stop():
+                return dict(status="CANCELLED_BEFORE_INFERENCE")
+            parameters = p["configuration"]["parameters"] if option == "repeat-baseline" else options[option]
+            request = SynthesisRequest(segment["spoken"], run["voice_id"], parameters=parameters)
+            if option not in reserved:
+                reserved[option] = dict(job_id=uuid.uuid4().hex, status="reserved", parameters=parameters)
+            row = reserved[option]
+            self.q.save(run)
+            try:
+                try:
+                    job = self.w.service.registry.job(row["job_id"])
+                except KeyError:
+                    job = None
+                if job and job["status"] == "succeeded":
+                    result = self.w.service._existing_result(job)
+                    if not result:
+                        raise ValueError("Retain corrupted candidate for explicit investigation")
+                elif job:
+                    result = self.w.service.retry(row["job_id"], use_cache=False)
+                else:
+                    result = self.w.service.generate(request, use_cache=False, job_id=row["job_id"])
+                path = Path(result["audio"])
+                label = "trial-" + option
+                metrics = acoustic_profile(path, estimate_pitch=False)
+                metrics.update(
+                    result["metrics"],
+                    audio_seconds=result["quality"]["duration_seconds"],
+                    raw_audio_reused=False,
+                )
+                run["variants"].append(
+                    dict(
+                        label=label,
+                        description="One-factor " + option + "; same text/voice/reference, stochastic draw",
+                        status="succeeded",
+                        project_id=None,
+                        export=None,
+                        candidate_job_id=result["job_id"],
+                        configuration=p["configuration"],
+                        effective_parameters=parameters,
+                        effective_sampling=(result["metrics"].get("internal_trace") or [{}])[0].get(
+                            "sampling"
+                        ),
+                        metrics=metrics,
+                        repair_audio=dict(
+                            artifact=path.relative_to(self.w.settings.assets).as_posix(),
+                            sha256=sha256(path),
+                            duration=result["quality"]["duration_seconds"],
+                            policy="native-segment-no-outer-assembly",
+                            timeline=[
+                                dict(
+                                    segment_id=segment["id"],
+                                    start=0,
+                                    end=result["quality"]["duration_seconds"],
+                                )
+                            ],
+                        ),
+                    )
+                )
+                row.update(status="succeeded", audio_sha256=sha256(path))
+                run["blocked_candidates"] = dict(
+                    status="CANDIDATES_READY_OWNER_LISTENING_REQUIRED",
+                    complete_new_candidates=sum(bool(v.get("candidate_job_id")) for v in run["variants"]),
+                )
+                self.q.save(run)
+                return dict(
+                    status="CANDIDATE_READY_OWNER_LISTENING_REQUIRED",
+                    job_id=result["job_id"],
+                    run_id=key,
+                    variant=label,
+                )
+            except Exception as exc:
+                row.update(status="failed", exception_type=type(exc).__name__, error=str(exc))
+                self.q.save(run)
+                raise

@@ -1,3 +1,31 @@
+# Phase 4C.2 — Complete speech candidates and explicit repair workflow (2026-12-02)
+
+Inherited `8a271e9`; `feature/vieneu-custom-voice`, canonical main `0a6cf2c`, no push/merge.
+Four complete real Turbo candidates now await Owner listening. Segment 12 first reused retained 5.20/6.48 s
+WAVs and generated only the missing 1.60 s chunk; complete C12 is 13.61 s. Then one-factor temperature
+.80→.70 full-text trials completed: D12 13.22 s, D16 14.63 s, D19 14.40 s. 4/4 new TTS calls valid, no
+retry; a composed native job is tracked separately. Same spoken text/phoneme chunks/voice/reference,
+no spelling hacks. Peak new worker RAM ~1.39 GiB, D RTF 1.577/1.656/1.617. Naturalness/repair success
+PENDING_OWNER_LISTENING; public API returns post-codec waveform only, root cause not established.
+
+Explicit workflow now connects timestamp mark → selected segment candidate → listening choice → separate
+apply → native version/export → restore old version. Source hashes/current SHA/model/reference validated;
+other segments and old exports/versions preserved; later export rebuilds timestamps/SRT. No automatic
+production approval, pilot V2, default pause change or Owner choice. The six saved pause A/B WAVs remain.
+
+- [Segment 12: A / completed C / temperature .70](http://127.0.0.1:60815/quality?run=7945a43660e9583a3b7d62804f3dfb47)
+- [Segment 16: A / temperature .70](http://127.0.0.1:60815/quality?run=9a1b1fa91bb8b241fd6aab4e3b0ef1d3)
+- [Segment 19: A / temperature .70](http://127.0.0.1:60815/quality?run=c252b9e71648d78984f6a3a9d14af022)
+- [Full Phase 4C.2 report](SPEECH_REPAIR_PHASE4C2_REPORT.vi.md), [ADR 0042](SPEECH_REPAIR_PHASE4C2_DESIGN.md).
+
+221 offline PASS / 5 opt-in skips; 9 browser PASS including missing Corpus case and selective repair
+E2E/rollback. Lint/type/build/live 6-run/13-artifact playback/SHA/seek/mobile PASS. 1765 old WAV paths
+unchanged; .env/staging/dictionary/ratings/project history preserved. Growth ~15.91 MiB, ~60.95 MiB left
+in phase-3 cap: further 64 MiB native synthesis reserve / long pilot export may be BLOCKED_STORAGE.
+No new downloads, GPU remote, fine-tuning, paid services. Commercial rights PENDING; Qwen ARCHIVED,
+VoxCPM2 DEFERRED. Earlier sections below are historical.
+
+---
 # Phase 4C.1 — Natural narration repair, partial resource-bound result (2026-12-02)
 
 Inherited `478696d`, branch `feature/vieneu-custom-voice`; canonical main remains `0a6cf2c`, no push/merge.

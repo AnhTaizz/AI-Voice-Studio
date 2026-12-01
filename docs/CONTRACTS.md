@@ -283,3 +283,17 @@ and SHA. GET/POST quality/runs/{key}/listening-marks uses existing browser mutat
 QualityStore. Marks bind actual variant SHA, finite timestamp, source segment/gap, bounded issue/comment.
 Stale identities fail. They never overwrite Owner winner feedback or change a production current version.
 Candidate selection remains an explicit existing listening review, never automatic deployment/pilot V2.
+# Phase 4C.2 — ADR 0042
+
+Source-bound repair groups retain original/spoken hashes and fixed voice/model/reference snapshots.
+speech_repair_generate uses the existing durable task/native retry mechanism, at most three listening
+versions including baseline, no automatic retries and unchanged RAM/storage/loader guards. Candidate
+publication does not change production current audio. New labels append to the current blind order.
+
+apply-repair requires an explicit Owner listening choice, complete native candidate and matching artifact/
+job SHA. select_audio_version checks source and current SHA under the project lock, exact request text,
+voice/reference/model identity and valid native audio. Only one segment's current job changes; every old
+version and unrelated segment is preserved, review resets to NEEDS_REVIEW, exports become stale. Native
+version parameters persist in export manifests. Later explicit export recomputes timestamps/SRT; previous
+exports remain immutable. select-version restores an existing compatible version with explicit action.
+No API call or agent automatically chooses a winner or prepares the live long-form pilot V2.

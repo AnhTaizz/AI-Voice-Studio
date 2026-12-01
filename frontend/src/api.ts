@@ -25,6 +25,7 @@ export type Voice = {
 };
 export type Version = {
   job_id: string;
+  sha256: string;
   duration: number;
   audio_url: string;
   quality?: { technical_status: string; findings: string[] };

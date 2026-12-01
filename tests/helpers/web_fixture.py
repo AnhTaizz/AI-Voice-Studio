@@ -56,6 +56,43 @@ if __name__ == "__main__":
         legacy=False,
         frontend=Path(os.environ["AVS_TEST_FRONTEND"]) if os.getenv("AVS_TEST_FRONTEND") else None,
     )
+    if os.getenv("AVS_TEST_REPAIR") == "1":
+        from voice_studio.resources import sha256
+        from voice_studio.text_intelligence import text_hash
+
+        w = app.state.workspace
+        p = w.create("Browser repair fixture", "A synthetic sentence for repair. " * 5, "browser-a", limit=60)
+        list(w.run(p["id"]))
+        p = w.get(p["id"])
+        source = p["segments"][0]
+        path = service._output(source["current"]["job_id"]) / "narration.wav"
+        q = app.state.quality
+        run = q.prepare({}, "browser-repair-fixture", "assembly_ab", p["id"])
+        run.update(
+            status="succeeded",
+            repair_study=True,
+            repair_fixture=True,
+            repair_segment_id=source["id"],
+            source_spoken_sha256=text_hash(source["spoken"]),
+            source_original_sha256=text_hash(source["original"]),
+        )
+        run["variants"] = [
+            dict(
+                label="A",
+                description="Synthetic baseline fixture",
+                status="succeeded",
+                project_id=None,
+                export=None,
+                repair_audio=dict(
+                    artifact=path.relative_to(settings.assets).as_posix(),
+                    sha256=sha256(path),
+                    duration=source["current"]["duration"],
+                    timeline=[dict(segment_id=source["id"], start=0, end=source["current"]["duration"])],
+                ),
+            )
+        ]
+        q.save(run)
+
     if os.getenv("AVS_TEST_COMPUTE") == "1":
 
         @app.get("/api/v1/test/compute/{key}.zip")

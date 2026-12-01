@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { api } from "./api";
+import { api, uid } from "./api";
 
 const issues: Record<string, string> = {
   stumble: "Vấp từ",
@@ -11,9 +11,20 @@ const issues: Record<string, string> = {
   repetition: "Nghi lặp từ",
   other: "Khác",
 };
-export function ListeningMarks({ run, variant }: { run: any; variant: any }) {
+export function ListeningMarks({
+  run,
+  variant,
+  updated,
+}: {
+  run: any;
+  variant: any;
+  updated?: (v: any) => void;
+}) {
   const player = useRef<HTMLAudioElement>(null);
   const [opened, setOpened] = useState(false);
+  const [generation, setGeneration] = useState<any>(null),
+    [option, setOption] = useState("repeat-baseline"),
+    [selection, setSelection] = useState("");
   const [marks, setMarks] = useState<any[]>([]),
     [issue, setIssue] = useState("stumble"),
     [comment, setComment] = useState(""),
@@ -33,6 +44,29 @@ export function ListeningMarks({ run, variant }: { run: any; variant: any }) {
       closed = true;
     };
   }, [run.id]);
+  useEffect(() => {
+    if (
+      !generation?.id ||
+      !["queued", "running", "stop_requested"].includes(generation.status)
+    )
+      return;
+    const timer = setTimeout(
+      () =>
+        api<any>(`/tasks/${generation.id}`)
+          .then(async (value) => {
+            setGeneration(value);
+            if (
+              !["queued", "running", "stop_requested"].includes(value.status)
+            ) {
+              if (value.error) setError(value.error);
+              updated?.(await api(`/quality/runs/${run.id}`));
+            }
+          })
+          .catch((e) => setError(e.message)),
+      700,
+    );
+    return () => clearTimeout(timer);
+  }, [generation]);
   const seek = (t: number) => {
     if (player.current) {
       player.current.currentTime = t;
@@ -163,6 +197,93 @@ export function ListeningMarks({ run, variant }: { run: any; variant: any }) {
           </pre>
         </details>
       )}
+      {run.repair_segment_id && variant.label === "A" && (
+        <section aria-label="Selective repair generation">
+          <p>
+            {
+              "T\u1ea1o m\u1ed9t candidate cho \u0111\u00fang segment, gi\u1eef text/voice/reference; t\u1ed1i \u0111a ba b\u1ea3n nghe k\u1ec3 c\u1ea3 baseline. Guard RAM/storage gi\u1eef nguy\u00ean."
+            }
+          </p>
+          <select
+            aria-label="Repair trial"
+            value={option}
+            onChange={(e) => setOption(e.target.value)}
+          >
+            <option value="repeat-baseline">Baseline repeat</option>
+            <option value="temperature-0.70">Temperature 0.70</option>
+            <option value="repetition-1.10">Repetition penalty 1.10</option>
+          </select>
+          <button
+            disabled={
+              run.variants.filter((v: any) => v.candidate_job_id).length >= 2 ||
+              (generation &&
+                ["queued", "running", "stop_requested"].includes(
+                  generation.status,
+                ))
+            }
+            onClick={async () => {
+              try {
+                setError("");
+                setGeneration(
+                  await api(
+                    `/quality/runs/${run.id}/repair-candidate`,
+                    "POST",
+                    { option, request_key: uid() },
+                  ),
+                );
+              } catch (e) {
+                setError(e instanceof Error ? e.message : String(e));
+              }
+            }}
+          >
+            {"T\u1ea1o candidate segment"}
+          </button>
+          {generation && <p role="status">{generation.status}</p>}
+        </section>
+      )}
+      {variant.candidate_job_id &&
+        run.owner_review?.preferred_variant === variant.label && (
+          <section aria-label="Apply selected repair">
+            <p>
+              {
+                "B\u1ea1n \u0111\u00e3 ch\u1ecdn b\u1ea3n n\u00e0y sau khi nghe. Thao t\u00e1c d\u01b0\u1edbi ch\u1ec9 thay m\u1ed9t segment; gi\u1eef l\u1ecbch s\u1eed v\u00e0 ch\u01b0a export pilot V2."
+              }
+            </p>
+            <button
+              onClick={async () => {
+                try {
+                  const p: any = await api(
+                    `/projects/${run.source_project_id}`,
+                  );
+                  const source = p.segments.find(
+                    (v: any) => v.id === run.repair_segment_id,
+                  );
+                  await api(`/quality/runs/${run.id}/apply-repair`, "POST", {
+                    variant: variant.label,
+                    audio_sha256: checksum,
+                    expected_audio_sha256: source.current.sha256,
+                    listening_approved: true,
+                  });
+                  setSelection(
+                    "Selected; export timestamps/SRT will be rebuilt. Original version retained.",
+                  );
+                } catch (e) {
+                  setError(e instanceof Error ? e.message : String(e));
+                }
+              }}
+            >
+              {
+                "Thay \u0111\u00fang segment b\u1eb1ng b\u1ea3n \u0111\u00e3 ch\u1ecdn"
+              }
+            </button>
+            <a href={`/projects/${run.source_project_id}`}>
+              {
+                "M\u1edf project: export / l\u1ecbch s\u1eed / kh\u00f4i ph\u1ee5c"
+              }
+            </a>
+            {selection && <p role="status">{selection}</p>}
+          </section>
+        )}
       {error && <p role="alert">{error}</p>}
     </details>
   );

@@ -119,3 +119,7 @@ ADR 0041 (2026-12-02): diagnose retained raw vs assembled PCM, isolate short pau
 semantic timing/paragraph-first slices, advisory read-only ASR/acoustic signals and checksum/segment-bound
 listening marks in the existing Lab. No defaults, audio history or production approvals change. See
 [Narration repair design](NARRATION_REPAIR_DESIGN.md) and [execution report](NARRATION_REPAIR_REPORT.vi.md).
+ADR 0042 (2026-12-02): complete retained Turbo repair pieces, one-factor same-text candidate trials,
+explicit Owner-gated native segment selection/rollback and timestamp/SRT re-export through the existing
+Lab/tasks/Workspace. No automatic winner, default pause change or V2. See
+[design](SPEECH_REPAIR_PHASE4C2_DESIGN.md) and [execution report](SPEECH_REPAIR_PHASE4C2_REPORT.vi.md).

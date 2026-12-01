@@ -196,6 +196,14 @@ export function QualityPage({ app }: { app: Studio }) {
       setOrder(shuffle(run.variants.map((v: any) => String(v.label))));
     setReveal(false);
   }, [run?.id]);
+  useEffect(() => {
+    if (!run?.variants) return;
+    const labels: string[] = run.variants.map((v: any) => String(v.label));
+    setOrder((previous) => [
+      ...previous.filter((label) => labels.includes(label)),
+      ...shuffle(labels.filter((label: string) => !previous.includes(label))),
+    ]);
+  }, [run?.variants?.map((v: any) => v.label).join("|")]);
   const task = app.tasks.find((t) => t.payload.run_id === runId);
   async function start(kind = "benchmark") {
     if (submitting.current) return;
@@ -608,6 +616,7 @@ export function QualityPage({ app }: { app: Studio }) {
                     key={`${run.id}:${v.label}`}
                     run={run}
                     variant={v}
+                    updated={setRun}
                   />
                 )}
                 {v.metrics && (

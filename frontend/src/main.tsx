@@ -1639,6 +1639,29 @@ function EditorPage() {
                   <Play size={15} />
                   Nghe
                 </button>
+                <button
+                  className={css.secondary}
+                  disabled={!!task || v.job_id === history.current?.job_id}
+                  onClick={async () => {
+                    try {
+                      await api(
+                        `/projects/${id}/segments/${history.id}/select-version`,
+                        "POST",
+                        {
+                          job_id: v.job_id,
+                          expected_audio_sha256: history.current?.sha256,
+                          confirmed: true,
+                        },
+                      );
+                      setHistory(null);
+                      await data.reload();
+                    } catch (e) {
+                      setError(e instanceof Error ? e.message : String(e));
+                    }
+                  }}
+                >
+                  {"Kh\u00f4i ph\u1ee5c b\u1ea3n n\u00e0y"}
+                </button>
                 <a className={css.textButton} href={v.audio_url} download>
                   <Download size={15} />
                   Tải

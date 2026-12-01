@@ -3,6 +3,7 @@
 import copy
 import wave
 from array import array
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -122,3 +123,94 @@ def test_feedback_binds_export_checksum_segment_and_retains_owner_review(service
     q.save(repair_run)
     with pytest.raises(ValueError):
         repair.artifact(repair_run["id"], "A")
+
+
+def test_selective_candidate_requires_owner_and_preserves_other_audio_versions_and_srt(service):
+    from voice_studio.text_intelligence import text_hash
+
+    w = Workspace(service)
+    p = w.create("Selective repair fixture", "First complete sentence. " * 5, "mock-tone", limit=60)
+    list(w.run(p["id"]))
+    p = w.get(p["id"])
+    before = copy.deepcopy(p)
+    old_export = w.export(p["id"])
+    old_wav = Path(old_export["audio"]).read_bytes()
+    q = QualityStudio(w)
+    run = q.prepare({}, "selective-repair-source", "assembly_ab", p["id"])
+    s = p["segments"][0]
+    path = service._output(s["current"]["job_id"]) / "narration.wav"
+    run.update(
+        repair_study=True,
+        repair_segment_id=s["id"],
+        source_spoken_sha256=text_hash(s["spoken"]),
+        source_original_sha256=text_hash(s["original"]),
+        status="succeeded",
+    )
+    run["variants"] = [
+        dict(
+            label="A",
+            status="succeeded",
+            export=None,
+            repair_audio=dict(
+                artifact=path.relative_to(service.settings.assets).as_posix(),
+                sha256=sha256(path),
+                duration=s["current"]["duration"],
+                timeline=[dict(segment_id=s["id"], start=0, end=s["current"]["duration"])],
+            ),
+        )
+    ]
+    q.save(run)
+
+    class Longer:
+        def synthesize(self, request, model, voice, target):
+            with wave.open(str(target), "wb") as out:
+                out.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
+                out.writeframes(array("h", [1000, -1000] * 12000).tobytes())
+            return dict(engine="mock", inference_seconds=0.01, load_seconds=0, peak_worker_rss_bytes=100)
+
+    service.engines["mock"] = Longer()
+    repair = SpeechRepair(q)
+    result = repair.generate(dict(payload=dict(run_id=run["id"], option="repeat-baseline")), lambda: False)
+    assert result["status"] == "CANDIDATE_READY_OWNER_LISTENING_REQUIRED"
+    again = repair.generate(dict(payload=dict(run_id=run["id"], option="repeat-baseline")), lambda: False)
+    assert again["status"] == "REUSED_CANDIDATE" and again["job_id"] == result["job_id"]
+    updated = q.store.get("run", run["id"])
+    candidate = updated["variants"][-1]
+    body = dict(
+        variant=candidate["label"],
+        audio_sha256=candidate["repair_audio"]["sha256"],
+        expected_audio_sha256=s["current"]["sha256"],
+        listening_approved=True,
+    )
+    with pytest.raises(ValueError, match="Choose this candidate"):
+        repair.apply(run["id"], body)
+    q.review(run["id"], candidate["label"], "Explicit synthetic fixture listening choice")
+    with pytest.raises(ValueError, match="Current audio changed"):
+        repair.apply(run["id"], {**body, "expected_audio_sha256": "0" * 64})
+    repair.apply(run["id"], body)
+    after = w.get(p["id"])
+    assert after["segments"][1:] == before["segments"][1:]
+    assert len(after["segments"][0]["versions"]) == len(s["versions"]) + 1
+    assert after["segments"][0]["review"] == "NEEDS_REVIEW"
+    assert Path(old_export["audio"]).read_bytes() == old_wav
+    new_export = w.export(p["id"])
+    assert new_export["manifest"]["segments"][0]["end"] == 1.0
+    assert new_export["manifest"]["segments"][1]["start"] != old_export["manifest"]["segments"][1]["start"]
+    assert Path(new_export["directory"], "subtitles.srt").read_text(encoding="utf-8") != Path(
+        old_export["directory"], "subtitles.srt"
+    ).read_text(encoding="utf-8")
+    with TestClient(create_app(service, legacy=False), headers={"X-Studio-Client": "web"}) as client:
+        restored = client.post(
+            f"/api/v1/projects/{p['id']}/segments/{s['id']}/select-version",
+            json=dict(
+                job_id=s["current"]["job_id"],
+                expected_audio_sha256=after["segments"][0]["current"]["sha256"],
+                confirmed=True,
+            ),
+        )
+        assert restored.status_code == 200, restored.text
+    restored = w.get(p["id"])
+    assert restored["segments"][0]["current"]["sha256"] == s["current"]["sha256"]
+    assert (
+        restored["segments"][1:] == before["segments"][1:] and len(restored["segments"][0]["versions"]) == 2
+    )
