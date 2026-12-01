@@ -27,7 +27,9 @@ class TurboPresetAdapter:
             threads=request["threads"],
         )
         self.engine.babble_retries = 0
-        self.presets = presets["presets"]
+        self.presets = dict(presets["presets"])
+        if request.get("custom_reference"):
+            self.presets[request["voice"]] = request["custom_reference"]
         self.options = request.get("engine_options", {})
         self.trace = []
 
@@ -290,6 +292,46 @@ def main():
             ],
         }
         write_result(Path(sys.argv[2]), result)
+        return
+    if request.get("operation") == "enroll-reference":
+        import numpy as np
+        from vieneu._v3_turbo_engine.onnx_runtime_lite import OnnxV3LiteEngine
+
+        addon = Path(request["addon_dir"])
+        for spec in request["enrollment_lock"]["files"]:
+            path = addon / spec["name"]
+            if (
+                path.stat().st_size != spec["bytes"]
+                or hashlib.sha256(path.read_bytes()).hexdigest() != spec["sha256"]
+            ):
+                raise ValueError("Reference enrollment artifact checksum changed")
+        if hashlib.sha256(Path(request["reference"]).read_bytes()).hexdigest() != request["reference_sha256"]:
+            raise ValueError("Reference input checksum changed")
+        started = time.perf_counter()
+        root = Path(request["model_dir"])
+        engine = OnnxV3LiteEngine(
+            checkpoint_path=str(addon),
+            onnx_dir=str(root / "graphs"),
+            codec_dir=str(root / "codec"),
+            threads=request["threads"],
+        )
+        engine._codec_enc_path = str(addon / "codec/moss_audio_tokenizer_encode.onnx")
+        embedding, codes = engine.prepare_reference(
+            request["reference"], denoise=False, use_ref_codes=True, max_seconds=8.0
+        )
+        write_result(
+            Path(sys.argv[2]),
+            dict(
+                speaker_emb=np.asarray(embedding).reshape(-1).tolist(),
+                codes=np.asarray(codes, dtype=np.int64).tolist(),
+                metrics=dict(
+                    elapsed_seconds=time.perf_counter() - started,
+                    device="cpu",
+                    automatic_retries=0,
+                    denoise=False,
+                ),
+            ),
+        )
         return
     import vieneu
 

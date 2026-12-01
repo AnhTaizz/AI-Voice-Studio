@@ -1,4 +1,8 @@
 export type Voice = {
+  kind?: string;
+  profile_id?: string;
+  region?: string;
+  reference_version?: string;
   id: string;
   name: string;
   engine: string;

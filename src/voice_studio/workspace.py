@@ -198,6 +198,10 @@ class Workspace:
 
     def snapshot(self, voice_id, parameters=None):
         voice = self.service.registry.voice(voice_id)
+        if voice.reference.startswith("custom-reference:"):
+            from .custom_voices import validate_custom_use
+
+            validate_custom_use(self.service, voice)
         model = self.service.registry.model(voice.model_id)
         params = default_parameters(model) if parameters is None else parameters
         request = SynthesisRequest("Validate", voice_id, language=voice.language, parameters=params)

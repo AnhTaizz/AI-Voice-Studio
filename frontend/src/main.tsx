@@ -75,6 +75,7 @@ import {
 import css from "./style.module.css";
 import { ProviderSettings } from "./providers";
 import { ComputePanel } from "./compute";
+import { CustomVoiceLibrary } from "./custom-voices";
 import { AssemblyABButton, QualityPage, PronunciationLabPage } from "./quality";
 
 type Player = { url: string; title: string };
@@ -1946,6 +1947,7 @@ function VoicesPage() {
   const filtered = app.voices
     .filter(
       (v) =>
+        v.kind !== "custom_reference" &&
         normalize(v.name).includes(normalize(query)) &&
         (!engine || engine === v.engine) &&
         (!gender || gender === v.gender) &&
@@ -1957,11 +1959,11 @@ function VoicesPage() {
         : a.name.localeCompare(b.name, "vi"),
     );
   return (
-    <>
+    <CustomVoiceLibrary voices={app.voices} changed={app.reloadVoices}>
       <header className={css.pageHeader}>
         <div>
           <span className={css.eyebrow}>TÌM GIỌNG CHO CÂU CHUYỆN</span>
-          <h1>Thư viện giọng</h1>
+          <h2>Thư viện giọng</h2>
           <p>
             {app.voices.length} preset hiện có. Nghe mẫu và tìm giọng phù hợp
             với bạn.
@@ -2138,7 +2140,7 @@ function VoicesPage() {
           </>
         )}
       </Modal>
-    </>
+    </CustomVoiceLibrary>
   );
 }
 

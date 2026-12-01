@@ -87,8 +87,14 @@ class ProductionService:
             raise ValueError("Pinned job identity changed; explicit migration/new job required")
         return model, voice, key
 
-    def generate(self, request: SynthesisRequest, *, use_cache=True, job_id=None):
+    def generate(
+        self, request: SynthesisRequest, *, use_cache=True, job_id=None, allow_unapproved_custom=False
+    ):
         model, voice, key = self._context(request)
+        if voice.reference.startswith("custom-reference:"):
+            from .custom_voices import validate_custom_use
+
+            validate_custom_use(self, voice, preview=allow_unapproved_custom)
         job_id = job_id or uuid.uuid4().hex
         with self._job_lock(job_id):
             try:
@@ -127,6 +133,10 @@ class ProductionService:
             job = self.registry.job(job_id)
             request = SynthesisRequest(**job["request"])
             model, voice, key = self._context(request, job)
+            if voice.reference.startswith("custom-reference:"):
+                from .custom_voices import validate_custom_use
+
+                validate_custom_use(self, voice)
             result = self._existing_result(job)
             if result:
                 return result

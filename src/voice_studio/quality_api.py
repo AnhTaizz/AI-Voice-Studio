@@ -127,7 +127,7 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
     @app.post("/api/v1/quality/runs", status_code=202)
     def create_run(body: dict):
         kind = body.get("kind", "benchmark")
-        if kind not in ("benchmark", "sampling", "storytelling"):
+        if kind not in ("benchmark", "sampling", "storytelling", "custom_reference"):
             raise ValueError("Chọn benchmark, storytelling hoặc sampling study")
         key = body["request_key"]
         frozen = {k: v for k, v in body.items() if k != "request_key"}

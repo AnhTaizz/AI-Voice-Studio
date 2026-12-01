@@ -98,3 +98,9 @@ production story upload, paid fallback, second session or push/merge. Imported r
 SQLite/production/Quality Lab. Recovery during import scopes to its own jobs; global startup policy is
 unchanged. See [authorization and safeguards](KAGGLE_LIVE_EXECUTION.md),
 [actual execution](PHASE3B_REPORT.md) and [operator guide](GPU_RUNNER_GUIDE.md).
+
+
+ADR 0037 (2026-12-01): Owner selected VieNeu Turbo and authorized a custom voice/corpus foundation,
+with Qwen archived/not selected and VoxCPM2 deferred. Extend the existing registry/tasks/production/
+Quality Lab, preserve presets/raw/history, require explicit rights and listening approval, freeze corpus
+versions and keep training deferred. See [ADR 0037](CUSTOM_VOICE_PHASE4A_DESIGN.md).

@@ -37,3 +37,9 @@ envs/
 !.env.example
 *.pem
 *.key
+
+# Additional audio formats accepted by the consented corpus importer.
+*.flac
+*.ogg
+*.m4a
+*.aac

@@ -22,3 +22,16 @@
 
 Every PASS must link to an actual run. Feature presence alone is not acceptance evidence.
 Gradio's local generation endpoint is an implementation detail, not the Phase 9 stable integration API.
+
+
+## Current Owner-directed sequence (2026-12-01)
+
+| Phase | Scope | Status |
+|---|---|---|
+| 4A | VieNeu Turbo custom reference voice, existing registry/library workflow, manual corpus and immutable inventory | Implemented for technical validation; real custom voice BLOCKED_INPUT and enrollment assets not installed; see CUSTOM_VOICE_PHASE4A_REPORT.md |
+| 4B | Optional STT, segmentation and advanced dataset processing | Deferred; manual transcripts in 4A |
+| 4C | Expanded custom-reference listening/long-form stability on consented input | Await input and Owner listening; no automatic winner |
+| 4D | Single-speaker LoRA, safe loader, grouped splits, explicit training consent and verified checkpoints | Contract/research only; no training or compute authorization |
+
+Turbo is primary, Nano is the light preset preview. Qwen ARCHIVED / NOT_SELECTED, VoxCPM2 DEFERRED.
+No further model shortlist expansion in this development round. Historical roadmap entries remain history.

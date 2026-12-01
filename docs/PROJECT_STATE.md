@@ -1,3 +1,20 @@
+# Phase 4A - VieNeu custom voice and corpus foundation (2026-12-01)
+
+`feature/vieneu-custom-voice` starts from canonical main `0a6cf2c`, which is not pushed/merged or reset.
+Owner selected VieNeu Turbo; Nano remains the light preset preview engine. Qwen is ARCHIVED / NOT_SELECTED,
+VoxCPM2 DEFERRED; all R4 audio/evidence/history and branches are retained. No new TTS models or training.
+Phase 4A extends the existing registry/library/production/Quality Lab with consented audio import, QC,
+versioned references, manual corpus transcripts and immutable snapshots. Owner confirmed no consented
+recording is available: actual custom cloning/listening is BLOCKED_INPUT; reference encoder assets are
+also not installed. Fixture engineering validation and real preset regression are reported separately.
+Validation: 201 offline PASS / 5 opt-in skips; final custom suite 12 PASS; relevant browser flows,
+Ruff/TypeScript/build PASS. Real Nano PASS, real Turbo resource-skipped with guard intact. Overall real
+custom-voice readiness is PARTIAL (BLOCKED_INPUT/BLOCKED_BACKEND), not voice-quality approval.
+Owner UI: http://127.0.0.1:60815/voices.
+See [Phase 4A report](CUSTOM_VOICE_PHASE4A_REPORT.md) and [ADR 0037](CUSTOM_VOICE_PHASE4A_DESIGN.md).
+
+---
+
 # Repository consolidation candidate — 2026-11-30
 
 `integration/voice-stable-20261130` preserves the 12 engineering commits through `62b860a`;

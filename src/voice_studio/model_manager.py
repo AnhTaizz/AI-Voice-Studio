@@ -16,6 +16,14 @@ LOCK_PATH = Path(__file__).with_name("data") / "model.lock.json"
 
 
 def read_lock(model_id=None):
+    if model_id == "vieneu-turbo-reference-v1":
+        lock = read_lock("vieneu-turbo-fp32")
+        lock["id"] = model_id
+        lock["asset_model_id"] = "vieneu-turbo-fp32"
+        lock["capabilities"]["voice_cloning"] = True
+        lock["engine_options"]["adapter_version"] = "custom-reference-v1"
+        lock["voices"] = []
+        return lock
     path = (
         LOCK_PATH if model_id in (None, "vieneu-nano") else LOCK_PATH.parent / "models" / (model_id + ".json")
     )
@@ -91,6 +99,8 @@ def _install_active(settings):
 
 def model_status(settings, lock=None):
     lock = lock or read_lock()
+    if lock.get("id") == "vieneu-turbo-reference-v1":
+        return model_status(settings, read_lock("vieneu-turbo-fp32"))
     validate_lock(lock)
     directory = bundle_dir(settings, lock)
     files = []
@@ -138,6 +148,8 @@ def model_status(settings, lock=None):
 
 def verify_bundle(settings, lock=None):
     lock = lock or read_lock()
+    if lock.get("id") == "vieneu-turbo-reference-v1":
+        return verify_bundle(settings, read_lock("vieneu-turbo-fp32"))
     status = model_status(settings, lock)
     if status["status"] != "READY":
         raise ValueError(

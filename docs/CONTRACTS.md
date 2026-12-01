@@ -199,3 +199,20 @@ Global startup recovery remains unchanged. Recollect/reimport must not generate 
 duplicate segment versions. Staging timestamps/project updated_at can refresh during full validation;
 committed WAV content/timestamps and identities remain stable. The completed live authorization is consumed.
 See KAGGLE_LIVE_EXECUTION.md and evidence/kaggle-live/validation.json for exact measured scope.
+
+
+# Phase 4A custom voice extension - ADR 0037
+
+`voice_assets` is an additive metadata table in registry.sqlite3, with a pre-extension backup; registry
+user_version stays 3. Stable speaker profile ID and immutable reference Voice ID are separate.
+Built-in immutable identities stay unchanged. Display metadata/archive never invalidate existing audio.
+Reference Voice cache identity includes distinct model cohort, base revision, reference path/checksum and
+version. Offline numeric enrollment cache must validate before synthesis cache reuse; no pickle/unpinned
+model code. Preview does not grant production approval; explicit Owner listening approval must match a
+valid preview job/WAV/reference. Rights declarations, commercial clearance and training are distinct.
+
+Upload preserves raw bytes, records source/normalized checksums and QC, one declared speaker per profile.
+Manual corpus edits create metadata versions. Dataset inventory versions are immutable content-bound
+snapshots with source recording/clip/transcript/rights lineage, never implicit training consent.
+Training/adapter/full-state resume is reserved to Phase 4D; safe loader and grouped split required.
+See CUSTOM_VOICE_PHASE4A_REPORT.md for API/workflow, resource limits and real-vs-fixture evidence.

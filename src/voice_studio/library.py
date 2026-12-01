@@ -36,33 +36,53 @@ class VoiceLibrary:
                 continue
             model = self.registry.model(voice.model_id)
             metadata = self.registry.discovery(voice.id)
+            from .custom_voices import profile_for
+
+            profile = profile_for(
+                self.registry,
+                voice.speaker_identity if voice.reference.startswith("custom-reference:") else voice.id,
+            )
+            if profile.get("archived"):
+                continue
+            if voice.reference.startswith("custom-reference:") and not any(
+                a["reference_version"] == voice.id.rsplit("-", 1)[-1] for a in profile.get("approvals", [])
+            ):
+                continue
+            display_name = profile.get("name", voice.name)
             reviews = self.registry.reviews(voice.id)
             latest = reviews[0] if reviews else None
             tags = latest["tags"] if latest else []
             if model.id not in states:
                 states[model.id] = self.health(model)
             health = states[model.id]
-            actual_gender = metadata.get("gender") or "unknown"
+            actual_gender = profile.get("gender") or metadata.get("gender") or "unknown"
             if (
                 (engine and model.engine != engine)
                 or (language and voice.language != language)
                 or (gender and actual_gender != gender)
                 or (status and health["status"] != status)
-                or query.casefold() not in f"{voice.name} {' '.join(tags)}".casefold()
+                or query.casefold()
+                not in f"{display_name} {profile.get('description', '')} {profile.get('region', '')} {' '.join(profile.get('tags', tags))}".casefold()
             ):
                 continue
             rows.append(
                 {
                     "id": voice.id,
-                    "name": voice.name,
+                    "name": display_name,
                     "engine": model.engine,
                     "language": voice.language,
+                    "kind": profile.get("kind", "builtin"),
+                    "profile_id": profile.get("id", voice.id),
+                    "region": profile.get("region", ""),
+                    "reference_version": voice.id.rsplit("-", 1)[-1]
+                    if voice.reference.startswith("custom-reference:")
+                    else None,
                     "gender": actual_gender,
                     "engine_status": health.get("engine_status", "UNAVAILABLE"),
                     "model_status": health["status"],
                     "favorite": voice.favorite,
                     "owner_rating": latest["mean"] if latest else None,
-                    "tags": tags,
+                    "tags": profile.get("tags", tags),
                     "owner_review_status": "REVIEWED" if latest else "UNRATED",
                     "voice_quality_approval": "PENDING_OWNER_APPROVAL",
                 }

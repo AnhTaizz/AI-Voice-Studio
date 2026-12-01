@@ -69,7 +69,7 @@ class QualityStudio:
     def prepare(self, body, request_key, kind="benchmark", project_id=None):
         if not isinstance(request_key, str) or not 1 <= len(request_key) <= 100:
             raise ValueError("Request key không hợp lệ")
-        if kind not in ("benchmark", "assembly_ab", "sampling", "storytelling"):
+        if kind not in ("benchmark", "assembly_ab", "sampling", "storytelling", "custom_reference"):
             raise ValueError("Study kind không hợp lệ")
         run_id = text_hash("quality-run:" + request_key)[:32]
         identity = fingerprint(dict(body=body, kind=kind, project_id=project_id))
@@ -208,6 +208,32 @@ class QualityStudio:
                         direction=True,
                     ),
                 ]
+        if kind == "custom_reference":
+            from .custom_voices import BASE_MODEL
+
+            ids = body.get("voice_ids", [])
+            if not isinstance(ids, list) or not 2 <= len(ids) <= 3 or len(set(ids)) != len(ids):
+                raise ValueError("Choose a preset plus one or two reference versions")
+            voices = [self.w.service.registry.voice(key) for key in ids]
+            if voices[0].model_id != BASE_MODEL or any(
+                not v.reference.startswith("custom-reference:") for v in voices[1:]
+            ):
+                raise ValueError("Custom study requires Turbo preset A and custom reference B/C")
+            if len({v.speaker_identity for v in voices[1:]}) != 1:
+                raise ValueError("B/C must be reference versions of the same speaker")
+            variants = [
+                dict(
+                    label=label,
+                    description=f"Pinned voice/reference {key}",
+                    voice_id=key,
+                    configuration=self.w.snapshot(key),
+                    segmentation="legacy-280-v1",
+                    limit=280,
+                    assembly_policy=LEGACY,
+                    dictionary=False,
+                )
+                for label, key in zip("ABC", ids)
+            ]
         self.w.snapshot(voice_id, body.get("parameters"))
         # Freeze eligible baseline dictionary rules once. Existing legacy rows are never changed.
         from .pronunciation import extended_rules
@@ -383,15 +409,19 @@ class QualityStudio:
                         run.get("source_snapshot") if variant.get("reuse_source") else None,
                     )
                 else:
-                    actual = self.w.snapshot(run["voice_id"], variant.get("parameters", run["parameters"]))
-                    if generation_template(actual) != generation_template(run["configuration"]):
+                    actual = self.w.snapshot(
+                        variant.get("voice_id", run["voice_id"]), variant.get("parameters", run["parameters"])
+                    )
+                    if generation_template(actual) != generation_template(
+                        variant.get("configuration", run["configuration"])
+                    ):
                         raise ValueError(
                             "Pinned study model/voice/runtime configuration changed; start a new study"
                         )
                     project = self.w.create(
                         f"Quality {run['id'][:6]} · {variant['label']}",
                         run["text"],
-                        run["voice_id"],
+                        variant.get("voice_id", run["voice_id"]),
                         run["channel"],
                         limit=variant["limit"],
                         parameters=variant.get("parameters", run["parameters"]),
