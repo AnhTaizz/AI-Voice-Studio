@@ -528,6 +528,8 @@ class QualityStudio:
         result.pop("identity", None)
         result.pop("source_snapshot", None)
         for variant in result["variants"]:
+            if variant.get("repair_audio"):
+                variant["audio_url"] = f"/api/v1/quality/runs/{run['id']}/repair-audio/{variant['label']}"
             if variant.get("export"):
                 item = variant["export"]
                 variant["audio_url"] = (

@@ -33,6 +33,24 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
     app.state.pronunciation = lab
     app.state.intelligence = intelligence
 
+    from .speech_repair import SpeechRepair
+
+    repair = SpeechRepair(quality)
+    app.state.speech_repair = repair
+
+    @app.get("/api/v1/quality/runs/{key}/repair-audio/{label}")
+    def repair_audio(key, label):
+        _, _, path = repair.artifact(safe_id(key), label)
+        return FileResponse(path, media_type="audio/wav")
+
+    @app.get("/api/v1/quality/runs/{key}/listening-marks")
+    def listening_marks(key):
+        return repair.marks(safe_id(key))
+
+    @app.post("/api/v1/quality/runs/{key}/listening-marks", status_code=201)
+    def listening_mark(key, body: dict):
+        return repair.mark(safe_id(key), body)
+
     @app.get("/api/v1/provider-status")
     def provider_health():
         from .provider_config import provider_status

@@ -268,6 +268,10 @@ class Workspace:
             from .segmentation import semantic_segments
 
             chunks = semantic_segments(text, min(limit, 140), protected_terms)
+        elif segmentation_policy == "narration-phrases-v2":
+            from .segmentation import narration_segments
+
+            chunks = narration_segments(text, min(limit, 140), protected_terms)
         elif segmentation_policy == "context-turns-v1":
             from .voice_direction import contextual_segments
 

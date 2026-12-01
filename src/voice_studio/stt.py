@@ -260,26 +260,7 @@ class SpeechToText:
         telemetry = {}
         if pending and not should_stop():
             lock = config()
-            directory = verify_bundle(self.settings, lock)
-            packages = runtime_packages(python(self.settings))
-            shared = lock.get("shared_dependency")
-            if shared:
-                if (
-                    sha256(Path(__file__).parents[2] / "config/engine.lock.txt")
-                    != shared["engine_lock_sha256"]
-                ):
-                    raise ValueError("Shared reviewed dependency lock changed")
-                paths = (
-                    (packages / "studio-shared-runtime.pth").read_text(encoding="utf-8").strip().splitlines()
-                )
-                if (
-                    len(paths) != 1
-                    or Path(paths[0]).resolve() != (self.settings.assets / shared["site_packages"]).resolve()
-                ):
-                    raise ValueError("Shared runtime path differs from reviewed dependency")
-            for name, checksum in lock["sdk_sources"].items():
-                if sha256(packages / name) != checksum:
-                    raise ValueError("Pinned STT loader changed")
+            directory = self.verify_runtime(lock)
             run = self.settings.assets / "evidence/stt" / uuid.uuid4().hex
             run.mkdir(parents=True)
             for item in pending:
@@ -356,6 +337,87 @@ class SpeechToText:
             automatic_approval=False,
             training_ready=False,
         )
+
+    def verify_runtime(self, lock):
+        directory = verify_bundle(self.settings, lock)
+        packages = runtime_packages(python(self.settings))
+        shared = lock.get("shared_dependency")
+        if shared:
+            if sha256(Path(__file__).parents[2] / "config/engine.lock.txt") != shared["engine_lock_sha256"]:
+                raise ValueError("Shared reviewed dependency lock changed")
+            paths = (packages / "studio-shared-runtime.pth").read_text(encoding="utf-8").strip().splitlines()
+            if (
+                len(paths) != 1
+                or Path(paths[0]).resolve() != (self.settings.assets / shared["site_packages"]).resolve()
+            ):
+                raise ValueError("Shared runtime path differs from reviewed dependency")
+        for name, checksum in lock["sdk_sources"].items():
+            if sha256(packages / name) != checksum:
+                raise ValueError("Pinned STT loader changed")
+        return directory
+
+    def inspect_audio(self, rows, language="vi"):
+        """Read-only ASR for <=6 existing production segments; no corpus/review mutation."""
+        if not 1 <= len(rows) <= 6:
+            raise ValueError("Select 1..6 short diagnostics")
+        lock = config()
+        directory = self.verify_runtime(lock)
+        values, pending = {}, []
+        for row in rows:
+            path = Path(row["audio"]).resolve()
+            if (
+                not path.is_relative_to(self.settings.assets.resolve())
+                or sha256(path) != row["audio_sha256"]
+                or not 0 < row["duration"] <= 120
+            ):
+                raise ValueError("Production diagnostic audio identity/duration changed")
+            key = digest(self.subject(row, language))
+            result = self.cached(key, row)
+            if result:
+                values[row["id"]] = result
+            else:
+                self.folder(key).mkdir(parents=True, exist_ok=True)
+                pending.append(
+                    dict(
+                        id=row["id"],
+                        audio=str(path),
+                        audio_sha256=row["audio_sha256"],
+                        language=language,
+                        cache_key=key,
+                        receipt=str(self.folder(key) / "worker-result.json"),
+                        row=row,
+                    )
+                )
+        if pending:
+            run = self.settings.assets / "evidence/stt" / uuid.uuid4().hex
+            run.mkdir(parents=True)
+            payload = dict(
+                lock=lock,
+                model_dir=str(directory),
+                items=[{k: v for k, v in r.items() if k != "row"} for r in pending],
+                parent_identity=process_identity(),
+                cancel_file=str(run / "cancel"),
+            )
+            with exclusive_lock(self.settings.assets / "locks/local.lock"):
+                preflight(self.settings, 8 * 1024**2)
+                available = psutil.virtual_memory().available
+                if available < lock["required_ram_bytes"]:
+                    raise MemoryError(
+                        f"BLOCKED_RESOURCE STT: actual {available} < required {lock['required_ram_bytes']}"
+                    )
+                telemetry = self.run_worker(payload, run, lambda: False, lambda n: None)
+            for item in pending:
+                path = Path(item["receipt"])
+                if not path.exists():
+                    raise RuntimeError(
+                        f"STT diagnostic failed; retained partial receipts in {run.name}: {telemetry.get('failure')}"
+                    )
+                value = self.read_receipt(path, item["cache_key"], item["row"])
+                value["metrics"]["peak_worker_rss_bytes"] = telemetry["peak_worker_rss_bytes"]
+                value["result_sha256"] = digest(value)
+                write_json(self.folder(item["cache_key"]) / "result.json", value)
+                values[item["id"]] = value
+        return values
 
     def read_receipt(self, path, key, row):
         if path.stat().st_size > 2 * 1024**2:

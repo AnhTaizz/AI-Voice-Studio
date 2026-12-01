@@ -59,6 +59,41 @@ test("pronunciation candidates, explicit approval, scoped diff, and immutable au
       page.locator("audio").evaluate((e: HTMLAudioElement) => e.readyState),
     )
     .toBeGreaterThan(0);
+  // A listening mark is independent of choosing a winning variant and survives reload.
+  const runId = new URL(page.url()).searchParams.get("run")!;
+  const runBefore = await (
+    await request.get(`/api/v1/quality/runs/${runId}`)
+  ).json();
+  const first = page.getByLabel(
+    `Listening repair ${runBefore.variants[0].label}`,
+    { exact: true },
+  );
+  await first.locator("summary").first().click();
+  await first
+    .getByLabel(`Issue seconds ${runBefore.variants[0].label}`, { exact: true })
+    .fill("0.05");
+  await first
+    .getByLabel(`Issue comment ${runBefore.variants[0].label}`, { exact: true })
+    .fill("Synthetic fixture timestamp feedback");
+  await first
+    .getByRole("button", { name: "L\u01b0u d\u1ea5u l\u1ed7i", exact: true })
+    .click();
+  await expect(first).toContainText("Synthetic fixture timestamp feedback");
+  await page.reload();
+  const reloaded = page.getByLabel(
+    `Listening repair ${runBefore.variants[0].label}`,
+    { exact: true },
+  );
+  await reloaded.locator("summary").first().click();
+  await expect(reloaded).toContainText("Synthetic fixture timestamp feedback");
+  await reloaded.getByRole("button", { name: /^0.05 s/ }).click();
+  const runAfter = await (
+    await request.get(`/api/v1/quality/runs/${runId}`)
+  ).json();
+  expect(runAfter.owner_review).toEqual(runBefore.owner_review);
+  expect(runAfter.variants.map((v: any) => v.export.sha256)).toEqual(
+    runBefore.variants.map((v: any) => v.export.sha256),
+  );
   await page.screenshot({
     path: "test-results/quality-desktop.png",
     fullPage: true,

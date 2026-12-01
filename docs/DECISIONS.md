@@ -115,3 +115,7 @@ ADR 0040 (2026-12-01): pinned local CPU INT8 corpus STT with review-safe candida
 receipts/cache, separate storage-only consent, official training-readiness checks and retained native Turbo
 long-form listening artifacts. Existing guards, baseline and Owner approvals remain. See
 [design](SPEECH_PHASE4C_DESIGN.md) and [execution report](SPEECH_PHASE4C_REPORT.vi.md).
+ADR 0041 (2026-12-02): diagnose retained raw vs assembled PCM, isolate short pause A/B, add opt-in
+semantic timing/paragraph-first slices, advisory read-only ASR/acoustic signals and checksum/segment-bound
+listening marks in the existing Lab. No defaults, audio history or production approvals change. See
+[Narration repair design](NARRATION_REPAIR_DESIGN.md) and [execution report](NARRATION_REPAIR_REPORT.vi.md).

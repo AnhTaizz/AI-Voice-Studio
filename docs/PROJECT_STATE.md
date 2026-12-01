@@ -1,3 +1,39 @@
+# Phase 4C.1 — Natural narration repair, partial resource-bound result (2026-12-02)
+
+Inherited `478696d`, branch `feature/vieneu-custom-voice`; canonical main remains `0a6cf2c`, no push/merge.
+Owner hears acceptable Ngoc Huyen timbre but unnatural pauses/intermittent split syllables. No naturalness
+winner, default change or pilot V2. **Pause/listening workflow complete; full C/D regeneration BLOCKED_RESOURCE.**
+
+RCA: four `hơn` in segments 12/16/19, NFC/unchanged spoken text, empty dictionary provenance, no Director
+plan, whole-word internal chunks and phoneme `hˈəːn`. All 25 raw segment PCM streams are frame-exact in
+the original pilot. Legacy assembly adds .35 s despite source silence; SDK inner join already credits
+silence and does not trim/fade in this path. Decoder vs codec/syllable realization remains unresolved;
+sampling is not a proven cause. Whisper spells all four words correctly despite Owner's auditory report.
+
+Three short retained-PCM A/B pairs (6 new assembled WAVs), with experimental adaptive-semantic-v2:
+12→13 quiet .68→.42 s; 16→17 .69→.65; 19→20 .70→.65. No source frames removed, no long pilot rerender.
+Paragraph-first exact-text segmentation is opt-in. Two partial C chunks (5.20/6.48 s) were generated and
+retained before guard refused the final piece (2010 <2048 MiB available). They duplicate baseline internal
+normalized chunks/phonemes, so no demonstrated segmentation advantage. **0 complete new candidates**;
+temperature .70 D trials NOT_RUN. No spelling workaround, automatic voice winner or production rewrite.
+
+Read-only pinned CPU INT8 ASR/QC on 3 raw segments produces advisory suspects, never rejection or truth.
+Quality Lab now stores checksum/timestamp/segment-bound listening marks with replay, independently from
+choosing a preferred variant. New artifact routes validate checksum/root; feedback never approves production.
+
+- [Pause A/B 12–13](http://127.0.0.1:60815/quality?run=d35f38c07a16218e12fffaa18499abd7)
+- [Pause A/B 16–17](http://127.0.0.1:60815/quality?run=cca7f4500ab59ad83e337e330c1b9dbf)
+- [Pause A/B 19–20](http://127.0.0.1:60815/quality?run=0dc66fb1326cea448640030f6a5d4fa5)
+- [Raw 12 / estimated word focus](http://127.0.0.1:60815/quality?run=7945a43660e9583a3b7d62804f3dfb47)
+- [Full report / all raw links](NARRATION_REPAIR_REPORT.vi.md), [ADR 0041](NARRATION_REPAIR_DESIGN.md).
+
+220 offline PASS / 5 opt-in skips; 3 final repair tests PASS. Browser 7 PASS + one import timing failure,
+that case rerun alone PASS without source change. Lint/type/build and live playback/SHA/mobile/seek PASS.
+Existing RAM/storage/safe-loader guards remain; no downloads, GPU remote, fine-tune, paid services or
+model TTS expansion. Commercial voice rights PENDING; Qwen ARCHIVED/NOT_SELECTED; VoxCPM2 DEFERRED.
+Earlier sections below are historical.
+
+---
 # Phase 4C — STT local and Turbo long-form listening (2026-12-01)
 
 Branch `feature/vieneu-custom-voice`, inherited `2198017`; canonical main remains `0a6cf2c`. No push/merge.

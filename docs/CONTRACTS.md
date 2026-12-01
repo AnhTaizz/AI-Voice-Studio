@@ -266,3 +266,20 @@ A forced regenerate appends an audio/job version and preserves a valid existing 
 uses the current baseline, native 48 kHz PCM16 and segment-level SRT (not forced alignment). Registering a
 completed export in Quality Lab uses the existing metadata-save reservation and copies no audio; new study
 execution retains its own preflight. No default, winner or production approval follows from technical PASS.
+# Phase 4C.1 — ADR 0041
+
+Opt-in assembly policy adaptive-semantic-v2 credits retained source edge silence, distinguishes explicit
+scene/paragraph/sentence/clause/continuation, and never removes/fades source PCM. Old policies/defaults
+remain readable and unchanged. narration-phrases-v2 is an exact source-slice paragraph-first variant of
+the existing protected word/name splitter; <=140 characters, no spelling hacks or arbitrary speed/pitch.
+
+Read-only production ASR diagnostics reuse pinned SpeechToText runtime/cache/guards on <=6 native clips,
+<=120 seconds each. Compare dictionary-resolved spoken text; word mismatch/timing/energy flags only
+request listening. No automatic rejection/approval, production rewrite or corpus/training mutation.
+
+Completed short artifacts reuse Quality Lab variants and bounded QualityStudio.save, with repair_audio
+relative path/SHA/duration/source timeline. GET quality/runs/{key}/repair-audio/{label} verifies containment
+and SHA. GET/POST quality/runs/{key}/listening-marks uses existing browser mutation authorization and
+QualityStore. Marks bind actual variant SHA, finite timestamp, source segment/gap, bounded issue/comment.
+Stale identities fail. They never overwrite Owner winner feedback or change a production current version.
+Candidate selection remains an explicit existing listening review, never automatic deployment/pilot V2.
