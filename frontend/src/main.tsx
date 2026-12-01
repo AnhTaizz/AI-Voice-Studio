@@ -415,6 +415,12 @@ function VoiceCard({
         <span className={css.avatar}>{voice.name.slice(0, 1)}</span>
         <div>
           <h3>{voice.name}</h3>
+          {voice.reference_version && (
+            <small>
+              Reference {voice.reference_version}
+              {voice.default_reference ? " (default)" : ""}
+            </small>
+          )}
           <small>
             {voice.engine.replace("vieneu-", "VieNeu ")} ·{" "}
             {voice.language === "vi" ? "Tiếng Việt" : voice.language}

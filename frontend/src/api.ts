@@ -3,6 +3,7 @@ export type Voice = {
   profile_id?: string;
   region?: string;
   reference_version?: string;
+  default_reference?: boolean;
   id: string;
   name: string;
   engine: string;

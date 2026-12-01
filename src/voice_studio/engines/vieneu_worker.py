@@ -387,6 +387,25 @@ def main():
                 # A receipt commits each validated item before the next starts. Parent death retains
                 # completed items; a WAV without a receipt is never silently treated as completed.
                 write_result(target.with_suffix(".receipt.json"), item_result)
+                if item.get("production_receipt"):
+                    write_result(
+                        target.parent / "artifact.json",
+                        dict(
+                            **item["production_receipt"],
+                            audio_sha256=item_result["audio_sha256"],
+                            metrics=dict(
+                                engine="vieneu-turbo",
+                                provider="local",
+                                gpu_used=False,
+                                inference_seconds=elapsed,
+                                audio_seconds=duration,
+                                rtf=elapsed / duration,
+                                load_seconds=item_result["load_seconds"],
+                                worker_os_peak_rss_bytes=peak_rss_bytes(),
+                                model_loads_in_batch=1,
+                            ),
+                        ),
+                    )
                 results.append(item_result)
                 if hasattr(engine, "trace"):
                     engine.trace.clear()

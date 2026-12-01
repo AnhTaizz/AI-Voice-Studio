@@ -216,3 +216,16 @@ Manual corpus edits create metadata versions. Dataset inventory versions are imm
 snapshots with source recording/clip/transcript/rights lineage, never implicit training consent.
 Training/adapter/full-state resume is reserved to Phase 4D; safe loader and grouped split required.
 See CUSTOM_VOICE_PHASE4A_REPORT.md for API/workflow, resource limits and real-vs-fixture evidence.
+
+# Phase 4A.1 — ADR 0038
+
+Enrollment cache remains bound to immutable voice/reference/model/runtime/config. Installer is explicit,
+allowlisted and separate from status/inference. CPU ONNX readiness and GPU custom support are distinct.
+Preview batches use existing worker/jobs and commit each WAV receipt before next inference; validated
+partial jobs can finalize independently. Only explicit Owner listening approval exposes a reference to
+production. Default selection requires an approved reference and optimistic profile revision; approving
+another reference preserves an existing default. Project snapshots keep their selected reference.
+Clip review is explicit, audio/transcript/version-bound and resets when transcript/style/language changes.
+Corpus language/engine metadata is independent from current adapter languages; no implicit fallback.
+Readiness statistics do not grant training or commercial rights. Unclaimed remote pending slots with
+zero attempts remain pending on local startup and never imply execution authorization.

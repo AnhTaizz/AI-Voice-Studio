@@ -112,6 +112,22 @@ test("custom voice real upload, source playback, corpus/reference versions, tran
   await details
     .getByRole("button", { name: "Lưu transcript clip", exact: true })
     .click();
+  await details.getByLabel("Clip language", { exact: true }).fill("en");
+  await details
+    .getByRole("button", { name: /transcript clip$/ })
+    .last()
+    .click();
+  await expect(details.getByLabel("Corpus statistics")).toContainText(
+    "CORPUS_REVIEWED_TRAINING_PENDING",
+  );
+  const clipAudio = details.getByLabel("Corpus clip audio");
+  await expect
+    .poll(() => clipAudio.evaluate((a: HTMLAudioElement) => a.readyState))
+    .toBeGreaterThan(0);
+  const clipResponse = await request.get(
+    (await clipAudio.getAttribute("src")) || "",
+  );
+  expect(clipResponse.status()).toBe(200);
   const freeze = page.waitForResponse(
     (r) => r.url().endsWith("/datasets") && r.request().method() === "POST",
   );
@@ -145,6 +161,9 @@ test("custom voice real upload, source playback, corpus/reference versions, tran
   await expect(
     details.getByRole("heading", { name: "Reference r0001", exact: true }),
   ).toBeVisible();
+  await expect(
+    details.getByLabel("Clip language", { exact: true }),
+  ).toHaveValue("en");
   await page.screenshot({
     path: "test-results/custom-voice-desktop.png",
     fullPage: true,

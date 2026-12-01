@@ -46,6 +46,13 @@ def text(value, limit=2000):
     return value.strip()
 
 
+def language_tag(value):
+    value = text(value, 35).lower()
+    if not re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8})*", value):
+        raise ValueError("Use a language tag such as vi, en or ja; und for unspecified")
+    return value
+
+
 def media_tool(name):
     path = shutil.which(name)
     if not path:
@@ -191,6 +198,8 @@ class VoiceCorpus:
         profile = dict(
             id=key,
             kind="custom_reference",
+            language=language_tag(body.get("language", "vi")),
+            compatible_engines=["vieneu-turbo"],
             name=name,
             description=text(body.get("description", "")),
             gender=text(body.get("gender", "unknown"), 40),
@@ -256,6 +265,7 @@ class VoiceCorpus:
                 "tags",
                 "group",
                 "archived",
+                "language",
             }:
                 raise ValueError("Identity/reference/rights cannot be changed as display metadata")
             for key in ("name", "description", "gender", "region", "style", "group"):
@@ -263,6 +273,8 @@ class VoiceCorpus:
                     profile[key] = text(body[key], 2000 if key == "description" else 100)
             if not profile["name"]:
                 raise ValueError("Voice name is required")
+            if "language" in body:
+                profile["language"] = language_tag(body["language"])
             if "tags" in body:
                 if not isinstance(body["tags"], list) or len(body["tags"]) > 20:
                     raise ValueError("At most 20 tags")
@@ -383,7 +395,8 @@ class VoiceCorpus:
                 start=start,
                 end=end,
                 transcript=text(body.get("transcript", ""), 8000),
-                language="vi",
+                language=language_tag(body.get("language", profile.get("language", "vi"))),
+                compatible_engines=["vieneu-turbo"] if reference else [],
                 style=text(body.get("style", ""), 150),
                 duration=quality["duration_seconds"],
                 sample_rate=48000,
@@ -394,7 +407,7 @@ class VoiceCorpus:
                 created=time.time(),
                 path=target.relative_to(self.settings.assets).as_posix(),
                 audio_sha256=sha256(target),
-                model_revision=profile["model_revision"],
+                model_revision=profile["model_revision"] if reference else None,
                 reference_version=key_id if reference else None,
             )
             write_json(folder / "metadata.json", row)
@@ -420,6 +433,10 @@ class VoiceCorpus:
         with exclusive_lock(self.settings.assets / "locks/voices" / (identity(key) + ".lock")):
             profile, row, path = self.reference(key, ref)
             self.require_rights(profile)
+            if row.get("language", "vi") not in read_lock(CUSTOM_MODEL)["capabilities"]["languages"]:
+                raise ValueError(
+                    "Current Turbo adapter language is unsupported; retain this language in corpus for a compatible future engine"
+                )
             codes = enroll_reference(self.service, path, row)
             register_model(self.registry, read_lock(CUSTOM_MODEL))
             entry = key + "-" + ref
@@ -455,6 +472,9 @@ class VoiceCorpus:
         self.enroll(key, ref)
         request = SynthesisRequest(content, key + "-" + ref)
         result = self.service.generate(request, allow_unapproved_custom=True)
+        return self._record_preview(key, ref, content, result)
+
+    def _record_preview(self, key, ref, content, result):
         profile, row, _ = self.reference(key, ref)
         receipt = dict(
             reference_version=ref,
@@ -464,6 +484,7 @@ class VoiceCorpus:
             reference_sha256=row["audio_sha256"],
             created=time.time(),
             owner_approved=False,
+            metrics=result["metrics"],
         )
         write_json(self.folder(key) / "evaluations" / (result["job_id"] + ".json"), receipt)
         with exclusive_lock(self.settings.assets / "locks/voices" / (key + ".lock")):
@@ -473,7 +494,21 @@ class VoiceCorpus:
         return dict(
             **receipt,
             audio_url=f"/api/v1/custom-voices/{key}/previews/{result['job_id']}/audio",
-            metrics=result["metrics"],
+        )
+
+    def preview_many(self, key, ref, contents):
+        from .custom_voice_backend import render_preview_batch
+
+        if not isinstance(contents, list) or not 1 <= len(contents) <= 4:
+            raise ValueError("Preview batch requires 1..4 texts")
+        contents = [text(t, 600) for t in contents]
+        self.enroll(key, ref)
+        result = render_preview_batch(self.service, self.registry.voice(key + "-" + ref), contents)
+        return dict(
+            items=[self._record_preview(key, ref, item["text"], item["result"]) for item in result["items"]],
+            status=result["status"],
+            failed=result["failed"],
+            model_loads=result["model_loads"],
         )
 
     def approve(self, key, ref, body):
@@ -506,7 +541,7 @@ class VoiceCorpus:
                 )
             )
             profile["production_approved"] = True
-            profile["active_reference"] = ref
+            profile.setdefault("active_reference", ref)
             profile["review_status"] = "OWNER_LISTENING_APPROVED"
             return self.save(profile)
 
@@ -517,17 +552,98 @@ class VoiceCorpus:
             row = next((v for v in profile["clips"] if v["id"] == cid), None)
             if not row or body.get("version") != row.get("version", 1):
                 raise ValueError("Clip changed; reload before editing transcript")
-            if set(body) - {"version", "transcript", "style"}:
+            if set(body) - {"version", "transcript", "style", "language", "quality_status"}:
                 raise ValueError("Source audio/clip bounds cannot be overwritten")
+            requested_status = body.get("quality_status")
+            if requested_status is not None and requested_status not in (
+                "OWNER_APPROVED",
+                "OWNER_REJECTED",
+                "OWNER_REVIEW_REQUIRED",
+            ):
+                raise ValueError("Unknown corpus review state")
+            if any(k in body and body[k] != row.get(k) for k in ("transcript", "style", "language")):
+                row["quality_status"] = "OWNER_REVIEW_REQUIRED"
+            row["language"] = language_tag(body.get("language", row.get("language", "und")))
             row["version"] = row.get("version", 1) + 1
             row["transcript"] = text(body.get("transcript", row["transcript"]), 8000)
             row["style"] = text(body.get("style", row["style"]), 150)
+            if requested_status is not None:
+                if requested_status == "OWNER_APPROVED" and not row["transcript"]:
+                    raise ValueError("Confirm the manual transcript before approving a corpus clip")
+                if sha256(self.settings.assets / row["path"]) != row["audio_sha256"]:
+                    raise ValueError("Corpus clip checksum changed")
+                row["quality_status"] = requested_status
+                row["review"] = dict(
+                    source="explicit_owner_corpus_review",
+                    created=time.time(),
+                    audio_sha256=row["audio_sha256"],
+                    transcript_sha256=hashlib.sha256(row["transcript"].encode()).hexdigest(),
+                    version=row["version"],
+                )
             path = self.folder(key) / "corpus" / identity(cid) / f"metadata.v{row['version']:06d}.json"
             if path.exists():
                 raise ValueError("Clip metadata version already exists")
             write_json(path, row)
             self.save(profile)
             return row
+
+    def statistics(self, profile):
+        audio = profile.get("audio", [])
+        clips = profile.get("clips", [])
+        refs = profile.get("references", [])
+        transcribed = sum(bool(c.get("transcript", "").strip()) for c in clips)
+        approved = sum(c.get("quality_status") == "OWNER_APPROVED" for c in clips)
+
+        def qc_ok(q):
+            return not q.get("findings") and q.get("silence_fraction", 0) <= 0.5
+
+        usable = sum(qc_ok(r["quality"]) for r in refs)
+        enrolled = 0
+        for ref in refs:
+            path = self.folder(profile["id"]) / "references" / ref["id"] / "enrollment.json"
+            if path.is_file() and path.stat().st_size <= 256 * 1024:
+                from .custom_voice_backend import validate_codes
+
+                try:
+                    value = json.loads(path.read_text(encoding="utf-8"))
+                    validate_codes(value)
+                    valid = value.get("sha256") == digest({k: v for k, v in value.items() if k != "sha256"})
+                    enrolled += bool(valid and value["subject"]["reference_sha256"] == ref["audio_sha256"])
+                except (ValueError, KeyError, TypeError, OSError):
+                    pass
+        readiness = (
+            "EMPTY"
+            if not clips
+            else "NEEDS_TRANSCRIPTS"
+            if transcribed != len(clips)
+            else "NEEDS_CLIP_REVIEW"
+            if approved != len(clips)
+            else "CORPUS_REVIEWED_TRAINING_PENDING"
+        )
+        return dict(
+            audio_seconds=sum(a["quality"]["duration_seconds"] for a in audio),
+            qc_audio_seconds=sum(a["quality"]["duration_seconds"] for a in audio if qc_ok(a["quality"])),
+            clips=len(clips),
+            transcribed_clips=transcribed,
+            approved_clips=approved,
+            references=len(refs),
+            usable_references=usable,
+            enrolled_references=enrolled,
+            approved_references=len({a["reference_version"] for a in profile.get("approvals", [])}),
+            languages=sorted({c.get("language", "und") for c in clips}),
+            dataset_readiness=readiness,
+            training_ready=False,
+        )
+
+    def set_default(self, key, ref, revision):
+        with exclusive_lock(self.settings.assets / "locks/voices" / (identity(key) + ".lock")):
+            profile, _, _ = self.reference(key, ref)
+            if profile["revision"] != revision:
+                raise ValueError("Voice changed; reload before choosing default reference")
+            voice = self.registry.voice(key + "-" + ref)
+            validate_custom_use(self.service, voice)
+            profile["active_reference"] = ref
+            return self.save(profile)
 
     def dataset_path(self, key, version):
         if version not in self.get(key).get("datasets", []):

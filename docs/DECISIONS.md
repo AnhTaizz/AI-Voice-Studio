@@ -104,3 +104,6 @@ ADR 0037 (2026-12-01): Owner selected VieNeu Turbo and authorized a custom voice
 with Qwen archived/not selected and VoxCPM2 deferred. Extend the existing registry/tasks/production/
 Quality Lab, preserve presets/raw/history, require explicit rights and listening approval, freeze corpus
 versions and keep training deferred. See [ADR 0037](CUSTOM_VOICE_PHASE4A_DESIGN.md).
+
+
+ADR 0038 (2026-12-01): versioned CPU enrollment, explicit default/production approval, one-load preview batches and engine-independent corpus readiness. Guard/rights boundaries remain; see [ADR 0038](CUSTOM_VOICE_ENROLLMENT.md) and [report](CUSTOM_VOICE_PHASE4A1_REPORT.md).

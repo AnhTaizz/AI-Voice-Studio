@@ -10,6 +10,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .custom_voice_backend import status
 from .custom_voices import FORMATS, MAX_UPLOAD, VoiceCorpus, identity
+from .model_manager import read_lock
 from .resources import preflight, sha256
 
 
@@ -19,11 +20,13 @@ def register_custom_voice_routes(app, service, tasks, cache):
 
     def details(key):
         value = corpus.get(key)
+        value["statistics"] = corpus.statistics(value)
         value["previews"] = []
         for path in sorted((corpus.folder(key) / "evaluations").glob("*.json")):
             row = json.loads(path.read_text(encoding="utf-8"))
             row["audio_url"] = f"/api/v1/custom-voices/{key}/previews/{row['job_id']}/audio"
             value["previews"].append(row)
+        value["previews"].sort(key=lambda p: (p["created"], p["job_id"]))
         return value
 
     @app.get("/api/v1/custom-voices/config")
@@ -45,6 +48,7 @@ def register_custom_voice_routes(app, service, tasks, cache):
             automatic_download=False,
             training_available=False,
             commercial_rights="PENDING",
+            synthesis_languages=read_lock("vieneu-turbo-fp32")["capabilities"]["languages"],
         )
 
     @app.get("/api/v1/custom-voices")
@@ -107,6 +111,17 @@ def register_custom_voice_routes(app, service, tasks, cache):
     def update_clip(key, cid, body: dict):
         return corpus.update_clip(key, cid, body)
 
+    @app.get("/api/v1/custom-voices/{key}/clips/{cid}/audio")
+    def clip_audio(key, cid):
+        profile = corpus.get(key)
+        row = next((c for c in profile["clips"] if c["id"] == cid), None)
+        if row is None:
+            raise KeyError("Corpus clip missing")
+        path = (service.settings.assets / row["path"]).resolve()
+        if not path.is_relative_to(corpus.folder(key).resolve()) or sha256(path) != row["audio_sha256"]:
+            raise ValueError("Corpus clip checksum/identity changed")
+        return FileResponse(path, media_type="audio/wav")
+
     @app.post("/api/v1/custom-voices/{key}/references", status_code=201)
     def reference(key, body: dict):
         return corpus.clip(key, body, reference=True)
@@ -121,7 +136,11 @@ def register_custom_voice_routes(app, service, tasks, cache):
 
     def preview(task, should_stop):
         body = task["payload"]
-        result = corpus.preview(body["voice_id"], body["reference_version"], body["text"])
+        result = (
+            corpus.preview_many(body["voice_id"], body["reference_version"], body["texts"])
+            if "texts" in body
+            else corpus.preview(body["voice_id"], body["reference_version"], body["text"])
+        )
         cache["at"] = 0
         return result
 
@@ -131,9 +150,27 @@ def register_custom_voice_routes(app, service, tasks, cache):
     def preview_request(key, ref, body: dict):
         corpus.reference(key, ref)
         return tasks.submit(
-            dict(action="custom_preview", voice_id=key, reference_version=ref, text=body["text"]),
+            dict(
+                action="custom_preview",
+                voice_id=key,
+                reference_version=ref,
+                **({"texts": body["texts"]} if "texts" in body else {"text": body["text"]}),
+            ),
             body["request_key"],
         )
+
+    @app.post("/api/v1/custom-voices/{key}/references/{ref}/enroll", status_code=202)
+    def enroll_request(key, ref, body: dict):
+        corpus.reference(key, ref)
+        return tasks.submit(
+            dict(action="custom_enroll", voice_id=key, reference_version=ref), body["request_key"]
+        )
+
+    @app.post("/api/v1/custom-voices/{key}/references/{ref}/default")
+    def choose_default(key, ref, body: dict):
+        result = corpus.set_default(key, ref, body["revision"])
+        cache["at"] = 0
+        return result
 
     @app.post("/api/v1/custom-voices/{key}/references/{ref}/approve")
     def approve(key, ref, body: dict):

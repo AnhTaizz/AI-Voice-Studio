@@ -358,6 +358,13 @@ class ProductionService:
             self.registry.jobs() if job_ids is None else [self.registry.job(key) for key in set(job_ids)]
         )
         for snapshot in snapshots:
+            if (
+                snapshot["status"] == "pending"
+                and snapshot.get("attempts", 0) == 0
+                and snapshot["request"].get("provider", "local") != "local"
+            ):
+                # Prepared remote slots are not interrupted local workers or execution authorization.
+                continue
             try:
                 with self._job_lock(snapshot["id"]):
                     job = self.registry.job(snapshot["id"])

@@ -132,6 +132,7 @@ test("library search, favorite, compare same text and CSV", async ({
   const card = page.locator("article").filter({
     has: page.getByRole("heading", { name: "Giọng kiểm thử A", exact: true }),
   });
+  await expect(card).toBeVisible();
   if (await card.getByRole("button", { name: "Bỏ yêu thích" }).count())
     await card.getByRole("button", { name: "Bỏ yêu thích" }).click();
   await card.getByRole("button", { name: "Yêu thích", exact: true }).click();

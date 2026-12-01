@@ -1,3 +1,21 @@
+# Phase 4A.1 — Custom Voice Enrollment (2026-12-01)
+
+Branch `feature/vieneu-custom-voice`, inherited `21a1f83`; canonical main remains `0a6cf2c`, no push/merge.
+All four pinned enrollment assets installed and SHA-verified (116287748 bytes), CPU SDK import PASS.
+Existing workflow now supports explicit enrollment, one-load/four-text preview batches, reviewed default
+references, direct corpus playback/review, language metadata and readiness statistics. No automatic approval.
+Actual custom human voice remains **BLOCKED_INPUT**. Technical encoder smoke was **BLOCKED_RESOURCE**
+before weights loaded (3003203584 available < 3221225472 required); guards unchanged. Real Turbo preset
+smoke PASS: 2.24 s WAV, RTF 1.822, sampled peak RAM 1151033344 B, no GPU. GPU custom NOT_INTEGRATED.
+Validation: 209 offline PASS/5 opt-in skips, final custom 18 PASS, backend guard 6 PASS, browser 7 PASS;
+Ruff/changed-file Prettier/TypeScript/build PASS (11 untouched baseline formatting warnings). All prior WAV/data protected; see detailed preservation caveat/report.
+Voice Library: **http://127.0.0.1:60815/voices**. Qwen ARCHIVED/NOT_SELECTED; VoxCPM2 DEFERRED.
+[Phase 4A.1 report](CUSTOM_VOICE_PHASE4A1_REPORT.md), [ADR 0038](CUSTOM_VOICE_ENROLLMENT.md).
+
+The Phase 4A section below is historical and superseded where Phase 4A.1 differs.
+
+---
+
 # Phase 4A - VieNeu custom voice and corpus foundation (2026-12-01)
 
 `feature/vieneu-custom-voice` starts from canonical main `0a6cf2c`, which is not pushed/merged or reset.

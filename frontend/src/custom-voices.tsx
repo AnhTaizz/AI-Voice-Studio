@@ -25,6 +25,7 @@ function Metadata({ profile, saved }: { profile: any; saved: () => void }) {
     [style, setStyle] = useState(profile.style || ""),
     [group, setGroup] = useState(profile.group || ""),
     [error, setError] = useState("");
+  const [language, setLanguage] = useState(profile.language || "vi");
   return (
     <details>
       <summary>Tên, mô tả và phân nhóm</summary>
@@ -68,10 +69,19 @@ function Metadata({ profile, saved }: { profile: any; saved: () => void }) {
         Nhóm giọng
         <input value={group} onChange={(e) => setGroup(e.target.value)} />
       </label>
+      <label>
+        {"Ng\u00f4n ng\u1eef corpus m\u1eb7c \u0111\u1ecbnh"}
+        <input
+          aria-label="Corpus language"
+          value={language}
+          onChange={(e) => setLanguage(e.target.value)}
+        />
+      </label>
       <button
         onClick={() =>
           api(`/custom-voices/${profile.id}`, "PATCH", {
             revision: profile.revision,
+            language,
             name,
             description,
             gender,
@@ -122,23 +132,62 @@ function ClipEditor({
   const [transcript, setTranscript] = useState(clip.transcript),
     [style, setStyle] = useState(clip.style),
     [error, setError] = useState("");
+  const [language, setLanguage] = useState(clip.language || "und");
+  const approveClip = async () => {
+    onBusy(true);
+    setError("");
+    try {
+      await api(`/custom-voices/${voiceId}/clips/${clip.id}`, "PATCH", {
+        version: clip.version || 1,
+        transcript,
+        style,
+        language,
+        quality_status: "OWNER_APPROVED",
+      });
+      await saved();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      onBusy(false);
+    }
+  };
   return (
     <article className={s.card}>
       <p>
         {clip.id} · {clip.duration.toFixed(2)} s · {clip.sample_rate} Hz ·{" "}
         {clip.quality_status}
       </p>
+      <audio
+        controls
+        preload="metadata"
+        aria-label="Corpus clip audio"
+        src={`/api/v1/custom-voices/${voiceId}/clips/${clip.id}/audio`}
+      />
       <label>
         Transcript clip
         <textarea
           aria-label="Transcript clip"
+          disabled={busy}
           value={transcript}
           onChange={(e) => setTranscript(e.target.value)}
         />
       </label>
       <label>
         Style clip
-        <input value={style} onChange={(e) => setStyle(e.target.value)} />
+        <input
+          disabled={busy}
+          value={style}
+          onChange={(e) => setStyle(e.target.value)}
+        />
+      </label>
+      <label>
+        {"Ng\u00f4n ng\u1eef clip"}
+        <input
+          aria-label="Clip language"
+          disabled={busy}
+          value={language}
+          onChange={(e) => setLanguage(e.target.value)}
+        />
       </label>
       <button
         disabled={busy}
@@ -148,6 +197,7 @@ function ClipEditor({
           try {
             await api(`/custom-voices/${voiceId}/clips/${clip.id}`, "PATCH", {
               version: clip.version || 1,
+              language,
               transcript,
               style,
             });
@@ -160,6 +210,11 @@ function ClipEditor({
         }}
       >
         Lưu transcript clip
+      </button>
+      <button disabled={busy || !transcript.trim()} onClick={approveClip}>
+        {
+          "T\u00f4i \u0111\u00e3 nghe v\u00e0 x\u00e1c nh\u1eadn transcript clip"
+        }
       </button>
       {error && <p role="alert">{error}</p>}
     </article>
@@ -197,6 +252,7 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
     [refB, setRefB] = useState(""),
     [refC, setRefC] = useState(""),
     [preset, setPreset] = useState("turbo-ngoc-huyen");
+  const [clipLanguage, setClipLanguage] = useState("vi");
   const player = useRef<HTMLAudioElement>(null);
   const selectionEnd = useRef<number | null>(null);
   const load = async () => {
@@ -278,7 +334,14 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
     }
   };
   const currentAudio = profile?.audio?.find((v: any) => v.id === audioId);
-  const clipBody = { audio_id: audioId, start, end, transcript, style };
+  const clipBody = {
+    audio_id: audioId,
+    start,
+    end,
+    transcript,
+    style,
+    language: clipLanguage,
+  };
   const filtered = profiles.filter(
     (p) =>
       (tab === "archived"
@@ -288,16 +351,30 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
         .toLocaleLowerCase()
         .includes(query.toLocaleLowerCase()),
   );
-  const approved =
-    profile?.approvals?.map((v: any) => v.reference_version) || [];
-  const preview = async (ref: string) => {
+  const approved = [
+    ...new Set<string>(
+      profile?.approvals?.map((v: any) => v.reference_version) || [],
+    ),
+  ];
+  const preview = async (
+    ref: string,
+    batch = false,
+    enrollmentOnly = false,
+  ) => {
     setBusy(true);
     setError("");
     try {
       const task: any = await api(
-        `/custom-voices/${selected}/references/${ref}/preview`,
+        `/custom-voices/${selected}/references/${ref}/${enrollmentOnly ? "enroll" : "preview"}`,
         "POST",
-        { text: previewText, request_key: uid() },
+        enrollmentOnly
+          ? { request_key: uid() }
+          : batch
+            ? {
+                texts: config.cases.slice(0, 4).map((c: any) => c.text),
+                request_key: uid(),
+              }
+            : { text: previewText, request_key: uid() },
       );
       setTaskId(task.id);
       setTask(task);
@@ -699,6 +776,14 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                     {"Nghe \u0111o\u1ea1n \u0111ang ch\u1ecdn"}
                   </button>
                   <label>
+                    {"Ng\u00f4n ng\u1eef \u0111o\u1ea1n"}
+                    <input
+                      aria-label="Segment language"
+                      value={clipLanguage}
+                      onChange={(e) => setClipLanguage(e.target.value)}
+                    />
+                  </label>
+                  <label>
                     Transcript thủ công
                     <textarea
                       value={transcript}
@@ -761,6 +846,34 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                   onChange={(e) => setPreviewText(e.target.value)}
                 />
               </label>
+              {config?.enrollment?.status === "BLOCKED_RESOURCE" && (
+                <p role="note">
+                  {"BLOCKED_RESOURCE: RAM kh\u1ea3 d\u1ee5ng "}
+                  {(config.enrollment.available_ram_bytes / 1024 ** 3).toFixed(
+                    2,
+                  )}
+                  {
+                    " GiB; enrollment c\u1ea7n 3 GiB. Guard gi\u1eef nguy\u00ean."
+                  }
+                </p>
+              )}
+              {profile.active_reference &&
+                approved.includes(profile.active_reference) &&
+                !profile.archived && (
+                  <button
+                    onClick={() => {
+                      localStorage.setItem(
+                        "studio.voice",
+                        selected + "-" + profile.active_reference,
+                      );
+                      window.location.assign("/create?draft=" + uid());
+                    }}
+                  >
+                    {
+                      "D\u00f9ng reference m\u1eb7c \u0111\u1ecbnh cho b\u1ea3n thu m\u1edbi"
+                    }
+                  </button>
+                )}
               {profile.references.map((r: any) => {
                 const previews = (profile.previews || []).filter(
                   (p: any) => p.reference_version === r.id,
@@ -769,6 +882,42 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                 return (
                   <article className={s.card} key={r.id}>
                     <h4>Reference {r.id}</h4>
+                    {r.id === profile.active_reference && (
+                      <p>{"Reference m\u1eb7c \u0111\u1ecbnh"}</p>
+                    )}
+                    <button
+                      disabled={busy || profile.archived}
+                      onClick={() => preview(r.id, false, true)}
+                    >
+                      {"Enrollment "}
+                      {r.id}
+                    </button>
+                    <button
+                      disabled={busy || profile.archived}
+                      onClick={() => preview(r.id, true)}
+                    >
+                      {"Sinh 4 preview (m\u1ed9t l\u1ea7n n\u1ea1p model)"}
+                    </button>
+                    {approved.includes(r.id) &&
+                      r.id !== profile.active_reference && (
+                        <button
+                          disabled={busy || profile.archived}
+                          onClick={() =>
+                            act(() =>
+                              api(
+                                `/custom-voices/${selected}/references/${r.id}/default`,
+                                "POST",
+                                { revision: profile.revision },
+                              ),
+                            )
+                          }
+                        >
+                          {
+                            "Ch\u1ecdn l\u00e0m reference m\u1eb7c \u0111\u1ecbnh"
+                          }
+                        </button>
+                      )}
+
                     <p>
                       {r.start}–{r.end} s · {r.style || "Chưa gắn style"} ·{" "}
                       {approved.includes(r.id)
@@ -793,6 +942,19 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                     {previews.map((p: any) => (
                       <div key={p.job_id}>
                         <p>{p.text}</p>
+                        {p.metrics && (
+                          <p>
+                            {p.metrics.audio_seconds?.toFixed(2)} s ? RTF{" "}
+                            {p.metrics.rtf?.toFixed(3)} ? RAM{" "}
+                            {(
+                              (p.metrics.peak_worker_rss_bytes ||
+                                p.metrics.worker_os_peak_rss_bytes ||
+                                0) /
+                              1024 ** 2
+                            ).toFixed(0)}{" "}
+                            MiB
+                          </p>
+                        )}
                         <audio controls src={p.audio_url} />
                       </div>
                     ))}
@@ -824,6 +986,55 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                   {task.error ? ` · ${task.error}` : ""}
                 </p>
               )}
+              <section aria-label="Corpus statistics">
+                <h3>{"Th\u1ed1ng k\u00ea corpus"}</h3>
+                {profile.statistics && (
+                  <dl>
+                    {[
+                      [
+                        "Audio total (s)",
+                        profile.statistics.audio_seconds.toFixed(2),
+                      ],
+                      [
+                        "Audio QC pass (s)",
+                        profile.statistics.qc_audio_seconds.toFixed(2),
+                      ],
+                      ["Clips", profile.statistics.clips],
+                      [
+                        "Transcribed clips",
+                        profile.statistics.transcribed_clips,
+                      ],
+                      [
+                        "Owner-approved clips",
+                        profile.statistics.approved_clips,
+                      ],
+                      [
+                        "QC-usable references",
+                        profile.statistics.usable_references,
+                      ],
+                      [
+                        "Enrolled references",
+                        profile.statistics.enrolled_references,
+                      ],
+                    ].map(([label, value]) => (
+                      <React.Fragment key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </React.Fragment>
+                    ))}
+                  </dl>
+                )}
+                <p>
+                  Dataset readiness:{" "}
+                  {profile.statistics?.dataset_readiness || "EMPTY"}
+                </p>
+                <p>
+                  {
+                    "Metadata ng\u00f4n ng\u1eef \u0111\u1ed9c l\u1eadp v\u1edbi engine. Adapter Turbo hi\u1ec7n h\u1ed7 tr\u1ee3: "
+                  }
+                  {config?.synthesis_languages?.join(", ")}
+                </p>
+              </section>
               <h3>Corpus</h3>
               {profile.clips.map((c: any) => (
                 <ClipEditor

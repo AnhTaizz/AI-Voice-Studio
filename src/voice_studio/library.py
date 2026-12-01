@@ -74,6 +74,9 @@ class VoiceLibrary:
                     "kind": profile.get("kind", "builtin"),
                     "profile_id": profile.get("id", voice.id),
                     "region": profile.get("region", ""),
+                    "default_reference": profile.get("active_reference") == voice.id.rsplit("-", 1)[-1]
+                    if voice.reference.startswith("custom-reference:")
+                    else False,
                     "reference_version": voice.id.rsplit("-", 1)[-1]
                     if voice.reference.startswith("custom-reference:")
                     else None,

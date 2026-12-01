@@ -28,7 +28,8 @@ Gradio's local generation endpoint is an implementation detail, not the Phase 9 
 
 | Phase | Scope | Status |
 |---|---|---|
-| 4A | VieNeu Turbo custom reference voice, existing registry/library workflow, manual corpus and immutable inventory | Implemented for technical validation; real custom voice BLOCKED_INPUT and enrollment assets not installed; see CUSTOM_VOICE_PHASE4A_REPORT.md |
+| 4A | VieNeu Turbo custom reference voice, existing registry/library workflow, manual corpus and immutable inventory | Foundation retained; superseded by Phase 4A.1 below; see CUSTOM_VOICE_PHASE4A_REPORT.md |
+| 4A.1 | Pinned CPU enrollment assets, cached reference reuse, default versions, reviewed corpus and batch previews | Assets + SDK import verified; preset smoke PASS; 209 regression/18 custom/7 browser PASS. Actual human custom BLOCKED_INPUT, encoder BLOCKED_RESOURCE; see CUSTOM_VOICE_PHASE4A1_REPORT.md |
 | 4B | Optional STT, segmentation and advanced dataset processing | Deferred; manual transcripts in 4A |
 | 4C | Expanded custom-reference listening/long-form stability on consented input | Await input and Owner listening; no automatic winner |
 | 4D | Single-speaker LoRA, safe loader, grouped splits, explicit training consent and verified checkpoints | Contract/research only; no training or compute authorization |
