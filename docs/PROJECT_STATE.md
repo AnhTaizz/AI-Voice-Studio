@@ -1,3 +1,38 @@
+# Phase 4C — STT local and Turbo long-form listening (2026-12-01)
+
+Branch `feature/vieneu-custom-voice`, inherited `2198017`; canonical main remains `0a6cf2c`. No push/merge.
+One pinned local STT engine installed and verified: faster-whisper 1.2.1 / multilingual Whisper Base,
+CTranslate2 CPU INT8. 24 URL/SHA-pinned Windows CPython 3.11 packages; native CT2 weights/tokenizer
+147882941 B verified; pip check/import and real Vietnamese/auto inference PASS. No audio API, Torch
+checkpoint loading or implicit downloads. Durable clip tasks, bounded timestamps, checksum/runtime cache,
+partial receipts/resume and Owner/manual-edit-preserving adoption extend the existing Corpus Manager.
+
+Real engineering fixtures: 2 clips / 17.78 s, no human/clone/training consent. First worker 17.547 s,
+peak sampled 326250496 B; final shared-dependency runtime 7.813 s / 343101440 B (2 vi clips), auto 7.312 s.
+Base WER 37.5% and 23.7% on these synthetic clips: manual correction/listening REQUIRED. No automatic
+approval or training-ready state. Existing 2 GiB STT/Turbo / 3 GiB enrollment guards and storage caps intact.
+
+Real Turbo Ngoc Huyen baseline pilot: 25/25 segments; kill after 3 receipts and explicit resume preserved
+completed hashes. One-segment regenerate PASS after Owner freed RAM, other 24 unchanged and prior audio
+version retained. Final WAV/SRT **356.47 s**, native PCM16 48 kHz, technical QC PASS / clipping 0. Segment
+inference RTF 1.844 before regeneration; final assembled artifact RTF 1.786 including pauses. Peak sampled
+RAM 2005385216 B (~1.87 GiB), GPU false. No rerender of old studies, no winner or baseline change.
+
+- [Long-form listening pilot](http://127.0.0.1:60815/quality?run=6933345c667f3444f3dd51a8882c1ccb)
+- [Library / Corpus / STT](http://127.0.0.1:60815/voices)
+- [Pause A/B](http://127.0.0.1:60815/quality?run=20b2b655a23ad6db579abf236935fcb1) · [sampling](http://127.0.0.1:60815/quality?run=3223e9a2c668a6e839ff8d73dc9573fb)
+- [Phase 4C report](SPEECH_PHASE4C_REPORT.vi.md), [usage guide](SPEECH_CORPUS_GUIDE.vi.md),
+  [ADR 0040](SPEECH_PHASE4C_DESIGN.md), [integration plan awaiting Owner approval](PHASE4_INTEGRATION_PLAN.vi.md).
+
+217 offline cases verified PASS / 5 opt-in skips (200 final full-run PASS + 17 long-temp failures rerun
+with short temp all PASS); 4 targeted PASS and 8 browser PASS,
+including duplicate-key UI regression. Final runtime/cache-task reload and preservation evidence in report.
+Storage growth cap has ~95.2 MiB left; new import/study reservations may be BLOCKED_STORAGE; no cap changes.
+Custom human voice BLOCKED_INPUT; training NOT_AUTHORIZED/NOT_RUN. Official Turbo preprocessing schema
+validated as a readiness report only. Commercial voice rights remain PENDING. Qwen ARCHIVED/NOT_SELECTED,
+VoxCPM2 DEFERRED. Earlier sections below are historical.
+
+---
 # Phase 4B — Corpus Manager and Turbo studies (2026-12-01)
 
 Branch `feature/vieneu-custom-voice`, inherited `92da07e`; main remains `0a6cf2c`. No push/merge.

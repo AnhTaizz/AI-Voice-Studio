@@ -236,11 +236,13 @@ class ProductionService:
                 directory = self.settings.assets / "cache/audio" / key
                 try:
                     with exclusive_lock(self.settings.assets / "locks/cache.lock"):
-                        atomic_copy(Path(result["audio"]), directory / "narration.wav")
-                        write_json(
-                            directory / "entry.json",
-                            {"sha256": sha256(Path(result["audio"])), "metrics": result["metrics"]},
-                        )
+                        # Explicit regeneration creates a new job/version, not an overwrite of a valid cache.
+                        if self._cache(key, model) is None:
+                            atomic_copy(Path(result["audio"]), directory / "narration.wav")
+                            write_json(
+                                directory / "entry.json",
+                                {"sha256": sha256(Path(result["audio"])), "metrics": result["metrics"]},
+                            )
                 except (OSError, RuntimeError):
                     pass  # Optional cache failure never invalidates production audio.
             return result

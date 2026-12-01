@@ -61,6 +61,12 @@ test("bulk dedup, editable silence cuts, reviewed export, and immutable recut", 
   const details = page.getByLabel("Chi ti\u1ebft custom voice", {
     exact: true,
   });
+  await expect(
+    details.getByRole("region", {
+      name: "Local speech recognition",
+      exact: true,
+    }),
+  ).toHaveCount(1);
   const raw = recording();
   await details
     .getByLabel("Upload audio gi\u1ecdng", { exact: true })
@@ -180,6 +186,12 @@ test("bulk dedup, editable silence cuts, reviewed export, and immutable recut", 
   await expect(
     details.getByRole("link", { name: "Portable ZIP", exact: true }),
   ).toBeVisible();
+  await expect(
+    details.getByRole("region", {
+      name: "Local speech recognition",
+      exact: true,
+    }),
+  ).toHaveCount(1);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(

@@ -110,3 +110,8 @@ ADR 0038 (2026-12-01): versioned CPU enrollment, explicit default/production app
 
 
 ADR 0039 (2026-12-01): extend the existing corpus/library with bounded dedup import, editable silence segments, immutable recuts, reviewed portable datasets and controlled local Turbo studies. Keep manual transcripts, Owner-only promotion, resource/safe-loader guards, STT/remote/training boundaries. See [design](CORPUS_PHASE4B_DESIGN.md) and [report](CORPUS_PHASE4B_REPORT.vi.md).
+
+ADR 0040 (2026-12-01): pinned local CPU INT8 corpus STT with review-safe candidates, durable partial
+receipts/cache, separate storage-only consent, official training-readiness checks and retained native Turbo
+long-form listening artifacts. Existing guards, baseline and Owner approvals remain. See
+[design](SPEECH_PHASE4C_DESIGN.md) and [execution report](SPEECH_PHASE4C_REPORT.vi.md).

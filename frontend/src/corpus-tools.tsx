@@ -433,6 +433,14 @@ export function DatasetExport({
                   Portable ZIP
                 </a>
                 <p>
+                  <a
+                    href={`/api/v1/custom-voices/${profile.id}/datasets/${v}/training-readiness`}
+                    download
+                  >
+                    Training readiness report (no training)
+                  </a>
+                </p>
+                <p>
                   {row.clips} clips · {row.audio_seconds?.toFixed(2)} s ·
                   training: PENDING
                 </p>

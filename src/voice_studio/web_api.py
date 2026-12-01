@@ -168,6 +168,7 @@ def create_app(service=None, frontend=None, legacy=False):
                 "draft_id": task["payload"].get("draft_id"),
                 "revision": task["payload"].get("revision"),
                 "run_id": task["payload"].get("run_id"),
+                "voice_id": task["payload"].get("voice_id"),
             },
             "error": public_error(task["error"]) if task["error"] else None,
         }

@@ -16,6 +16,11 @@ from .resources import preflight, sha256
 
 def register_custom_voice_routes(app, service, tasks, cache):
     corpus = VoiceCorpus(service)
+    from .stt import SpeechToText
+    from .stt import status as stt_status
+
+    speech = SpeechToText(corpus)
+    app.state.stt = speech
     app.state.voice_corpus = corpus
 
     def details(key):
@@ -54,11 +59,7 @@ def register_custom_voice_routes(app, service, tasks, cache):
             training_available=False,
             commercial_rights="PENDING",
             max_bulk_files=20,
-            stt={
-                "status": "NOT_INTEGRATED",
-                "automatic_download": False,
-                "reason": "Resource/license/dependency review required; edit transcript manually",
-            },
+            stt=stt_status(service.settings),
             synthesis_languages=read_lock("vieneu-turbo-fp32")["capabilities"]["languages"],
         )
 
@@ -264,3 +265,37 @@ def register_custom_voice_routes(app, service, tasks, cache):
             media_type="text/markdown; charset=utf-8",
             filename="recording-guide.vi.md",
         )
+
+    def transcribe(task, should_stop):
+        def progress(**values):
+            current = tasks.get(task["id"])
+            current.update(values)
+            tasks.save(current)
+
+        return speech.execute(task["payload"], should_stop, progress)
+
+    tasks.handlers["corpus_stt"] = transcribe
+
+    @app.post("/api/v1/custom-voices/{key}/stt", status_code=202)
+    def transcribe_request(key, body: dict):
+        profile = corpus.get(key)
+        corpus.require_rights(profile)
+        return tasks.submit(
+            dict(
+                action="corpus_stt",
+                voice_id=key,
+                clip_ids=body["clip_ids"],
+                language=body.get("language", "vi"),
+            ),
+            body["request_key"],
+        )
+
+    @app.post("/api/v1/custom-voices/{key}/clips/{cid}/stt/apply")
+    def apply_stt(key, cid, body: dict):
+        return speech.apply(key, cid, body["version"])
+
+    @app.get("/api/v1/custom-voices/{key}/datasets/{version}/training-readiness")
+    def training_readiness(key, version):
+        from .training_readiness import inspect
+
+        return inspect(corpus, key, version)

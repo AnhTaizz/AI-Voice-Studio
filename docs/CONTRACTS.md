@@ -246,3 +246,23 @@ Turbo studies preserve baseline/raw/native rate. Existing local portable receipt
 request, model/runtime, actual sampling parameters and audio SHA. Native finalization/Workspace versions
 make the results available to the existing Quality Lab. No default sampling/pitch/speed/emotion change,
 remote dispatch or automatic winner follows from study metrics.
+# Phase 4C — ADR 0040
+
+`corpus_stt` uses the existing durable task executor, 1..32 active clips (<=120 seconds), explicit language
+or auto, a pinned local-only CPU INT8 model and a 2 GiB available-RAM guard under the local model lock.
+No inference-time installation/download, external audio API, CUDA/CPU fallback or automatic retry.
+Per-clip sealed receipts survive interruption. Cache identity binds audio/model/dependencies/loader/options/
+language. Hashes, duration and timestamp bounds validate before candidate adoption. Parent timeout uses
+monotonic elapsed time. Diagnostics retain exceptions without giving the worker application credentials.
+
+New endpoints: POST custom-voices/{voice}/stt (clip_ids/language/request_key), POST clips/{clip}/stt/apply
+(metadata version required), GET datasets/{version}/training-readiness. All use the existing API namespace
+and browser mutation authorization. Approved/concurrently edited/manual transcripts are preserved. ASR
+text/timestamps/probability are suggestions; automatic text cannot become Owner-approved/training-ready.
+Corpus-only profiles have storage consent without cloning; enrollment/production still demand clone rights.
+Exports include transcript origin, timestamp estimates and alignment uncertainty. Snapshots remain immutable.
+
+A forced regenerate appends an audio/job version and preserves a valid existing cache entry. Long-form pilot
+uses the current baseline, native 48 kHz PCM16 and segment-level SRT (not forced alignment). Registering a
+completed export in Quality Lab uses the existing metadata-save reservation and copies no audio; new study
+execution retains its own preflight. No default, winner or production approval follows from technical PASS.

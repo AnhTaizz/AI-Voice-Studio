@@ -183,8 +183,15 @@ class VoiceCorpus:
             raise ValueError("Rights must be an explicit declaration")
         if set(rights) - {"source", "evidence", "speaker", "store", "clone", "commercial", "training"}:
             raise ValueError("Unknown rights field")
-        if rights.get("store") is not True or rights.get("clone") is not True:
-            raise ValueError("Explicit storage and cloning permission are required")
+        corpus_only = body.get("corpus_only", False)
+        if type(corpus_only) is not bool:
+            raise ValueError("corpus_only must be explicit")
+        if rights.get("store") is not True or (not corpus_only and rights.get("clone") is not True):
+            raise ValueError(
+                "Explicit storage and cloning permission are required, or choose corpus-only without cloning"
+            )
+        if corpus_only and rights.get("clone"):
+            raise ValueError("Corpus-only cannot imply cloning permission")
         if any(type(rights.get(k, False)) is not bool for k in ("store", "clone", "commercial", "training")):
             raise ValueError("Rights declarations must be explicit booleans")
         for k in ("source", "evidence", "speaker"):
@@ -198,6 +205,7 @@ class VoiceCorpus:
         profile = dict(
             id=key,
             kind="custom_reference",
+            corpus_only=corpus_only,
             language=language_tag(body.get("language", "vi")),
             compatible_engines=["vieneu-turbo"],
             name=name,
@@ -369,10 +377,10 @@ class VoiceCorpus:
             self.save(profile)
             return row
 
-    def require_rights(self, profile):
+    def require_rights(self, profile, cloning=False):
         if (
             profile.get("archived")
-            or profile["rights"].get("clone") is not True
+            or (cloning and profile["rights"].get("clone") is not True)
             or profile["rights"].get("store") is not True
         ):
             raise ValueError("Voice is archived or lacks cloning/storage consent")
@@ -391,7 +399,7 @@ class VoiceCorpus:
 
     def _clip(self, profile, body, reference=False, supersedes=None):
         key = profile["id"]
-        self.require_rights(profile)
+        self.require_rights(profile, cloning=reference)
         if body.get("speaker_id", profile["rights"]["speaker"]) != profile["rights"]["speaker"]:
             raise ValueError("A clip must retain the declared speaker; use a separate speaker profile")
         source = next((v for v in profile["audio"] if v["id"] == body.get("audio_id")), None)
@@ -540,7 +548,7 @@ class VoiceCorpus:
 
         with exclusive_lock(self.settings.assets / "locks/voices" / (identity(key) + ".lock")):
             profile, row, path = self.reference(key, ref)
-            self.require_rights(profile)
+            self.require_rights(profile, cloning=True)
             if row.get("language", "vi") not in read_lock(CUSTOM_MODEL)["capabilities"]["languages"]:
                 raise ValueError(
                     "Current Turbo adapter language is unsupported; retain this language in corpus for a compatible future engine"
@@ -622,7 +630,7 @@ class VoiceCorpus:
     def approve(self, key, ref, body):
         with exclusive_lock(self.settings.assets / "locks/voices" / (identity(key) + ".lock")):
             profile, row, _ = self.reference(key, ref)
-            self.require_rights(profile)
+            self.require_rights(profile, cloning=True)
             if body.get("listening_approved") is not True:
                 raise ValueError("Explicit Owner listening approval is required")
             job_id = identity(body.get("job_id"))
@@ -673,7 +681,12 @@ class VoiceCorpus:
                 row["quality_status"] = "OWNER_REVIEW_REQUIRED"
             row["language"] = language_tag(body.get("language", row.get("language", "und")))
             row["version"] = row.get("version", 1) + 1
+            prior_text = row["transcript"]
             row["transcript"] = text(body.get("transcript", row["transcript"]), 8000)
+            if "transcript" in body and row["transcript"] != prior_text:
+                row["transcript_origin"] = dict(kind="manual", created=time.time())
+                if row.get("asr"):
+                    row["alignment_status"] = "MANUAL_TEXT_CHANGED_ALIGNMENT_REVIEW_REQUIRED"
             row["style"] = text(body.get("style", row["style"]), 150)
             if requested_status is None and row["quality_status"] == "OWNER_APPROVED" and row.get("review"):
                 row["review"] = {**row["review"], "version": row["version"]}
@@ -847,7 +860,7 @@ def validate_custom_use(service, voice, preview=False):
         return
     corpus = VoiceCorpus(service)
     profile = corpus.get(voice.speaker_identity)
-    corpus.require_rights(profile)
+    corpus.require_rights(profile, cloning=True)
     ref = voice.id.rsplit("-", 1)[-1]
     _, row, _ = corpus.reference(profile["id"], ref)
     if voice.version != row["audio_sha256"]:

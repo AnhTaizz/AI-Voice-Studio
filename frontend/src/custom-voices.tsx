@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { api, uid, type Voice } from "./api";
+import { SpeechPanel } from "./speech-tools";
 import s from "./quality.module.css";
 import {
   BulkAudioImport,
@@ -224,6 +225,54 @@ function ClipEditor({
           Save adjusted clip
         </button>
       </details>
+      <p>
+        Transcript origin: {clip.transcript_origin?.kind || "manual"} /
+        Alignment: {clip.alignment_status || "Owner listening required"}
+      </p>
+      {clip.asr && (
+        <details>
+          <summary>STT candidate and timestamps</summary>
+          <p>
+            {clip.asr.text ||
+              "No speech recognized; manual transcript required"}
+          </p>
+          <p>
+            {clip.asr.language} / probability{" "}
+            {clip.asr.language_probability?.toFixed(3)} /{" "}
+            {clip.asr.metrics?.inference_seconds?.toFixed(2)} s
+          </p>
+          {clip.asr.segments.map((r: any, i: number) => (
+            <p key={i}>
+              {r.start.toFixed(2)}?{r.end.toFixed(2)} s: {r.text}
+            </p>
+          ))}
+          <button
+            disabled={
+              busy ||
+              clip.quality_status === "OWNER_APPROVED" ||
+              !!clip.superseded_by
+            }
+            onClick={async () => {
+              onBusy(true);
+              setError("");
+              try {
+                await api(
+                  `/custom-voices/${voiceId}/clips/${clip.id}/stt/apply`,
+                  "POST",
+                  { version: clip.version || 1 },
+                );
+                await saved();
+              } catch (e) {
+                setError(e instanceof Error ? e.message : String(e));
+              } finally {
+                onBusy(false);
+              }
+            }}
+          >
+            Apply STT candidate for manual review
+          </button>
+        </details>
+      )}
       <label>
         Transcript clip
         <textarea
@@ -332,6 +381,7 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
     [refB, setRefB] = useState(""),
     [refC, setRefC] = useState(""),
     [preset, setPreset] = useState("turbo-ngoc-huyen");
+  const [corpusOnly, setCorpusOnly] = useState(false);
   const [clipLanguage, setClipLanguage] = useState("vi");
   const [corpusFilter, setCorpusFilter] = useState(""),
     [showHistory, setShowHistory] = useState(false);
@@ -538,7 +588,9 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
             />
-            Tôi có quyền lưu trữ audio và clone giọng này
+            {corpusOnly
+              ? "Tôi có quyền lưu và xử lý audio local"
+              : "Tôi có quyền lưu trữ audio và clone giọng này"}
           </label>
           <label>
             <input
@@ -564,6 +616,14 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
             />
             Tôi khai báo có quyền training (Phase 4A không training)
           </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={corpusOnly}
+              onChange={(e) => setCorpusOnly(e.target.checked)}
+            />
+            {"Chỉ quản lý corpus/STT, không cấp quyền clone"}
+          </label>
           <button
             disabled={
               busy ||
@@ -578,12 +638,13 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
               act(async () => {
                 const p: any = await api("/custom-voices", "POST", {
                   name,
+                  corpus_only: corpusOnly,
                   rights: {
                     speaker,
                     source,
                     evidence,
                     store: consent,
-                    clone: consent,
+                    clone: consent && !corpusOnly,
                     commercial,
                     training,
                   },
@@ -694,8 +755,10 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
           {profile.kind === "custom_reference" && (
             <>
               <p>
-                Quyền clone: Owner khai báo · quyền thương mại: PENDING ·
-                fine-tuning: chưa khả dụng (Phase 4D).
+                {profile.rights.clone
+                  ? "Cloning: OWNER_DECLARED"
+                  : "Cloning: NOT_GRANTED (corpus only)"}{" "}
+                / commercial: PENDING / fine-tuning: chưa khả dụng (Phase 4D).
               </p>
               <details>
                 <summary>Provenance và quyền sử dụng</summary>
@@ -709,7 +772,7 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                 không tự tăng âm lượng hay denoise.
               </p>
               <BulkAudioImport
-                key={selected}
+                key={`import:${selected}`}
                 voiceId={selected}
                 disabled={busy || profile.archived}
                 onBusy={setBusy}
@@ -1130,9 +1193,22 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                 </p>
               </section>
               <h3>Corpus</h3>
+              <SpeechPanel
+                key={`speech:${selected}`}
+                profile={profile}
+                config={config?.stt}
+                disabled={busy || profile.archived}
+                onBusy={setBusy}
+                saved={load}
+              />
+              {profile.corpus_only && (
+                <p role="note">
+                  CORPUS ONLY: no cloning or production-voice permission.
+                </p>
+              )}
               <p>
-                Speaker: {profile.rights.speaker}. STT: manual transcript;
-                automatic transcription is not installed.
+                Speaker: {profile.rights.speaker}.{" "}
+                {"Transcript tự động và thủ công đều cần Owner nghe duyệt."}
               </p>
               <label>
                 Filter language/style/review
@@ -1193,7 +1269,7 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                 </p>
               ))}
               <DatasetExport
-                key={selected}
+                key={`datasets:${selected}`}
                 profile={profile}
                 disabled={busy || profile.archived}
                 onBusy={setBusy}
