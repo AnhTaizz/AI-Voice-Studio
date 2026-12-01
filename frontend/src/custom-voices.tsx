@@ -1,6 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { api, uid, type Voice } from "./api";
 import s from "./quality.module.css";
+import {
+  BulkAudioImport,
+  SegmentationPanel,
+  DatasetExport,
+} from "./corpus-tools";
 
 type Props = {
   children: React.ReactNode;
@@ -133,6 +138,24 @@ function ClipEditor({
     [style, setStyle] = useState(clip.style),
     [error, setError] = useState("");
   const [language, setLanguage] = useState(clip.language || "und");
+  const [cutStart, setCutStart] = useState(clip.start),
+    [cutEnd, setCutEnd] = useState(clip.end);
+  const recut = async () => {
+    onBusy(true);
+    setError("");
+    try {
+      await api(`/custom-voices/${voiceId}/clips/${clip.id}/recut`, "POST", {
+        version: clip.version || 1,
+        start: cutStart,
+        end: cutEnd,
+      });
+      await saved();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      onBusy(false);
+    }
+  };
   const approveClip = async () => {
     onBusy(true);
     setError("");
@@ -163,6 +186,44 @@ function ClipEditor({
         aria-label="Corpus clip audio"
         src={`/api/v1/custom-voices/${voiceId}/clips/${clip.id}/audio`}
       />
+      <p>
+        QC: {clip.quality.findings.join(", ") || "No clipping/silence finding"}{" "}
+        · noise: {clip.quality.noise_status || "MANUAL_LISTENING_REQUIRED"} ·{" "}
+        {clip.language} · speaker {clip.speaker_id || voiceId}
+      </p>
+      {clip.superseded_by && (
+        <p>Superseded by {clip.superseded_by}; historical audio retained</p>
+      )}
+      <details>
+        <summary>Adjust boundaries (new immutable clip)</summary>
+        <label>
+          Start
+          <input
+            aria-label="Recut start"
+            disabled={busy || !!clip.superseded_by}
+            type="number"
+            step={0.01}
+            min={0}
+            value={cutStart}
+            onChange={(e) => setCutStart(Number(e.target.value))}
+          />
+        </label>
+        <label>
+          End
+          <input
+            aria-label="Recut end"
+            disabled={busy || !!clip.superseded_by}
+            type="number"
+            step={0.01}
+            min={0}
+            value={cutEnd}
+            onChange={(e) => setCutEnd(Number(e.target.value))}
+          />
+        </label>
+        <button disabled={busy || !!clip.superseded_by} onClick={recut}>
+          Save adjusted clip
+        </button>
+      </details>
       <label>
         Transcript clip
         <textarea
@@ -216,6 +277,26 @@ function ClipEditor({
           "T\u00f4i \u0111\u00e3 nghe v\u00e0 x\u00e1c nh\u1eadn transcript clip"
         }
       </button>
+      <button
+        disabled={busy || !!clip.superseded_by}
+        onClick={async () => {
+          onBusy(true);
+          setError("");
+          try {
+            await api(`/custom-voices/${voiceId}/clips/${clip.id}`, "PATCH", {
+              version: clip.version || 1,
+              quality_status: "OWNER_REJECTED",
+            });
+            await saved();
+          } catch (e) {
+            setError(e instanceof Error ? e.message : String(e));
+          } finally {
+            onBusy(false);
+          }
+        }}
+      >
+        Reject corpus clip
+      </button>
       {error && <p role="alert">{error}</p>}
     </article>
   );
@@ -239,8 +320,7 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
     [single, setSingle] = useState(false),
     [commercial, setCommercial] = useState(false),
     [training, setTraining] = useState(false);
-  const [file, setFile] = useState<File | null>(null),
-    [audioId, setAudioId] = useState(""),
+  const [audioId, setAudioId] = useState(""),
     [start, setStart] = useState(0),
     [end, setEnd] = useState(5),
     [transcript, setTranscript] = useState(""),
@@ -253,6 +333,8 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
     [refC, setRefC] = useState(""),
     [preset, setPreset] = useState("turbo-ngoc-huyen");
   const [clipLanguage, setClipLanguage] = useState("vi");
+  const [corpusFilter, setCorpusFilter] = useState(""),
+    [showHistory, setShowHistory] = useState(false);
   const player = useRef<HTMLAudioElement>(null);
   const selectionEnd = useRef<number | null>(null);
   const load = async () => {
@@ -626,40 +708,20 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                 Raw được giữ nguyên. Bản chuẩn hóa riêng: mono PCM16 48 kHz,
                 không tự tăng âm lượng hay denoise.
               </p>
-              <input
-                aria-label="Upload audio giọng"
-                type="file"
-                accept={config?.formats?.join(",")}
+              <BulkAudioImport
+                key={selected}
+                voiceId={selected}
                 disabled={busy || profile.archived}
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-              />
-              <button
-                disabled={busy || !file || profile.archived}
-                onClick={() =>
-                  act(async () => {
-                    if (!file) return;
-                    const response = await fetch(
-                      `/api/v1/custom-voices/${selected}/audio?filename=${encodeURIComponent(file.name)}`,
-                      {
-                        method: "POST",
-                        headers: {
-                          "X-Studio-Client": "web",
-                          "Content-Type": "application/octet-stream",
-                        },
-                        body: file,
-                      },
-                    );
-                    const value = await response.json();
-                    if (!response.ok) throw Error(value.message);
+                onBusy={setBusy}
+                completed={async (value) => {
+                  if (value) {
                     setAudioId(value.id);
                     setEnd(Math.min(8, value.quality.duration_seconds));
                     setStart(0);
-                    setFile(null);
-                  })
-                }
-              >
-                Import audio
-              </button>
+                  }
+                  await load();
+                }}
+              />
               <label>
                 Chọn audio nguồn
                 <select
@@ -724,6 +786,27 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                       {currentAudio.source_channels} kênh
                     </p>
                   </details>
+                  <p>
+                    Speaker: {currentAudio.speaker_id || profile.rights.speaker}{" "}
+                    · Language:{" "}
+                    {currentAudio.language || profile.language || "und"}
+                  </p>
+                  {currentAudio.quality.noise_status && (
+                    <p>
+                      Noise: {currentAudio.quality.noise_status} · proxy floor{" "}
+                      {currentAudio.quality.noise_floor_proxy_dbfs} dBFS
+                      (heuristic; listen to confirm)
+                    </p>
+                  )}
+                  <SegmentationPanel
+                    key={audioId}
+                    voiceId={selected}
+                    audio={currentAudio}
+                    language={clipLanguage}
+                    disabled={busy || profile.archived}
+                    onBusy={setBusy}
+                    saved={load}
+                  />
                   <div className={s.row}>
                     <label>
                       Bắt đầu (giây)
@@ -944,8 +1027,8 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                         <p>{p.text}</p>
                         {p.metrics && (
                           <p>
-                            {p.metrics.audio_seconds?.toFixed(2)} s ? RTF{" "}
-                            {p.metrics.rtf?.toFixed(3)} ? RAM{" "}
+                            {p.metrics.audio_seconds?.toFixed(2)} s · RTF{" "}
+                            {p.metrics.rtf?.toFixed(3)} · RAM{" "}
                             {(
                               (p.metrics.peak_worker_rss_bytes ||
                                 p.metrics.worker_os_peak_rss_bytes ||
@@ -999,6 +1082,17 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                         "Audio QC pass (s)",
                         profile.statistics.qc_audio_seconds.toFixed(2),
                       ],
+                      [
+                        "Approved unique audio (s)",
+                        profile.statistics.approved_unique_seconds?.toFixed(
+                          2,
+                        ) || "0.00",
+                      ],
+                      [
+                        "Approved clip total (s)",
+                        profile.statistics.approved_clip_seconds?.toFixed(2) ||
+                          "0.00",
+                      ],
                       ["Clips", profile.statistics.clips],
                       [
                         "Transcribed clips",
@@ -1036,16 +1130,44 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                 </p>
               </section>
               <h3>Corpus</h3>
-              {profile.clips.map((c: any) => (
-                <ClipEditor
-                  key={`${c.id}:${c.version || 1}`}
-                  clip={c}
-                  voiceId={selected}
-                  saved={load}
-                  busy={busy}
-                  onBusy={setBusy}
+              <p>
+                Speaker: {profile.rights.speaker}. STT: manual transcript;
+                automatic transcription is not installed.
+              </p>
+              <label>
+                Filter language/style/review
+                <input
+                  aria-label="Corpus filter"
+                  value={corpusFilter}
+                  onChange={(e) => setCorpusFilter(e.target.value)}
                 />
-              ))}
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={showHistory}
+                  onChange={(e) => setShowHistory(e.target.checked)}
+                />
+                Show superseded clips
+              </label>
+              {profile.clips
+                .filter(
+                  (c: any) =>
+                    (showHistory || !c.superseded_by) &&
+                    `${c.language} ${c.style} ${c.quality_status}`
+                      .toLowerCase()
+                      .includes(corpusFilter.toLowerCase()),
+                )
+                .map((c: any) => (
+                  <ClipEditor
+                    key={`${c.id}:${c.version || 1}`}
+                    clip={c}
+                    voiceId={selected}
+                    saved={load}
+                    busy={busy}
+                    onBusy={setBusy}
+                  />
+                ))}
               <button
                 disabled={busy || !profile.clips.length || profile.archived}
                 onClick={() =>
@@ -1070,6 +1192,13 @@ export function CustomVoiceLibrary({ children, voices, changed }: Props) {
                   </a>
                 </p>
               ))}
+              <DatasetExport
+                key={selected}
+                profile={profile}
+                disabled={busy || profile.archived}
+                onBusy={setBusy}
+                saved={load}
+              />
               <h3>So sánh trong Quality Lab</h3>
               <p>
                 A: preset · B/C: hai reference cùng người nói. Mỗi lượt so sánh

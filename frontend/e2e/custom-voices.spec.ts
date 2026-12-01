@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 function tone() {
+  const phase = (Date.now() % 100000) / 10000;
   const rate = 48000,
     n = rate * 4,
     raw = Buffer.alloc(44 + n * 2);
@@ -17,7 +18,7 @@ function tone() {
   raw.write("data", 36);
   raw.writeUInt32LE(n * 2, 40);
   for (let i = 0; i < n; i++)
-    raw.writeInt16LE(Math.round(5000 * Math.sin(i * 0.03)), 44 + i * 2);
+    raw.writeInt16LE(Math.round(5000 * Math.sin(i * 0.03 + phase)), 44 + i * 2);
   return raw;
 }
 test("custom voice real upload, source playback, corpus/reference versions, transcript and archive", async ({

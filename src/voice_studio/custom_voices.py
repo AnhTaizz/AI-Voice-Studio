@@ -292,6 +292,16 @@ class VoiceCorpus:
             suffix = Path(filename).suffix.lower()
             if suffix not in FORMATS or not 0 < source.stat().st_size <= MAX_UPLOAD:
                 raise ValueError("Use WAV/MP3/FLAC/OGG/M4A/AAC, at most 64 MiB")
+            checksum = sha256(source)
+            for other in self.profiles():
+                for existing in other.get("audio", []):
+                    if existing["source_sha256"] == checksum:
+                        if other["id"] != key:
+                            raise ValueError(
+                                "Duplicate audio belongs to another speaker profile; no automatic reassignment"
+                            )
+                        self.audio_path(profile, existing, raw=True)
+                        return dict(**existing, duplicate=True, duplicate_basis="source_sha256")
             preflight(self.settings, MAX_UPLOAD + MAX_SECONDS * 48000 * 2 + 4 * 1024**2)
             if psutil.virtual_memory().available < 256 * 1024**2:
                 raise MemoryError("Insufficient available RAM for audio normalization")
@@ -322,15 +332,32 @@ class VoiceCorpus:
             normalized = raw.with_suffix(".normalized.wav")
             atomic_copy(source, raw)
             quality = normalize(raw, normalized, demux=FORMATS[suffix])
+            from .corpus_manager import signal_summary
+
+            quality.update(signal_summary(normalized))
+            normalized_sha = sha256(normalized)
+            for other in self.profiles():
+                for existing in other.get("audio", []):
+                    if existing["normalized_sha256"] == normalized_sha:
+                        self.audio_path(other, existing)
+                        for duplicate_path in (raw, normalized):
+                            if not duplicate_path.resolve().is_relative_to(self.folder(key)):
+                                raise ValueError("Duplicate cleanup escapes own profile")
+                            duplicate_path.unlink()
+                        if other["id"] != key:
+                            raise ValueError("Duplicate normalized audio belongs to another speaker profile")
+                        return dict(**existing, duplicate=True, duplicate_basis="normalized_sha256")
             if quality["duration_seconds"] > MAX_SECONDS:
                 raise ValueError("Decoded duration exceeds limit")
             row = dict(
                 id=audio_id,
                 original_filename=text(Path(filename).name, 200),
                 raw_path=raw.relative_to(self.settings.assets).as_posix(),
-                source_sha256=sha256(raw),
+                source_sha256=checksum,
+                speaker_id=profile["rights"]["speaker"],
+                language=profile.get("language", "und"),
                 normalized_path=normalized.relative_to(self.settings.assets).as_posix(),
-                normalized_sha256=sha256(normalized),
+                normalized_sha256=normalized_sha,
                 source_sample_rate=int(streams[0]["sample_rate"]),
                 source_channels=streams[0]["channels"],
                 quality=quality,
@@ -360,62 +387,143 @@ class VoiceCorpus:
 
     def clip(self, key, body, reference=False):
         with exclusive_lock(self.settings.assets / "locks/voices" / (identity(key) + ".lock")):
+            return self._clip(self.get(key), body, reference)
+
+    def _clip(self, profile, body, reference=False, supersedes=None):
+        key = profile["id"]
+        self.require_rights(profile)
+        if body.get("speaker_id", profile["rights"]["speaker"]) != profile["rights"]["speaker"]:
+            raise ValueError("A clip must retain the declared speaker; use a separate speaker profile")
+        source = next((v for v in profile["audio"] if v["id"] == body.get("audio_id")), None)
+        if not source:
+            raise ValueError("Select audio from this speaker's corpus")
+        start, end = body.get("start"), body.get("end")
+        if (
+            any(type(v) not in (float, int) or not math.isfinite(v) for v in (start, end))
+            or not 0 <= start < end <= source["quality"]["duration_seconds"]
+        ):
+            raise ValueError("Invalid clip boundaries")
+        if reference and not 3 <= end - start <= 8:
+            raise ValueError("Turbo reference must be 3..8 seconds; no silent truncation")
+        if not reference and end - start > 120:
+            raise ValueError("Corpus clip must be at most 120 seconds")
+        kind = "references" if reference else "clips"
+        key_id = f"r{len(profile[kind]) + 1:04d}" if reference else "c-" + uuid.uuid4().hex
+        folder = self.folder(key) / ("references" if reference else "corpus") / key_id
+        while reference and folder.exists():
+            key_id = f"r{int(key_id[1:]) + 1:04d}"
+            folder = self.folder(key) / "references" / key_id
+        folder.mkdir(parents=True, exist_ok=False)
+        target = folder / "audio.wav"
+        preflight(self.settings, int((end - start) * 48000 * 2) + 65536)
+        quality = normalize(self.audio_path(profile, source), target, start=start, duration=end - start)
+        from .corpus_manager import signal_summary
+
+        quality.update(signal_summary(target))
+        if reference and (quality["findings"] or quality["silence_fraction"] > 0.5):
+            raise ValueError("Reference QC rejected: choose a clean, unclipped speaking segment")
+        row = dict(
+            id=key_id,
+            voice_id=key,
+            speaker_id=profile["rights"]["speaker"],
+            supersedes=supersedes,
+            source_audio_id=source["id"],
+            source_audio_sha256=source["source_sha256"],
+            start=start,
+            end=end,
+            transcript=text(body.get("transcript", ""), 8000),
+            language=language_tag(body.get("language", profile.get("language", "vi"))),
+            compatible_engines=["vieneu-turbo"] if reference else [],
+            style=text(body.get("style", ""), 150),
+            duration=quality["duration_seconds"],
+            sample_rate=48000,
+            quality=quality,
+            quality_status="OWNER_REVIEW_REQUIRED",
+            rights_status=profile["rights"]["status"],
+            dataset_version=None,
+            created=time.time(),
+            path=target.relative_to(self.settings.assets).as_posix(),
+            audio_sha256=sha256(target),
+            model_revision=profile["model_revision"] if reference else None,
+            reference_version=key_id if reference else None,
+        )
+        write_json(folder / "metadata.json", row)
+        profile[kind].append(row)
+        if reference:
+            profile["review_status"] = "ENROLLMENT_REQUIRED"
+        self.save(profile)
+        return row
+
+    def propose_segments(self, key, audio_id, body):
+        from .corpus_manager import proposals
+
+        profile = self.get(key)
+        self.require_rights(profile)
+        row = next((a for a in profile["audio"] if a["id"] == audio_id), None)
+        if not row:
+            raise KeyError("Source audio missing")
+        if psutil.virtual_memory().available < 256 * 1024**2:
+            raise MemoryError("Insufficient available RAM for corpus signals")
+        return proposals(self.audio_path(profile, row), body)
+
+    def create_segments(self, key, body):
+        ranges = body.get("ranges")
+        if not isinstance(ranges, list) or not 1 <= len(ranges) <= 100:
+            raise ValueError("Select 1..100 reviewed segmentation ranges")
+        created, duplicates = [], []
+        with exclusive_lock(self.settings.assets / "locks/voices" / (identity(key) + ".lock")):
             profile = self.get(key)
             self.require_rights(profile)
-            source = next((v for v in profile["audio"] if v["id"] == body.get("audio_id")), None)
-            if not source:
-                raise ValueError("Select audio from this speaker's corpus")
-            start, end = body.get("start"), body.get("end")
-            if (
-                any(type(v) not in (float, int) or not math.isfinite(v) for v in (start, end))
-                or not 0 <= start < end <= source["quality"]["duration_seconds"]
-            ):
-                raise ValueError("Invalid clip boundaries")
-            if reference and not 3 <= end - start <= 8:
-                raise ValueError("Turbo reference must be 3..8 seconds; no silent truncation")
-            if not reference and end - start > 120:
-                raise ValueError("Corpus clip must be at most 120 seconds")
-            kind = "references" if reference else "clips"
-            key_id = f"r{len(profile[kind]) + 1:04d}" if reference else "c-" + uuid.uuid4().hex
-            folder = self.folder(key) / ("references" if reference else "corpus") / key_id
-            while reference and folder.exists():
-                key_id = f"r{int(key_id[1:]) + 1:04d}"
-                folder = self.folder(key) / "references" / key_id
-            folder.mkdir(parents=True, exist_ok=False)
-            target = folder / "audio.wav"
-            preflight(self.settings, int((end - start) * 48000 * 2) + 65536)
-            quality = normalize(self.audio_path(profile, source), target, start=start, duration=end - start)
-            if reference and (quality["findings"] or quality["silence_fraction"] > 0.5):
-                raise ValueError("Reference QC rejected: choose a clean, unclipped speaking segment")
-            row = dict(
-                id=key_id,
-                voice_id=key,
-                source_audio_id=source["id"],
-                source_audio_sha256=source["source_sha256"],
-                start=start,
-                end=end,
-                transcript=text(body.get("transcript", ""), 8000),
-                language=language_tag(body.get("language", profile.get("language", "vi"))),
-                compatible_engines=["vieneu-turbo"] if reference else [],
-                style=text(body.get("style", ""), 150),
-                duration=quality["duration_seconds"],
-                sample_rate=48000,
-                quality=quality,
-                quality_status="OWNER_REVIEW_REQUIRED",
-                rights_status=profile["rights"]["status"],
-                dataset_version=None,
-                created=time.time(),
-                path=target.relative_to(self.settings.assets).as_posix(),
-                audio_sha256=sha256(target),
-                model_revision=profile["model_revision"] if reference else None,
-                reference_version=key_id if reference else None,
+            for bounds in ranges:
+                if not isinstance(bounds, dict) or set(bounds) - {
+                    "start",
+                    "end",
+                    "transcript",
+                    "style",
+                    "language",
+                }:
+                    raise ValueError("Unknown segment fields")
+                duplicate = next(
+                    (
+                        c
+                        for c in profile["clips"]
+                        if not c.get("superseded_by")
+                        and c["source_audio_id"] == body["audio_id"]
+                        and c["start"] == bounds.get("start")
+                        and c["end"] == bounds.get("end")
+                    ),
+                    None,
+                )
+                if duplicate:
+                    duplicates.append(duplicate["id"])
+                else:
+                    created.append(self._clip(profile, dict(bounds, audio_id=body["audio_id"])))
+        return dict(created=created, duplicates=duplicates, automatic_approval=False)
+
+    def recut(self, key, cid, body):
+        with exclusive_lock(self.settings.assets / "locks/voices" / (identity(key) + ".lock")):
+            profile = self.get(key)
+            self.require_rights(profile)
+            old = next((c for c in profile["clips"] if c["id"] == cid), None)
+            if not old or old.get("superseded_by") or old.get("version", 1) != body.get("version"):
+                raise ValueError("Clip changed or was superseded; reload before adjusting boundaries")
+            new = self._clip(
+                profile,
+                dict(
+                    audio_id=old["source_audio_id"],
+                    start=body.get("start"),
+                    end=body.get("end"),
+                    transcript=old["transcript"],
+                    language=old.get("language", "und"),
+                    style=old.get("style", ""),
+                ),
+                supersedes=cid,
             )
-            write_json(folder / "metadata.json", row)
-            profile[kind].append(row)
-            if reference:
-                profile["review_status"] = "ENROLLMENT_REQUIRED"
+            old["superseded_by"] = new["id"]
+            old["version"] = old.get("version", 1) + 1
+            write_json(self.folder(key) / "corpus" / cid / f"metadata.v{old['version']:06d}.json", old)
             self.save(profile)
-            return row
+            return new
 
     def reference(self, key, ref):
         profile = self.get(key)
@@ -567,6 +675,8 @@ class VoiceCorpus:
             row["version"] = row.get("version", 1) + 1
             row["transcript"] = text(body.get("transcript", row["transcript"]), 8000)
             row["style"] = text(body.get("style", row["style"]), 150)
+            if requested_status is None and row["quality_status"] == "OWNER_APPROVED" and row.get("review"):
+                row["review"] = {**row["review"], "version": row["version"]}
             if requested_status is not None:
                 if requested_status == "OWNER_APPROVED" and not row["transcript"]:
                     raise ValueError("Confirm the manual transcript before approving a corpus clip")
@@ -589,10 +699,12 @@ class VoiceCorpus:
 
     def statistics(self, profile):
         audio = profile.get("audio", [])
-        clips = profile.get("clips", [])
+        from .corpus_manager import approved_duration, reviewed
+
+        clips = [c for c in profile.get("clips", []) if not c.get("superseded_by")]
         refs = profile.get("references", [])
         transcribed = sum(bool(c.get("transcript", "").strip()) for c in clips)
-        approved = sum(c.get("quality_status") == "OWNER_APPROVED" for c in clips)
+        approved = sum(reviewed(c) for c in clips)
 
         def qc_ok(q):
             return not q.get("findings") and q.get("silence_fraction", 0) <= 0.5
@@ -624,6 +736,9 @@ class VoiceCorpus:
             audio_seconds=sum(a["quality"]["duration_seconds"] for a in audio),
             qc_audio_seconds=sum(a["quality"]["duration_seconds"] for a in audio if qc_ok(a["quality"])),
             clips=len(clips),
+            historical_clips=len(profile.get("clips", [])) - len(clips),
+            approved_clip_seconds=sum(c["duration"] for c in clips if reviewed(c)),
+            approved_unique_seconds=approved_duration(clips),
             transcribed_clips=transcribed,
             approved_clips=approved,
             references=len(refs),
@@ -666,13 +781,31 @@ class VoiceCorpus:
                 raise ValueError("Dataset clip checksum/identity changed")
         return path
 
-    def freeze(self, key):
+    def freeze(self, key, reviewed_only=False, clip_ids=None):
         with exclusive_lock(self.settings.assets / "locks/voices" / (identity(key) + ".lock")):
             profile = self.get(key)
             self.require_rights(profile)
-            if not profile["clips"] or any(not c["transcript"] for c in profile["clips"]):
+            from .corpus_manager import reviewed
+
+            clips = [
+                c
+                for c in profile["clips"]
+                if not c.get("superseded_by") and (not reviewed_only or reviewed(c))
+            ]
+            if clip_ids is not None:
+                if (
+                    not isinstance(clip_ids, list)
+                    or not 1 <= len(clip_ids) <= 1000
+                    or any(not isinstance(v, str) for v in clip_ids)
+                    or len(set(clip_ids)) != len(clip_ids)
+                ):
+                    raise ValueError("Select 1..1000 distinct clip IDs for a snapshot")
+                clips = [c for c in clips if c["id"] in clip_ids]
+                if {c["id"] for c in clips} != set(clip_ids):
+                    raise ValueError("Selected clips must be active and meet this snapshot review policy")
+            if not clips or any(not c["transcript"] for c in clips):
                 raise ValueError("Every corpus clip needs a manual transcript")
-            for row in profile["clips"]:
+            for row in clips:
                 if (
                     row["voice_id"] != key
                     or sha256(self.settings.assets / row["path"]) != row["audio_sha256"]
@@ -682,11 +815,16 @@ class VoiceCorpus:
                 version=1,
                 voice_id=key,
                 base_model_revision=profile["model_revision"],
-                clips=copy.deepcopy(profile["clips"]),
+                clips=copy.deepcopy(clips),
                 rights=profile["rights"],
                 purpose="corpus_inventory",
                 training_authorized=False,
             )
+            if reviewed_only:
+                snapshot.update(
+                    version=2, engine_independent=True, purpose="reviewed_corpus", reviewed_only=True
+                )
+                snapshot.pop("base_model_revision", None)
             version = digest(snapshot)
             for row in snapshot["clips"]:
                 row["dataset_version"] = version

@@ -1,3 +1,29 @@
+# Phase 4B — Corpus Manager and Turbo studies (2026-12-01)
+
+Branch `feature/vieneu-custom-voice`, inherited `92da07e`; main remains `0a6cf2c`. No push/merge.
+Corpus UI extends the existing library: multi-file/deduplicated import, editable silence suggestions,
+versioned recuts, manual transcript/style/language/speaker review, approved unique duration, immutable
+reviewed snapshots and verified portable JSON/JSONL/WAV ZIP export. Generic corpus stays engine-independent.
+STT NOT_INTEGRATED after source/license/resource survey; manual editing works. Future training/LoRA/
+checkpoint contract prepared; training NOT_RUN. Consented custom human voice remains BLOCKED_INPUT,
+with unchanged 3 GiB enrollment / 2 GiB Turbo RAM guards; GPU custom enrollment research only.
+
+Actual local Turbo Ngoc Huyen: **4 new sampling WAVs**, one model load (5.247 s), worker wall 35.450 s,
+RTF 1.642, peak RAM 1373237248 B, GPU false. Separate **2 pause A/B exports** reuse the same retained raw
+PCM (86.91 vs 86.22 s). All six are available in Quality Lab; no default change or winner selected.
+Validation: 213 offline PASS/5 opt-in skips; 8 browser PASS; live read-only playback/SHA checks PASS;
+Ruff/changed-file Prettier/TypeScript/build PASS. Final preservation: 1606/1606 old WAVs unchanged,
+34 new paths (1640 total), zero old database rows changed/deleted; .env/staging match; SQLite integrity ok.
+
+- [Voice Library / Corpus Manager](http://127.0.0.1:60815/voices)
+- [Pause A/B](http://127.0.0.1:60815/quality?run=20b2b655a23ad6db579abf236935fcb1)
+- [New sampling audio](http://127.0.0.1:60815/quality?run=3223e9a2c668a6e839ff8d73dc9573fb)
+- [Phase 4B report](CORPUS_PHASE4B_REPORT.vi.md), [ADR 0039](CORPUS_PHASE4B_DESIGN.md),
+  [recording guide](CUSTOM_VOICE_RECORDING_GUIDE.vi.md), [training contract](TRAINING_READINESS_CONTRACT.md).
+
+Qwen ARCHIVED/NOT_SELECTED, VoxCPM2 DEFERRED. Earlier sections below are historical.
+
+---
 # Phase 4A.1 — Custom Voice Enrollment (2026-12-01)
 
 Branch `feature/vieneu-custom-voice`, inherited `21a1f83`; canonical main remains `0a6cf2c`, no push/merge.

@@ -229,3 +229,20 @@ Clip review is explicit, audio/transcript/version-bound and resets when transcri
 Corpus language/engine metadata is independent from current adapter languages; no implicit fallback.
 Readiness statistics do not grant training or commercial rights. Unclaimed remote pending slots with
 zero attempts remain pending on local startup and never imply execution authorization.
+# Phase 4B — ADR 0039
+
+Corpus import is bounded and source/normalized SHA-deduplicated; cross-speaker duplicates fail rather
+than reassign identity. Signal segmentation only proposes editable ranges; noise proxies and QC never
+auto-transcribe/approve. Recut appends a new immutable WAV/clip and versioned supersedes relation.
+Reviewed-only snapshot v2 is engine-independent; legacy snapshots remain readable and verifiable.
+Optional clip_ids selects an active reviewed subset without changing other clip reviews.
+
+Portable export is explicit, max 256 MiB/1000 clips, ZIP+manifest+JSONL+checksum-named WAVs. Source/clip
+hashes and review/version must validate. Original recordings/exact duplicate PCM share a split; duplicate
+labels must agree. Insufficient groups leave test/validation empty. Dataset export never grants training
+rights, model compatibility, full-state resume or production voice approval. See TRAINING_READINESS_CONTRACT.md.
+
+Turbo studies preserve baseline/raw/native rate. Existing local portable receipts bind each authored
+request, model/runtime, actual sampling parameters and audio SHA. Native finalization/Workspace versions
+make the results available to the existing Quality Lab. No default sampling/pitch/speed/emotion change,
+remote dispatch or automatic winner follows from study metrics.

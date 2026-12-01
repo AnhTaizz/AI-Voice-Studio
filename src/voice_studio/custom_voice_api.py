@@ -21,6 +21,11 @@ def register_custom_voice_routes(app, service, tasks, cache):
     def details(key):
         value = corpus.get(key)
         value["statistics"] = corpus.statistics(value)
+        value["dataset_exports"] = {}
+        for version in value.get("datasets", []):
+            path = corpus.folder(key) / "datasets" / version[:24] / "portable/receipt.json"
+            if path.is_file():
+                value["dataset_exports"][version] = json.loads(path.read_text(encoding="utf-8"))
         value["previews"] = []
         for path in sorted((corpus.folder(key) / "evaluations").glob("*.json")):
             row = json.loads(path.read_text(encoding="utf-8"))
@@ -48,6 +53,12 @@ def register_custom_voice_routes(app, service, tasks, cache):
             automatic_download=False,
             training_available=False,
             commercial_rights="PENDING",
+            max_bulk_files=20,
+            stt={
+                "status": "NOT_INTEGRATED",
+                "automatic_download": False,
+                "reason": "Resource/license/dependency review required; edit transcript manually",
+            },
             synthesis_languages=read_lock("vieneu-turbo-fp32")["capabilities"]["languages"],
         )
 
@@ -196,8 +207,12 @@ def register_custom_voice_routes(app, service, tasks, cache):
         return FileResponse(result["audio"], media_type="audio/wav")
 
     @app.post("/api/v1/custom-voices/{key}/datasets", status_code=201)
-    def freeze(key):
-        return corpus.freeze(key)
+    def freeze(key, body: dict = {}):
+        if type(body.get("reviewed_only", False)) is not bool:
+            raise ValueError("reviewed_only must be a boolean")
+        return corpus.freeze(
+            key, reviewed_only=body.get("reviewed_only", False), clip_ids=body.get("clip_ids")
+        )
 
     @app.get("/api/v1/custom-voices/{key}/datasets/{version}")
     def dataset(key, version):
@@ -205,4 +220,47 @@ def register_custom_voice_routes(app, service, tasks, cache):
             corpus.dataset_path(key, version),
             media_type="application/json",
             filename="corpus-" + version[:12] + ".json",
+        )
+
+    @app.post("/api/v1/custom-voices/{key}/audio/{aid}/segments/propose")
+    def propose(key, aid, body: dict):
+        return corpus.propose_segments(key, aid, body)
+
+    @app.post("/api/v1/custom-voices/{key}/segments", status_code=201)
+    def create_segments(key, body: dict):
+        return corpus.create_segments(key, body)
+
+    @app.post("/api/v1/custom-voices/{key}/clips/{cid}/recut", status_code=201)
+    def recut(key, cid, body: dict):
+        return corpus.recut(key, cid, body)
+
+    @app.post("/api/v1/custom-voices/{key}/datasets/{version}/export", status_code=201)
+    def export(key, version):
+        from .corpus_manager import export_dataset
+
+        result = export_dataset(corpus, key, version)
+        base = f"/api/v1/custom-voices/{key}/datasets/{version}/export"
+        return dict(**result, manifest_url=base + "/manifest", package_url=base + "/zip")
+
+    @app.get("/api/v1/custom-voices/{key}/datasets/{version}/export/{kind}")
+    def export_file(key, version, kind):
+        from .corpus_manager import verify_export
+
+        if kind not in ("manifest", "zip"):
+            raise ValueError("Unknown dataset export artifact")
+        verify_export(corpus, key, version)
+        folder = corpus.dataset_path(key, version).parent / "portable"
+        path = folder / ("manifest.json" if kind == "manifest" else "dataset.zip")
+        return FileResponse(
+            path,
+            media_type="application/json" if kind == "manifest" else "application/zip",
+            filename="corpus-" + version[:12] + path.suffix,
+        )
+
+    @app.get("/api/v1/custom-voices/guide/recording")
+    def recording_guide():
+        return FileResponse(
+            Path(__file__).parents[2] / "docs/CUSTOM_VOICE_RECORDING_GUIDE.vi.md",
+            media_type="text/markdown; charset=utf-8",
+            filename="recording-guide.vi.md",
         )

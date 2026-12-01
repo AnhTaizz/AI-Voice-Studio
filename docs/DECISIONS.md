@@ -107,3 +107,6 @@ versions and keep training deferred. See [ADR 0037](CUSTOM_VOICE_PHASE4A_DESIGN.
 
 
 ADR 0038 (2026-12-01): versioned CPU enrollment, explicit default/production approval, one-load preview batches and engine-independent corpus readiness. Guard/rights boundaries remain; see [ADR 0038](CUSTOM_VOICE_ENROLLMENT.md) and [report](CUSTOM_VOICE_PHASE4A1_REPORT.md).
+
+
+ADR 0039 (2026-12-01): extend the existing corpus/library with bounded dedup import, editable silence segments, immutable recuts, reviewed portable datasets and controlled local Turbo studies. Keep manual transcripts, Owner-only promotion, resource/safe-loader guards, STT/remote/training boundaries. See [design](CORPUS_PHASE4B_DESIGN.md) and [report](CORPUS_PHASE4B_REPORT.vi.md).
