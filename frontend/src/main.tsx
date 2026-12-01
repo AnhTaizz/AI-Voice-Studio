@@ -1963,7 +1963,7 @@ function VoicesPage() {
       <header className={css.pageHeader}>
         <div>
           <span className={css.eyebrow}>TÌM GIỌNG CHO CÂU CHUYỆN</span>
-          <h2>Thư viện giọng</h2>
+          <h2>Built-in Voices</h2>
           <p>
             {app.voices.length} preset hiện có. Nghe mẫu và tìm giọng phù hợp
             với bạn.

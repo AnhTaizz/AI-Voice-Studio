@@ -208,3 +208,17 @@ Nano deterministic cache refresh wrote identical bytes with a new mtime; its ori
 after verifying the original size/SHA, without modifying audio bytes. Its new output/job is retained.
 A Nano engine-validation receipt may be refreshed by the successful real smoke; original registry backup
 and original job/audio remain. No Owner dictionary/rating/listening feedback is rewritten.
+
+
+Preservation audit detail: inherited startup reconciliation marked 36 **unexecuted remote pending**
+job slots interrupted. Their only changed fields were status/error, with zero attempts, no claim or
+result. A guarded transaction restored only those two fields from the pre-task backup after verifying
+all other columns and expected transition. No remote dispatch/reservation or attempt was created.
+The final audit has zero changes to old jobs/Owner data. The successful Nano smoke adds one local job/
+attempt and refreshes one engine-validation receipt; all old audio, feedback, dictionary and rating
+records remain. This is a local preservation correction, not a change to generic recovery/provider policy.
+
+Final asset audit: **1,602 pre-task WAV paths unchanged** (size/mtime/SHA); 1,604 paths after the single
+Nano smoke, with two new output/attempt copies of one sample. SQLite integrity is `ok`; `.env` and
+staging WIP match the baseline. All 11 research/preserved-WIP refs are retained. Publication scan checks
+29 changed/new source/docs/test files: no credentials, large artifacts, model weights or audio committed.
