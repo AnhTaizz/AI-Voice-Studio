@@ -1,4 +1,12 @@
-# Storage inventory và budget đề xuất — chưa thay cap
+# Storage inventory và budget — Phase 4 grant đã được duyệt
+
+> Release update 2026-12-02: Owner đã duyệt và đã kích hoạt thêm đúng **4 GiB** working budget.
+> Hai ledger lịch sử giữ nguyên SHA; active ceiling = prior minimum ceiling + 4 GiB = **11.320.918.157 B**.
+> Working headroom sau activation khoảng **4,06 GiB**; đĩa trống khoảng **17,72 GiB**, reserve luôn >=10 GiB.
+> Overall configured cap 25 GiB giữ nguyên; ceiling 12 GiB bên dưới chỉ là đề xuất trước đó, chưa áp dụng.
+> V2 reservation 102.102.436 B đã preflight PASS nhưng chưa export/chọn candidate/pause.
+> Xem [ADR 0043](PHASE4_STORAGE_GRANT.md). Nội dung inventory/proposal bên dưới là snapshot trước activation.
+
 
 Ngày kiểm kê: 2026-12-02. Không xóa, di chuyển hoặc deduplicate audio/model/cache/corpus.
 Không sửa `.env`, ledgers hay resource guards. Các số dưới là snapshot, phải preflight lại trước mỗi export.

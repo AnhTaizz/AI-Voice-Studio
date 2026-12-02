@@ -123,3 +123,5 @@ ADR 0042 (2026-12-02): complete retained Turbo repair pieces, one-factor same-te
 explicit Owner-gated native segment selection/rollback and timestamp/SRT re-export through the existing
 Lab/tasks/Workspace. No automatic winner, default pause change or V2. See
 [design](SPEECH_REPAIR_PHASE4C2_DESIGN.md) and [execution report](SPEECH_REPAIR_PHASE4C2_REPORT.vi.md).
+
+ADR 0043 (2026-12-02): Owner-approved additional 4 GiB Phase 4 working budget, hash-bound historical ledgers, finite ceiling and >=10 GiB disk reserve. No automatic activation/renewal or cleanup. See [storage grant](PHASE4_STORAGE_GRANT.md).

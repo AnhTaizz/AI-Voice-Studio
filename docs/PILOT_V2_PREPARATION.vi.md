@@ -1,7 +1,7 @@
 # Pilot V2 — Chuẩn bị, chưa export
 
 Ngày 2026-12-02. Không có lựa chọn Owner trong snapshot của cả 6 nhóm candidate/pause.
-**WAITING_OWNER_SELECTION + BLOCKED_STORAGE**. Không tạo V2, không sinh thêm TTS.
+**WAITING_OWNER_SELECTION**. Release update: thêm 4 GiB working budget đã được duyệt/kích hoạt; baseline V2 reservation preflight PASS. Không tạo V2, không sinh thêm TTS.
 
 ## Bản gốc và audio để nghe
 
@@ -52,7 +52,7 @@ Tổng WAV nguồn 33.415.820 B; cả 25 current SHA đều hợp lệ.
 | Giữ legacy fixed 0,35 s | 356,47 s | 67.636.984 B (64,50 MiB) | 102.102.436 B (97,37 MiB) |
 | Adaptive semantic v2, nếu được duyệt | 353,91 s | 67.391.224 B (64,27 MiB) | 101.856.676 B (97,14 MiB) |
 
-Cap còn khoảng 63.914.401 B (60,95 MiB): cả hai phương án đều bị chặn, kể cả chưa chọn candidate mới.
+Snapshot trước release: cap còn 63.914.401 B (60,95 MiB), khi đó cả hai phương án bị chặn. Phase 4 grant mới thêm 4 GiB, giữ nguyên phần dư này; storage blocker cho baseline V2 đã được giải quyết.
 Thiếu tối thiểu khoảng 36,42 MiB cho reservation legacy; ZIP riêng có thể thêm gần 64,5 MiB trước nén.
 Candidate thay duration/edge silence, nên đây là dự toán baseline, không phải manifest V2 đã được duyệt.
 Tính lại sau khi Owner chọn; không tạo audio dài mới để đoán chất lượng.

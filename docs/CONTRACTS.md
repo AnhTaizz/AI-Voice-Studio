@@ -297,3 +297,6 @@ version and unrelated segment is preserved, review resets to NEEDS_REVIEW, expor
 version parameters persist in export manifests. Later explicit export recomputes timestamps/SRT; previous
 exports remain immutable. select-version restores an existing compatible version with explicit action.
 No API call or agent automatically chooses a winner or prepares the live long-form pilot V2.
+# Phase 4 integration release — ADR 0043
+
+Optional local phase4-budget.json schema 1 binds both historical ledger SHA-256 and their prior minimum ceiling; additional allowance <=4 GiB. Overall configured cap and actual free-space guard remain, with >=10 GiB reserve. Missing grant retains legacy guards; malformed or changed history/grant fails closed. No automatic activation, renewal or history reset. Preflight returns active_budget_phase/phase4_ceiling_bytes/phase4_remaining_bytes plus historical counters. No generation, Pilot V2, default or external API authorization follows from storage approval.

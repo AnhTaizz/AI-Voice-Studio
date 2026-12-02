@@ -1,3 +1,16 @@
+# Phase 4 integration release (2026-12-02)
+
+Owner authorizes integration branch push/PR and additional 4 GiB working storage; merge remains forbidden.
+Canonical main `0a6cf2c`, source inherited `5bff386`; feature checkpoint `3a7a586` preserved. ADR 0043 adds
+an optional explicit hash-bound Phase 4 grant, retaining historical ledgers and old unused headroom.
+Active ceiling 11,320,918,157 B; ~4.06 GiB working headroom; >=10 GiB actual disk reserve and overall cap
+remain. Baseline V2 reservation PASS; no V2, candidate/pause choice, sampling/default change or model run.
+
+Release verification: 236 regression PASS / 5 opt-in skips, 9 isolated browser PASS; lint/type/build PASS. All 1,780 WAV/.env/staging and SQLite rows preserved. See [release report](PHASE4_INTEGRATION_RELEASE.vi.md), [storage grant](PHASE4_STORAGE_GRANT.md) and
+[updated practical user guide](USER_GUIDE.md). Qwen ARCHIVED/NOT_SELECTED; VoxCPM2 DEFERRED. Custom-human
+voice quality/rights and naturalness acceptance remain pending. Earlier entries below are historical.
+
+---
 # Phase 4 stable consolidation / Pilot V2 preparation (2026-12-02)
 
 Local integration branch `integration/voice-phase4-stable-20261202` starts at source `3a7a586`.

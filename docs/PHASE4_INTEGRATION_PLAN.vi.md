@@ -1,10 +1,10 @@
-# Kế hoạch tích hợp Phase 4A–4C.2 — CHỜ OWNER DUYỆT
+# Kế hoạch tích hợp Phase 4A–4C.2 — RELEASE PR, CHƯA MERGE
 
 Ngày kiểm tra: 2026-12-02 (Asia/Bangkok). Nhánh local: `integration/voice-phase4-stable-20261202`.
 Base main: `0a6cf2ca2cc5320a77efb1d275ca70dd02eda36b`.
 Source head được kiểm thử: `3a7a586df9178563fea22e5833cf319692534508`.
-Commit tài liệu consolidation nằm sau source head; không thay implementation/default.
-Chưa push, chưa tạo PR, chưa merge. Main và nhánh feature giữ nguyên.
+Checkpoint consolidation `5bff386` chỉ thêm tài liệu. Release tiếp theo thêm guard grant ADR 0043 và guide; không đổi implementation/default TTS. Kết quả release mới trong PHASE4_INTEGRATION_RELEASE.vi.md.
+Owner đã cho phép push và mở PR trong Phase 4 Integration Release; chưa cho phép merge. Main và nhánh feature giữ nguyên. Release thêm ADR 0043 cho budget và cập nhật hướng dẫn, không đổi TTS defaults.
 
 ## Phạm vi và ancestry
 
@@ -66,7 +66,7 @@ Base `main`; compare `integration/voice-phase4-stable-20261202`. Nội dung PR:
 > Validation: 221 offline passed, 5 opt-in skipped; 9 isolated browser passed; lint/type/build passed.
 > No research model integration, model/audio/database artifacts, remote execution or training.
 
-1. Owner duyệt phạm vi/code integration trước khi push hoặc tạo PR. Chưa có sự duyệt đó trong nhiệm vụ này.
+1. Owner đã duyệt push integration branch và tạo PR, chưa merge. Rà soát cuối đúng base/head và checks trước publish.
 2. Khi được phép: kiểm full base/head mới, diff gồm tài liệu consolidation, secrets/ignore và CI/review.
    Không dùng SHA rút gọn làm điều kiện duy nhất. Nếu source thay đổi, chạy lại checks bị ảnh hưởng.
 3. Trước deploy: backup SQLite bằng backup API + integrity check; hash inventory audio/reviews/dictionary/.env;
@@ -78,8 +78,8 @@ Base `main`; compare `integration/voice-phase4-stable-20261202`. Nội dung PR:
 
 ## Readiness
 
-**INTEGRATION_REVIEW_READY, NOT_PUBLISHED** cho source/workflow trong phạm vi đã kiểm thử.
+**RELEASE_PR_PREPARED** cho source/workflow trong phạm vi đã kiểm thử. PR là bước chờ Owner review; không tự merge.
 Owner acceptance, custom-human enrollment, commercial rights và sustained 60-minute production chưa đạt.
-Storage chặn native regeneration/export lớn; đây là blocker vận hành, không được bypass để nghiệm thu.
+Grant thêm 4 GiB đã được kích hoạt; historical ledgers giữ nguyên, >=10 GiB disk reserve và finite ceiling vẫn áp dụng. V2 còn chờ lựa chọn Owner. Kết quả release mới tại PHASE4_INTEGRATION_RELEASE.vi.md.
 Xem [báo cáo consolidation](PHASE4_STABLE_CONSOLIDATION.vi.md), [storage](PHASE4_STORAGE_BUDGET.vi.md)
 và [quy trình Pilot V2](PILOT_V2_PREPARATION.vi.md).

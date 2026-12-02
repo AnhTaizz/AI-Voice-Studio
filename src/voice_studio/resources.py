@@ -62,37 +62,85 @@ def stop_process_tree(identity):
     psutil.wait_procs([process, *children], timeout=5)
 
 
+def _phase4_budget(settings, history):
+    """Read an explicitly activated Owner grant; never create or renew it on startup."""
+    path = settings.assets / "state/phase4-budget.json"
+    if not path.exists():
+        return None
+    grant = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(grant, dict):
+        raise ValueError("Invalid Owner Phase 4 storage authorization")
+    expected_history = {name: row["sha256"] for name, row in history.items()}
+    if set(expected_history) != {"phase2-budget.json", "phase3-budget.json"}:
+        raise ValueError("Phase 4 requires both preserved historical ledgers")
+    previous_ceiling = min(row["ceiling"] for row in history.values())
+    if (
+        type(grant.get("schema_version")) is not int
+        or grant["schema_version"] != 1
+        or grant.get("phase") != "4"
+        or grant.get("authorization_id") != "owner-phase4-integration-release-20261202"
+        or grant.get("historical_ledgers") != expected_history
+        or type(grant.get("previous_ceiling_bytes")) is not int
+        or grant["previous_ceiling_bytes"] != previous_ceiling
+        or type(grant.get("activation_assets_bytes")) is not int
+        or not 0 <= grant["activation_assets_bytes"] <= previous_ceiling
+        or type(grant.get("additional_limit_bytes")) is not int
+        or not 0 < grant["additional_limit_bytes"] <= 4 * 1024**3
+        or type(grant.get("minimum_free_bytes")) is not int
+        or grant["minimum_free_bytes"] < 10 * 1024**3
+    ):
+        raise ValueError("Invalid or changed Owner Phase 4 storage authorization")
+    return grant
+
+
 def preflight(settings: Settings, expected_bytes: int):
-    if expected_bytes < 0:
+    if type(expected_bytes) is not int or expected_bytes < 0:
         raise ValueError("Unknown download size; review metadata first")
     settings.prepare()
     used = directory_bytes(settings.assets)
     free = shutil.disk_usage(settings.assets).free
     if used + expected_bytes > settings.storage_budget:
         raise OSError("25 GiB configured resource budget would be exceeded")
-    if free - expected_bytes < settings.min_free:
-        raise OSError("Configured disk free-space reserve would be violated")
     result = {"assets_logical_bytes": used, "free_bytes": free, "planned_bytes": expected_bytes}
-    ledger = settings.assets / "state/phase2-budget.json"
-    if ledger.exists():
-        budget = json.loads(ledger.read_text(encoding="utf-8"))
+    history = {}
+    for phase, cap in ((2, 5), (3, 3)):
+        ledger = settings.assets / f"state/phase{phase}-budget.json"
+        if not ledger.exists():
+            continue
+        encoded = ledger.read_bytes()
+        budget = json.loads(encoded)
         limit = budget["additional_limit_bytes"]
-        if not 0 < limit <= 5 * 1024**3:
-            raise ValueError("Invalid Phase 2 resource cap")
-        growth = used - budget["baseline_assets_bytes"]
-        if growth + expected_bytes > limit:
-            raise OSError("Phase 2 additional resource limit (5 GiB) would be exceeded")
-        result.update(phase2_growth_bytes=growth, phase2_limit_bytes=limit)
-    phase3 = settings.assets / "state/phase3-budget.json"
-    if phase3.exists():
-        budget = json.loads(phase3.read_text(encoding="utf-8"))
-        limit = budget["additional_limit_bytes"]
-        if not 0 < limit <= 3 * 1024**3:
-            raise ValueError("Invalid Phase 3 resource cap")
-        growth = used - budget["baseline_assets_bytes"]
-        if growth + expected_bytes > limit:
-            raise OSError("Phase 3 additional resource limit (3 GiB) would be exceeded")
-        result.update(phase3_growth_bytes=growth, phase3_limit_bytes=limit)
+        baseline = budget["baseline_assets_bytes"]
+        if (
+            type(limit) is not int
+            or not 0 < limit <= cap * 1024**3
+            or type(baseline) is not int
+            or baseline < 0
+        ):
+            raise ValueError(f"Invalid Phase {phase} resource cap")
+        history[ledger.name] = dict(sha256=hashlib.sha256(encoded).hexdigest(), ceiling=baseline + limit)
+        result.update({f"phase{phase}_growth_bytes": used - baseline, f"phase{phase}_limit_bytes": limit})
+    grant = _phase4_budget(settings, history)
+    reserve = max(settings.min_free, grant["minimum_free_bytes"]) if grant else settings.min_free
+    if free - expected_bytes < reserve:
+        raise OSError("Configured disk free-space reserve would be violated")
+    if grant:
+        ceiling = grant["previous_ceiling_bytes"] + grant["additional_limit_bytes"]
+        if used + expected_bytes > ceiling:
+            raise OSError("Phase 4 approved additional resource limit (4 GiB) would be exceeded")
+        result.update(
+            active_budget_phase="4",
+            phase4_ceiling_bytes=ceiling,
+            phase4_additional_limit_bytes=grant["additional_limit_bytes"],
+            phase4_remaining_bytes=ceiling - used,
+            historical_ledgers_superseded=True,
+            minimum_free_bytes=reserve,
+        )
+    else:
+        for name, row in history.items():
+            if used + expected_bytes > row["ceiling"]:
+                phase = int(name[5])
+                raise OSError(f"Phase {phase} additional resource limit would be exceeded")
     return result
 
 

@@ -1,133 +1,122 @@
 # Hướng dẫn sử dụng AI Voice Studio
 
-Dự án nằm trong workspace AI-Content-Studio. Mở `AI-Content-Studio.code-workspace` ở thư mục cha
-để editor chọn đúng repo/interpreter của Voice Studio. Chỉ commit/push bên trong `AI-Voice-Studio`.
-Các dự án Storytelling/Image/Video là phạm vi độc lập. Xem [bố cục thư mục](REPOSITORY_LAYOUT.md).
+Bản Phase 4 local hiện tại: **http://127.0.0.1:60815/create**.
+[Thư viện giọng](http://127.0.0.1:60815/voices) · [Dự án](http://127.0.0.1:60815/projects) ·
+[Quality Lab](http://127.0.0.1:60815/quality) · [Lịch sử](http://127.0.0.1:60815/history).
+Các URL cần ứng dụng đang chạy trên máy của bạn. Đây là bản integration để review; main chưa merge.
 
-## Mở ứng dụng
+## 1. Nhập kịch bản và chọn giọng
 
-Bản giao diện mới đang chạy tại **http://127.0.0.1:7864/create**. Trang cũ tại 7860/7863
-được giữ nguyên để bạn lấy lại phần đang soạn. Đóng trang cũ sau khi đã lưu nội dung cần giữ.
+1. Vào **Tạo giọng**, dán văn bản hoặc **Nhập tệp** `.txt`/`.md` UTF-8. Kiểm tra ký hiệu Markdown
+   không muốn đọc; chúng được nhập nguyên văn. Đặt tên bản thu nếu muốn.
+2. Mở **Giọng & cách đọc**, chọn đúng engine và giọng. Giọng Ngọc Huyền Turbo là baseline kể chuyện hiện tại.
+   Cùng tên ở engine khác nhau không có nghĩa là cùng voice identity. Nghe mẫu trong Thư viện trước.
+3. Giữ sampling/pause hiện hành nếu chưa nghe duyệt một cấu hình khác. Turbo không có điều khiển cảm xúc,
+   pitch/speed trực tiếp đã được xác minh. Temperature 0,70 chỉ là trial, không phải mặc định mới.
+4. Dùng **Từ điển** hoặc **Thử cách đọc tên** nếu cần, xem diff trước khi áp dụng. Kịch bản gốc và spoken text
+   được giữ riêng. Không viết sai chính tả “hơn” để che lỗi phát âm.
+5. Bấm **Tạo giọng đọc**. Ứng dụng chia đoạn, tạo audio và ghép bản thu. Nội dung nháp tự lưu; đợi trạng thái
+   lưu xong trước khi đóng trang. Khi hai tab xung đột, giữ thành bản nháp mới để bảo toàn cả hai.
 
-Lần khởi động tiếp theo:
+## 2. Nghe và duyệt từng đoạn
+
+Mở **Mở trình biên tập** hoặc chọn bản thu trong **Dự án**.
+
+- Nghe toàn bài để tìm vấn đề; sau đó bấm **Nghe đoạn** ở đoạn cần kiểm tra.
+- Chọn **Đạt**, **Cần làm lại**, **Cần nghe lại**, hoặc để **Chưa nghe**. QC PASS không tự đánh dấu đạt.
+- Nếu nội dung sai, sửa đúng văn bản của riêng đoạn, đợi lưu rồi bấm **Tạo lại** ở đoạn đó.
+- Nếu chỉ vấp/phát âm chưa tự nhiên, giữ đúng văn bản/voice/reference và tạo lại riêng đoạn. Các đoạn còn lại
+  được tái sử dụng; không cần bấm tạo lại toàn bài để chẩn đoán một lỗi.
+- **Phiên bản** giữ các bản cũ để nghe/tải. **Khôi phục bản này** chọn lại audio cũ còn tương thích với text,
+  model và reference hiện tại; không ghi đè file. Nếu text đã đổi, không dùng lại audio của nội dung khác.
+
+## 3. So sánh và áp dụng speech repair
+
+Với nhóm repair đã chuẩn bị trong **Quality Lab**, như các đoạn 12, 16 và 19 của pilot:
+
+1. Nghe baseline và các candidate; dùng blind order nếu muốn. Có thể hiện cấu hình sau khi nghe.
+2. Đánh dấu timestamp/segment: vấp từ, phát âm sai, nghỉ quá dài/quá ngắn hoặc thiếu tự nhiên.
+   Bấm mốc đã lưu để nghe lại; nhận xét gắn với checksum audio. Lưu nhận xét không tự chọn winner.
+3. Chọn bản thích sau khi nghe và lưu lựa chọn. Nếu có candidate mới phù hợp, nút
+   **Thay đúng segment bằng bản đã chọn** mới xuất hiện; đây là thao tác riêng, không tự áp dụng chỉ vì bạn thích.
+4. Bấm nút thay segment chỉ khi muốn dùng candidate đó. Source/current hash, nội dung và voice/reference phải
+   còn khớp; nếu báo stale, mở lại project và nghe đúng bản mới trước khi quyết định.
+5. Mở project, nghe lại đoạn đã thay và các chỗ nối bên cạnh. Audio vừa thay cần nghe duyệt lại.
+6. Khi đã chấp nhận, **Cập nhật bản thu** để ghép/export lại. Các đoạn hợp lệ khác không sinh lại; timestamps/SRT
+   được tính theo duration mới. Export cũ và mọi phiên bản segment vẫn còn.
+7. Nếu không thích, mở **Phiên bản → Khôi phục bản này**, rồi export mới khi bạn muốn quay lại bản cũ.
+
+Các tùy chọn candidate có giới hạn ba bản nghe kể cả baseline. Chỉ thay một yếu tố sampling mỗi trial;
+không dùng Whisper hoặc RTF để tự chọn bản thắng. Regenerate vẫn cần đủ RAM và storage.
+
+**Pilot nghiên cứu hiện tại:** chưa tạo V2 khi Owner chưa chọn candidate và pause. Nghe và chọn theo
+[Pilot V2 preparation](PILOT_V2_PREPARATION.vi.md); việc tăng budget không tự cấp quyền chọn hay export V2.
+
+## 4. Ngắt nghỉ và tên riêng
+
+Khoảng nghỉ của project không bị thay bởi các study. **Nghe A/B khoảng nghỉ** dùng các bản đối chiếu riêng;
+Adaptive Pause tính cả silence sẵn có, không cắt frame lời nói. `adaptive-semantic-v2` và segmentation mới
+vẫn là thử nghiệm opt-in. Nghe A/B xong phải xác nhận chính sách dùng cho bản xuất; không tự đổi default.
+
+Trong **Từ điển**, kiểm tra từ nguyên bản và cách đọc, phạm vi dự án/kênh/toàn ứng dụng. Ưu tiên dự án →
+kênh → toàn ứng dụng. Pronunciation Lab chỉ tạo ứng viên cách đọc; Owner nghe và duyệt trước áp dụng diff.
+Không cần gửi kịch bản hoặc audio lên API ngoài để dùng các chức năng local này.
+
+## 5. Xuất WAV, SRT và giữ lịch sử
+
+Sau khi các đoạn đã tạo đủ và đã nghe kiểm tra, chọn **Cập nhật bản thu** nếu có thay đổi. Mở **Tải bản thu**:
+
+- **Audio WAV:** mono PCM16, giữ sample rate native; chưa có MP3 hoặc loudness normalization tự động.
+- **Phụ đề SRT · cấp đoạn:** nội dung gốc đã chỉnh sửa, timestamps theo audio export hiện tại.
+- **Phụ đề spoken/phiên âm:** nội dung thực sự gửi TTS, có xét dictionary.
+- **ZIP:** WAV, bản sao từng segment, script, manifest/checksums và timestamps. Tạo ZIP cần preflight riêng;
+  export WAV đủ dung lượng không đồng nghĩa ZIP cũng đủ chỗ.
+
+Sau sửa segment, bản xuất gần nhất có thể vẫn là bản cũ: hãy cập nhật rồi kiểm duration/version mới trước tải.
+Mỗi export có version riêng; không thay file của pilot gốc. SRT là cấp segment, chưa phải căn từng từ.
+
+## 6. Voice Library, Corpus Manager và STT
+
+Trong **Thư viện giọng**, dùng favorites, preview, so sánh cùng văn bản và ghi nhận xét sau khi nghe.
+Các giọng custom có hồ sơ riêng:
+
+1. Chỉ import audio của người nói có quyền sử dụng phù hợp. Quyền lưu corpus không tự cấp quyền clone/train.
+2. Import nhiều tệp; checksum giúp phát hiện trùng. Raw audio được giữ nguyên. Gợi ý cắt theo silence có thể
+   sửa thủ công; nghe QC clipping/silence/noise/duration và xác nhận đúng speaker/ngôn ngữ/style.
+3. Với clip cần transcript, chọn ngôn ngữ STT hoặc Auto-detect, chọn từng clip hay một batch tối đa 32 clip,
+   rồi **Tạo transcript local**. faster-whisper Base chạy CPU INT8, không gửi audio lên API.
+4. Nghe lại và sửa transcript. STT có sai số; timestamps là ước lượng. Apply candidate không tự duyệt clip;
+   transcript manual/approved được bảo vệ khi chạy lại. Task/receipt/cache giúp tiếp tục phần còn thiếu.
+5. Duyệt audio và transcript đúng version trước tạo dataset snapshot. Snapshot/export bất biến, có manifest
+   và checksum; không tự cấp quyền training hoặc chuyển dữ liệu sang training-ready.
+6. Custom reference cần đoạn sạch 3–8 giây, transcript đúng và quyền clone. Chọn reference → Enrollment →
+   Preview → nghe duyệt → chọn default/reference được duyệt → dùng trong project. Có thể thêm audio và nhiều
+   reference versions cho cùng người nói. Project cũ giữ reference snapshot đã chọn.
+
+Enrollment assets đã cài/kiểm checksum; CPU ONNX backend/workflow đã có. **Custom voice người thật chưa được
+xác minh vì chưa có input được cấp quyền**; encoder cần tối thiểu 3 GiB RAM khả dụng. GPU enrollment chưa
+được tích hợp; không tự dispatch. Hướng dẫn thu âm: [Recording guide](CUSTOM_VOICE_RECORDING_GUIDE.vi.md).
+Commercial voice rights PENDING; không suy ra quyền thương mại từ việc preview/enrollment chạy được.
+
+## 7. Khi task dừng hoặc bị guard chặn
+
+- **Dừng sau đoạn hiện tại** giữ các kết quả hoàn tất; đóng tab không tự hủy task. Trong **Lịch sử**, tiếp tục
+  đúng task đã lưu khi đủ tài nguyên. Không gửi lại yêu cầu mới liên tục để né lỗi hoặc tạo bản sao.
+- Turbo/STT cần 2 GiB RAM khả dụng; enrollment cần 3 GiB. Tự đóng ứng dụng không cần thiết nếu muốn;
+  hệ thống không tự đóng phiên làm việc của bạn hoặc hạ guard.
+- Storage kiểm tổng assets, grant còn lại và dung lượng trống thực tế trước tác vụ ghi lớn. Grant Phase 4
+  thêm 4 GiB đã được Owner duyệt, luôn giữ tối thiểu 10 GiB trống; không tự gia hạn hoặc xóa audio/cache.
+- Đọc exception cụ thể khi task lỗi. Không đổi model, CPU/GPU fallback hoặc sampling tùy tiện để che lỗi.
+
+## Khởi động lần sau
+
+Dùng bản frontend đã build và môi trường hiện có, không cần tải thêm model:
 
 ```powershell
 cd E:\Projects\AI\AI-Content-Studio\AI-Voice-Studio
-.\scripts\Start-Studio.ps1
-# Mặc định http://127.0.0.1:7860 nếu cổng còn trống
+.\scripts\Start-Studio.ps1 -Port 60815
 ```
 
-Chọn cổng khác: `Start-Studio.ps1 -Port 7864`. Mở giao diện tương thích bằng
-`Start-Studio.ps1 -Legacy`, hoặc liên kết trong Cài đặt → Đường dẫn và chẩn đoán.
-Ứng dụng chạy localhost. Nội dung, SQLite và audio lưu trong thư mục assets trên ổ E.
-
-## Tạo giọng nhanh
-
-1. Vào **Tạo giọng**, dán nội dung hoặc **Nhập tệp** `.txt`/`.md` UTF-8.
-2. Chọn giọng ở khung **Giọng & cách đọc**. Có thể nghe mẫu trước khi chọn.
-3. Bấm **Tạo giọng đọc**. Ứng dụng chia đoạn, tạo audio và ghép toàn bài.
-4. **Nghe toàn bài** và **Tải WAV**. Trình nghe ở cuối màn hình dùng chung cho mọi trang.
-
-Tên bản thu không bắt buộc. Bỏ trống để ứng dụng đặt tên theo nội dung hoặc tệp.
-Markdown được nhập nguyên văn; kiểm tra các ký hiệu không muốn đọc trước khi tạo.
-Tốc độ chỉ xuất hiện với giọng có hỗ trợ. Khoảng nghỉ áp dụng khi ghép các đoạn.
-Không có nút điều khiển cảm xúc hoặc phong cách khi engine chưa hỗ trợ.
-
-Nội dung được tự lưu vào SQLite và có bản phục hồi trong trình duyệt. Khi chưa kết nối được,
-ứng dụng báo bản nháp đang được giữ trên máy. Hai tab sửa cùng bản nháp sẽ có cảnh báo xung đột;
-chọn **Giữ nội dung này thành bản nháp mới** để giữ cả hai phiên bản.
-
-## Kịch bản dài và chỉnh từng đoạn
-
-Chọn **Mở trình biên tập** hoặc mở một bản thu trong **Dự án**.
-
-- Sửa trực tiếp nội dung đoạn; thay đổi tự lưu. Khi lưu xong, bấm **Tạo lại** ở đoạn đó.
-- **Tạo toàn bài** xử lý các đoạn còn thiếu. Audio hợp lệ ở các đoạn khác được giữ nguyên.
-- **Phiên bản** cho phép nghe và tải audio trước đó, kể cả khi đoạn hiện tại cần tạo lại.
-- Menu dấu ba chấm hỗ trợ chia đoạn, ghép đoạn kế tiếp hoặc bỏ đoạn. Không xóa audio cũ.
-- Sau khi nghe, chọn **Đạt**, **Cần làm lại** hoặc **Cần nghe lại**. Chưa nghe thì giữ **Chưa nghe**.
-- Thay giọng sẽ yêu cầu tạo lại audio hiện hành; các bản xuất cũ vẫn còn.
-
-**Tải bản thu** có WAV, SRT và ZIP. WAV giữ sample rate gốc; SRT có thời gian ở cấp đoạn,
-không phải căn từng từ. ZIP chứa audio, các đoạn, văn bản gốc/nội dung đọc và thông tin kiểm tra.
-Chưa có MP3, đổi sample rate hoặc chuẩn hóa loudness. Một dự án dùng một giọng.
-
-## Dừng và tiếp tục
-
-Bấm **Dừng sau đoạn hiện tại** khi cần. Worker hoàn tất đoạn đang chạy rồi mới dừng.
-Đóng tab trình duyệt không tự hủy công việc. Nếu ứng dụng/worker tắt, vào **Lịch sử** và
-chọn **Tiếp tục**. Ứng dụng giữ audio hợp lệ, xử lý phần còn thiếu và không tự chạy lại sau restart.
-Retry cùng job giới hạn ba lần. Nếu hết lượt, xem lỗi trước khi yêu cầu một phiên bản mới.
-
-## Chọn và so sánh giọng
-
-**Thư viện giọng** cho phép tìm tên, lọc engine/giới tính upstream, yêu thích, nghe mẫu và tự chấm điểm.
-Chỉ bạn mới quyết định điểm sau khi nghe. Cùng tên ở engine khác nhau là các giọng riêng biệt.
-
-Chọn tối đa năm giọng, mở **So sánh**, dùng cùng một đoạn văn và bấm **Tạo so sánh**.
-Nghe lần lượt bằng trình nghe chung; tải bảng CSV hoặc JSON nếu cần.
-RTF là số liệu hiệu năng, không phải điểm chất lượng. Piper chưa được xác minh quyền dùng giọng thương mại.
-
-## Từ điển và cấu hình kênh
-
-Trong **Từ điển**, thêm từ trong kịch bản và cách đọc, chọn phạm vi toàn ứng dụng, kênh hoặc dự án
-bằng tên. Có thể sửa, tắt hoặc xóa. **Thử trước khi áp dụng** cho biết nội dung sẽ được đọc.
-Ưu tiên dự án → kênh → toàn ứng dụng. Từ điển mới áp dụng khi tạo dự án hoặc lưu lại đoạn.
-
-Trong **Cài đặt**, lưu giọng/khoảng nghỉ thành cấu hình kênh. Bấm cấu hình đã có để sửa.
-Khi chọn cấu hình trên trang tạo giọng, ứng dụng sao chép các thiết lập cho bản thu mới;
-thay đổi cấu hình sau này không tự sửa dự án cũ.
-
-## Cài đặt frontend trên máy mới
-
-Chạy `scripts/Setup-Web.ps1` một lần với Node có sẵn. Script dùng `npm ci` theo lock,
-lưu dependencies ngoài Git trong assets, kiểm tra dung lượng và build frontend tĩnh.
-Chạy lại sẽ bỏ qua cài đặt khi lock/dependencies còn hợp lệ. Runtime chỉ cần môi trường Python đã bootstrap.
-
-Engineering PASS không thay thế Voice Quality Approval. Luôn nghe kiểm tra phát âm, nội dung và quyền
-sử dụng giọng trước khi xuất bản. Không suy ra hiệu năng audio dài từ một bản nghe thử ngắn.
-# Voice Quality Sprint 01 · bản thử riêng
-
-**Cấu hình mới:** backend tự đọc `.env` khi khởi động; biến OS được ưu tiên. Worktree sprint dùng chung
-file `.env` ở checkout chính khi không có file riêng. Lưu file rồi khởi động lại backend để nhận thay đổi;
-không dán key vào React hoặc chat. `.env.example` chỉ là danh mục placeholder.
-
-**Cài đặt → Provider & credentials** phân biệt Configured / Authenticated / Ready. Phát hiện key không
-tự gọi API. Gemini hiện chỉ được phép xử lý câu smoke do ứng dụng viết. Trong Pronunciation Lab, chọn
-Gemini rồi **Dùng câu smoke Gemini**, sau đó bấm phân tích. Kết quả đã lưu dùng cache; đọc chỉ số requests/
-tokens/cache trong diagnostics. Phiên âm và native reading vẫn cần anh xác minh/nghe trước khi duyệt.
-Số/viết tắt/ký hiệu cũng là ứng viên cách đọc, không tự sửa nguyên văn. JSON Builder v2 có thể tải và nhập lại.
-Khi lỗi/quota, **Tiếp tục bằng Local** giữ nguyên nội dung. Kaggle/Modal/CLI chưa bật dispatch.
-
-Mở `http://127.0.0.1:7865/quality` trên máy đang chạy bản sprint. Bản main vẫn ở cổng 7864.
-Chọn **Nghe so sánh** để nghe bản gốc, bộ A–E hoặc A/B khoảng nghỉ. Có thể xáo trộn thứ tự,
-ẩn/hiện cấu hình và lưu bản mình thích sau khi nghe. Chỉ số kỹ thuật không chấm chất lượng giọng.
-Trong trình biên tập, **Nghe A/B khoảng nghỉ** tạo hai bản trên dự án sao chép; audio cũ được giữ.
-
-**Từ điển → Pronunciation Lab**: chọn dự án/giọng/phạm vi, phát hiện tên, sửa tối đa 5 ứng viên,
-nghe từng cách đọc trong câu hoàn chỉnh rồi tự chọn **Duyệt cách đọc này**.
-Các phiên âm local là giả thuyết; native reading để trống khi chưa biết. Dùng **Xem diff áp dụng từ điển**
-và **Áp dụng diff đã kiểm tra** để chỉ tạo lại các đoạn thay đổi. Phiên bản audio trước vẫn nghe được.
-Gợi ý dấu câu phải được chọn riêng; bản sửa mở thành bản nháp mới, không ghi đè truyện hiện có.
-
-JSON thủ công được kiểm tra schema; Gemini hỗ trợ mẫu thử theo quyền hiện tại, CLI chưa bật. Khi thiếu RAM, đóng bớt ứng dụng,
-chọn **Tiếp tục lượt này** hoặc tiếp tục trong Lịch sử. Guard Turbo vẫn là 2 GiB RAM khả dụng.
-Phụ đề mới mặc định dùng nguyên văn đã chỉnh sửa; mục tải xuống có thêm phụ đề spoken/phiên âm.
-
-Trong **Quality Lab → Voice Director Lite**, chọn project hoặc văn bản thử phía trên, rồi chọn **Phân tích
-kế hoạch đọc**. Local không gửi dữ liệu đi. Gemini hiện chỉ cho phép câu smoke cố định; hết giới hạn sẽ
-hiện lý do và dùng Local. Kế hoạch đã lưu hợp lệ được dùng lại, không tự gọi model khi mở trang.
-
-Chọn segment để xem ngữ cảnh, **Ý định đọc** và **Engine thực hiện được**. Có thể sửa kế hoạch rồi **Lưu sửa**;
-chỉ khi bấm **Áp dụng kế hoạch đã lưu vào project** thì điều khiển của project mới đổi. Audio cũ vẫn giữ.
-Turbo chưa thực thi được cảm xúc/nhấn giọng/tốc độ trực tiếp; nhãn cảm xúc không phải bằng chứng giọng đã đổi.
-
-Nghe **segment hiện tại / phiên bản trước**, **Tạo lại segment này**, rồi chọn loại lỗi, mốc giây và **Lưu
-feedback segment**. Feedback gắn đúng checksum audio và revision đã tạo; nếu audio/kế hoạch đổi, hãy nghe
-lại và tạo phiên bản mới trước khi nhận xét. Không có điểm chất lượng tự động.
-
-**Nạp corpus kể chuyện (9 nhóm)** rồi **Tạo A–E storytelling** để thử bộ nghiên cứu mới. Bộ này khác A–E
-Sprint 01; nội dung/từ điển giống nhau giữa các bản. Khi thiếu RAM, study giữ tiến độ và có thể **Tiếp tục
-study đã lưu** sau khi có đủ RAM. Các WAV Nano ngắn và giới hạn chưa kiểm chứng được ghi trong
-[báo cáo prosody](STORYTELLING_PROSODY_REPORT.md). Manual-host runner chỉ dành cho phiên máy được chọn
-thủ công; Kaggle/Modal/GPU chưa được bật trong ứng dụng.
+Nếu cổng đang có ứng dụng, dùng tab hiện tại; không mở thêm server trùng hoặc tự tắt ứng dụng khác.
+Port mặc định của launcher là 7860 nếu không chỉ định. `.env` chỉ nằm backend, không dán credentials vào UI.
+Qwen không được chọn cho production; VoxCPM2 DEFERRED. Remote GPU/fine-tuning chưa được cho phép trong release này.
