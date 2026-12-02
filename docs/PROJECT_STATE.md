@@ -1,3 +1,43 @@
+# Phase 4 merged — release closed for Owner use (2026-12-02)
+
+[PR #2](https://github.com/AnhTaizz/AI-Voice-Studio/pull/2) merged with history-preserving merge commit
+`a947ed97e44f13b476ce57894a6896f15232f8c2`. Verified parents: canonical base
+`0a6cf2ca2cc5320a77efb1d275ca70dd02eda36b` and approved release head
+`8ea6f7ce3ea5cbb95d12f70d8fcc41eb756c6787`. Canonical local main fetched and advanced by fast-forward
+only; no reset/force. Merge tree equals the approved release tree. Subsequent closeout changes are docs only.
+
+Pre-merge PR OPEN/MERGEABLE/CLEAN, exact refs and clean working tree verified. Owner merge authorization
+is explicit in this session; no outstanding GitHub reviews/checks. Repository has no CI checks configured.
+The approved source has 236 regression PASS / 5 opt-in SKIP, 9 browser PASS and lint/type/build PASS;
+these are inherited release-head results, not a new full-suite run after merge.
+
+Conditional Turbo preset smoke: **NOT_RUN / BLOCKED_RESOURCE**, 1,969,516,544 B (~1.83 GiB) available at
+recorded gate versus 2 GiB required (an earlier check was ~421 MiB). No worker dispatched, WAV produced,
+RAM guard lowered or Owner application closed. This is not an inference PASS; no new code blocker found.
+
+Post-merge verification: SQLite integrity OK (registry v3 / production v2), all 1,780 old WAV hash/size/mtime
+unchanged, zero new WAV, zero SQLite row changes; dictionary/ratings/corpus/.env/staging WIP preserved.
+Historical/research branches and all budget ledgers retained. Phase 4 grant active, ~4.06 GiB working
+headroom, ~17.62 GiB disk free at verification; minimum 10 GiB reserve remains enforced.
+
+13 read-only HTTP checks PASS (200/206): Voice Library 37 voices, Corpus Manager fixture profile with
+2 transcript clips / 1 snapshot, STT installed-local status, Quality Lab succeeded pilot, Production
+Workspace 25/25 segments and original/repair WAV range playback. Corpus reviews/training rights remain
+pending; engineering fixture is not a real consented custom voice. The canonical app process was retained:
+its source is byte-identical to merged main; no cold restart was needed or claimed under low RAM.
+
+Use [AI Voice Studio](http://127.0.0.1:60815/create), [Voice Library](http://127.0.0.1:60815/voices),
+[Quality Lab](http://127.0.0.1:60815/quality), [pilot Workspace](http://127.0.0.1:60815/projects/6a4ca5b1c2cf459f9929604691b4b490)
+and [practical user guide](USER_GUIDE.md). Local evidence: workspace parent
+`.local/voice-studio/phase4-merge-20261202/` (backups, smoke gate, main verification and preservation).
+
+**Feature expansion stopped for Owner use/listening.** Sampling/pause defaults unchanged; Pilot V2 NOT_CREATED
+until Owner chooses candidate/pause. Remaining: RAM for synthesis; custom voice BLOCKED_INPUT; naturalness,
+STT correction and commercial rights PENDING; sustained 60-minute production unverified. Qwen ARCHIVED/
+NOT_SELECTED, VoxCPM2 DEFERRED. No downloads, remote GPU, fine-tuning, costs or deletion in closeout.
+Earlier state entries below are historical and superseded by this closeout.
+
+---
 # Phase 4 integration release (2026-12-02)
 
 Owner authorizes integration branch push/PR and additional 4 GiB working storage; merge remains forbidden.
