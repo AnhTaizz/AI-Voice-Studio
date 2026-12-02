@@ -3,7 +3,7 @@
 Bản Phase 4 local hiện tại: **http://127.0.0.1:60815/create**.
 [Thư viện giọng](http://127.0.0.1:60815/voices) · [Dự án](http://127.0.0.1:60815/projects) ·
 [Quality Lab](http://127.0.0.1:60815/quality) · [Lịch sử](http://127.0.0.1:60815/history).
-Các URL cần ứng dụng đang chạy trên máy của bạn. Đây là bản integration để review; main chưa merge.
+Các URL cần ứng dụng đang chạy trên máy của bạn. Phase 4 đã merge vào canonical main qua PR #2; Owner sử dụng và nghe đánh giá chất lượng.
 
 ## 1. Nhập kịch bản và chọn giọng
 
