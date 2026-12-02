@@ -80,3 +80,19 @@ FastAPI serves them and `/api/v1` within the same local process. A single execut
 while existing OS locks/worker receipts remain authoritative. IndexedDB recovery and optimistic revisions
 protect drafts. Gradio stays at `/legacy`; `ui --legacy` preserves the standalone API. See
 [WEB_UI_DESIGN.md](WEB_UI_DESIGN.md). No separate Node runtime service or queue server is required.
+
+
+## Phase 4A - Custom reference and corpus (ADR 0037)
+
+The existing Voice Registry gains an additive `voice_assets` table for mutable speaker profiles;
+immutable `Voice` records still own synthesis identity. A profile groups one speaker, raw audio,
+references, manual corpus and dataset snapshots under `AVS_ASSETS_DIR/voices/<profile_id>/`.
+No second registry/database/service is introduced. Registered reference voices use an explicit custom
+adapter model ID over the same pinned Turbo base files, preserving all built-in IDs/cache history.
+Metadata rename/archive does not rewrite original identity. The isolated worker accepts verified
+numeric speaker embedding/reference-code JSON. Enrollment is hash-bound, offline, one-time per reference
+version and serialized by existing locks. Preview uses existing tasks/ProductionService and needs
+explicit matching Owner listening approval before production selection. Commercial/training permission
+remains separate. QualityStudio uses its existing variants/projects/player for preset A and same-speaker
+reference B/C. New static resources are part of the canonical repo, avoiding incomplete runtime bundles.
+See CUSTOM_VOICE_PHASE4A_REPORT.md for actual tests, asset blockers and the Phase 4D training contract.

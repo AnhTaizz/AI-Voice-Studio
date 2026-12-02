@@ -8,15 +8,21 @@ from array import array
 LEGACY = "legacy-fixed-v1"
 ADAPTIVE = "adaptive-silence-v1"
 DIRECTED = "director-pause-v1"
+SEMANTIC = "adaptive-semantic-v2"
+SEMANTIC_TARGETS = {"scene": 0.9, "paragraph": 0.65, "sentence": 0.42, "clause": 0.22, "continuation": 0.08}
 TARGETS = {"paragraph": 0.70, "sentence": 0.50, "clause": 0.30, "continuation": 0.12}
 
 
 def policy_config(policy):
-    if policy not in (LEGACY, ADAPTIVE, DIRECTED):
+    if policy not in (LEGACY, ADAPTIVE, DIRECTED, SEMANTIC):
         raise ValueError("Unsupported versioned assembly policy")
     return {
         "id": policy,
-        "targets_seconds": TARGETS if policy in (ADAPTIVE, DIRECTED) else None,
+        "targets_seconds": SEMANTIC_TARGETS
+        if policy == SEMANTIC
+        else TARGETS
+        if policy in (ADAPTIVE, DIRECTED)
+        else None,
         "edge_window_ms": 10,
         "edge_peak_threshold_pcm16": 64,
         "trim": False,
@@ -35,13 +41,24 @@ def boundary_kind(text):
     return "continuation"
 
 
+def semantic_boundary(text):
+    """Explicit scene markers only; never trim speech to reach a pause target."""
+    import re
+
+    if re.search(r"\n[ \t]*(?:\*\s*\*\s*\*|#{3,}|-{3,})[ \t]*\n[ \t]*$", text):
+        return "scene"
+    if re.search(r"\n[ \t]*\r?\n[ \t]*$", text):
+        return "paragraph"
+    return boundary_kind(text)
+
+
 def quiet_edges(path, threshold=64):
     with wave.open(str(path), "rb") as stream:
         if stream.getnchannels() != 1 or stream.getsampwidth() != 2:
             raise ValueError("Boundary analysis requires native mono PCM16")
         rate, frames = stream.getframerate(), stream.getnframes()
         block = max(1, round(rate * 0.01))
-        # No target exceeds 0.7 s. A 5 s cap bounds scanning while preserving every source frame.
+        # A 5 s cap bounds scanning while preserving every source frame.
         count = min(frames, rate * 5)
         first = stream.readframes(count)
         stream.setpos(max(0, frames - count))
@@ -84,8 +101,8 @@ def boundary_plan(previous, following, original, pause, policy=LEGACY, intended_
     if left["sample_rate"] != right["sample_rate"]:
         raise ValueError("Mixed sample rates are unsupported")
     rate = left["sample_rate"]
-    kind = boundary_kind(original)
-    target = pause if policy == LEGACY else TARGETS[kind]
+    kind = semantic_boundary(original) if policy == SEMANTIC else boundary_kind(original)
+    target = pause if policy == LEGACY else (SEMANTIC_TARGETS if policy == SEMANTIC else TARGETS)[kind]
     if policy == DIRECTED:
         if type(intended_target) not in (int, float) or intended_target not in (0.12, 0.30, 0.50, 0.70):
             raise ValueError("Directed pause needs a validated source-bound target")

@@ -54,3 +54,23 @@ def semantic_segments(text, limit=120, protected_terms=()):
         start = end
     assert "".join(result) == text
     return result
+
+
+def narration_segments(text, limit=140, protected_terms=()):
+    """Opt-in paragraph-first, word/name-safe source slices; no spelling changes."""
+    if type(limit) is not int or not 40 <= limit <= 140:
+        raise ValueError("Narration chunk limit must be within the reviewed 40..140 range")
+    cuts = [m.end() for m in re.finditer(r"\n[ \t]*\r?\n[ \t]*", text)] + [len(text)]
+    result, start = [], 0
+    for end in cuts:
+        part = text[start:end]
+        if part.strip():
+            result.extend(semantic_segments(part, limit, protected_terms))
+        elif result:
+            result[-1] += part
+        elif part:
+            continue
+        start = end
+    if not result or "".join(result) != text:
+        raise ValueError("Narration segmentation must preserve all source text")
+    return result

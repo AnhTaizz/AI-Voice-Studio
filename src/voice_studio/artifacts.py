@@ -9,6 +9,16 @@ import uuid
 def atomic_text(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + "." + uuid.uuid4().hex + ".part")
+    if os.name == "nt" and len(str(temporary.absolute())) >= 248:
+        # Python's Win32 file APIs require an extended path for deep corpus snapshots.
+        from pathlib import Path
+
+        absolute = str(temporary.absolute())
+        temporary = Path(
+            chr(92) * 2 + "?" + chr(92) + absolute
+            if not absolute.startswith(chr(92) * 2)
+            else chr(92) * 2 + "?" + chr(92) + "UNC" + chr(92) + absolute[2:]
+        )
     try:
         with temporary.open("w", encoding="utf-8", newline="") as stream:
             stream.write(text)

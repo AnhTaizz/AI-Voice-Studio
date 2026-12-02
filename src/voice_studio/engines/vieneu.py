@@ -45,6 +45,10 @@ class IsolatedEngine:
             "presets_file": lock.get("presets_file", "voices_v3_nano.json"),
             "engine_options": options,
         }
+        if voice.reference.startswith("custom-reference:"):
+            from ..custom_voice_backend import load_voice_reference
+
+            payload["custom_reference"] = load_voice_reference(self.settings, voice)
         from ..engine_catalog import runtime_fingerprint
 
         fingerprint = runtime_fingerprint(self.settings, model)

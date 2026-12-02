@@ -168,6 +168,7 @@ def create_app(service=None, frontend=None, legacy=False):
                 "draft_id": task["payload"].get("draft_id"),
                 "revision": task["payload"].get("revision"),
                 "run_id": task["payload"].get("run_id"),
+                "voice_id": task["payload"].get("voice_id"),
             },
             "error": public_error(task["error"]) if task["error"] else None,
         }
@@ -680,6 +681,9 @@ def create_app(service=None, frontend=None, legacy=False):
     from .compute_api import register_compute_routes
 
     register_compute_routes(app, w, safe_id, idle)
+    from .custom_voice_api import register_custom_voice_routes
+
+    register_custom_voice_routes(app, service, tasks, cache)
 
     if legacy:
         import gradio as gr

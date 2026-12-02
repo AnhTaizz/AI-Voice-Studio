@@ -87,8 +87,14 @@ class ProductionService:
             raise ValueError("Pinned job identity changed; explicit migration/new job required")
         return model, voice, key
 
-    def generate(self, request: SynthesisRequest, *, use_cache=True, job_id=None):
+    def generate(
+        self, request: SynthesisRequest, *, use_cache=True, job_id=None, allow_unapproved_custom=False
+    ):
         model, voice, key = self._context(request)
+        if voice.reference.startswith("custom-reference:"):
+            from .custom_voices import validate_custom_use
+
+            validate_custom_use(self, voice, preview=allow_unapproved_custom)
         job_id = job_id or uuid.uuid4().hex
         with self._job_lock(job_id):
             try:
@@ -127,6 +133,10 @@ class ProductionService:
             job = self.registry.job(job_id)
             request = SynthesisRequest(**job["request"])
             model, voice, key = self._context(request, job)
+            if voice.reference.startswith("custom-reference:"):
+                from .custom_voices import validate_custom_use
+
+                validate_custom_use(self, voice)
             result = self._existing_result(job)
             if result:
                 return result
@@ -226,11 +236,13 @@ class ProductionService:
                 directory = self.settings.assets / "cache/audio" / key
                 try:
                     with exclusive_lock(self.settings.assets / "locks/cache.lock"):
-                        atomic_copy(Path(result["audio"]), directory / "narration.wav")
-                        write_json(
-                            directory / "entry.json",
-                            {"sha256": sha256(Path(result["audio"])), "metrics": result["metrics"]},
-                        )
+                        # Explicit regeneration creates a new job/version, not an overwrite of a valid cache.
+                        if self._cache(key, model) is None:
+                            atomic_copy(Path(result["audio"]), directory / "narration.wav")
+                            write_json(
+                                directory / "entry.json",
+                                {"sha256": sha256(Path(result["audio"])), "metrics": result["metrics"]},
+                            )
                 except (OSError, RuntimeError):
                     pass  # Optional cache failure never invalidates production audio.
             return result
@@ -348,6 +360,13 @@ class ProductionService:
             self.registry.jobs() if job_ids is None else [self.registry.job(key) for key in set(job_ids)]
         )
         for snapshot in snapshots:
+            if (
+                snapshot["status"] == "pending"
+                and snapshot.get("attempts", 0) == 0
+                and snapshot["request"].get("provider", "local") != "local"
+            ):
+                # Prepared remote slots are not interrupted local workers or execution authorization.
+                continue
             try:
                 with self._job_lock(snapshot["id"]):
                     job = self.registry.job(snapshot["id"])

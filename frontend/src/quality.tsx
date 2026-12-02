@@ -20,6 +20,7 @@ import {
 } from "./api";
 import s from "./quality.module.css";
 import { DirectorPanel } from "./director";
+import { ListeningMarks } from "./listening-marks";
 
 type Studio = {
   voices: Voice[];
@@ -195,6 +196,14 @@ export function QualityPage({ app }: { app: Studio }) {
       setOrder(shuffle(run.variants.map((v: any) => String(v.label))));
     setReveal(false);
   }, [run?.id]);
+  useEffect(() => {
+    if (!run?.variants) return;
+    const labels: string[] = run.variants.map((v: any) => String(v.label));
+    setOrder((previous) => [
+      ...previous.filter((label) => labels.includes(label)),
+      ...shuffle(labels.filter((label: string) => !previous.includes(label))),
+    ]);
+  }, [run?.variants?.map((v: any) => v.label).join("|")]);
   const task = app.tasks.find((t) => t.payload.run_id === runId);
   async function start(kind = "benchmark") {
     if (submitting.current) return;
@@ -552,6 +561,31 @@ export function QualityPage({ app }: { app: Studio }) {
                   </h3>
                   <span>{labelStatus(v.status)}</span>
                 </div>
+                {reveal && v.repair_audio && (
+                  <details>
+                    <summary>Cấu hình bản nghe</summary>
+                    <pre
+                      style={{
+                        whiteSpace: "pre-wrap",
+                        overflowWrap: "anywhere",
+                      }}
+                    >
+                      {JSON.stringify(
+                        {
+                          voice: v.configuration?.voice?.name,
+                          reference: v.configuration?.voice?.reference,
+                          model_revision: v.configuration?.model?.revision,
+                          sampling:
+                            v.effective_sampling || v.effective_parameters,
+                          assembly_policy: v.repair_audio.policy,
+                          raw_pcm_preserved: v.repair_audio.raw_pcm_preserved,
+                        },
+                        null,
+                        2,
+                      )}
+                    </pre>
+                  </details>
+                )}
                 {reveal && v.dictionary && (
                   <p>Đang thử cách đọc giả thuyết, chưa được Owner duyệt.</p>
                 )}
@@ -577,6 +611,14 @@ export function QualityPage({ app }: { app: Studio }) {
                     </a>
                   )}
                 </div>
+                {v.audio_url && (
+                  <ListeningMarks
+                    key={`${run.id}:${v.label}`}
+                    run={run}
+                    variant={v}
+                    updated={setRun}
+                  />
+                )}
                 {v.metrics && (
                   <>
                     <p>

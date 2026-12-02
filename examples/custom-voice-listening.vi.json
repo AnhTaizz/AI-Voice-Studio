@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "source": "Existing authored R4 corpus; no audio/reference rights implied",
+  "cases": [
+    {
+      "id": "narration",
+      "text": "Chiều xuống, Linh đứng bên hiên sách cũ. Cơn gió mang theo mùi hoa sữa, còn chiếc ghế cạnh cô vẫn để trống như đang chờ một người quen."
+    },
+    {
+      "id": "dialogue",
+      "text": "“Cậu đợi lâu chưa?” Linh hỏi. An cất chiếc ô ướt rồi mỉm cười: “Vừa đủ để tớ nghĩ ra một lý do gặp cậu lần nữa.”"
+    },
+    {
+      "id": "thought",
+      "text": "Linh tự nhủ, mình chỉ đến trả cuốn sách thôi. Vậy tại sao khi nghe tiếng bước chân ngoài cửa, cô lại quên mất câu chào đã tập suốt đường đi?"
+    },
+    {
+      "id": "japanese",
+      "text": "Haruka Takahashi gửi cho Yuki một tấm thiệp từ Kyoto. Linh đọc tên hai người thật chậm, rồi kể tiếp về buổi hẹn bên dòng sông Kamo khi hoa anh đào vừa nở."
+    }
+  ]
+}

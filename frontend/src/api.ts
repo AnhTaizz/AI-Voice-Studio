@@ -1,4 +1,9 @@
 export type Voice = {
+  kind?: string;
+  profile_id?: string;
+  region?: string;
+  reference_version?: string;
+  default_reference?: boolean;
   id: string;
   name: string;
   engine: string;
@@ -20,6 +25,7 @@ export type Voice = {
 };
 export type Version = {
   job_id: string;
+  sha256: string;
   duration: number;
   audio_url: string;
   quality?: { technical_status: string; findings: string[] };

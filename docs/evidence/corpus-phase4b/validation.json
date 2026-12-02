@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Bangkok",
+  "inherited_commit": "92da07e9df4d9ef20fd2e6c03c7426c4c991089f",
+  "canonical_main": "0a6cf2ca2cc5320a77efb1d275ca70dd02eda36b",
+  "corpus_export": [
+    {
+      "package_sha256": "c4ab188d7d20e46179e4c5d93cd6bf14ed70ddda29da4b17beb9c397db8f1d02",
+      "manifest_sha256": "5d5eea363d616b18d939c4620b74b84530467cc2c1db2132f0d087f90b32b3bd",
+      "clips": 2,
+      "split_groups": 1,
+      "training_authorized": false,
+      "all_wav_checksums_match": true,
+      "fixture": "NONHUMAN_TECHNICAL_ONLY"
+    }
+  ],
+  "custom_human_voice": "BLOCKED_INPUT",
+  "enrollment_assets": "VERIFIED_INHERITED_FOUR_PINS",
+  "enrollment_ram_guard_bytes": 3221225472,
+  "turbo_ram_guard_bytes": 2147483648,
+  "stt": "NOT_INTEGRATED",
+  "gpu_custom_enrollment": "RESEARCH_ONLY_NOT_INTEGRATED",
+  "training": "NOT_RUN",
+  "rights_commercial_training": "PENDING",
+  "pause_ab": {
+    "run_id": "20b2b655a23ad6db579abf236935fcb1",
+    "raw_segments": 6,
+    "all_original_segment_sha256_preserved": true,
+    "variants": [
+      {
+        "label": "A",
+        "audio_seconds": 86.91,
+        "audio_sha256": "e387690ad0319b8160004687f3ed510d951275b880be477b8a2ef63b95c081ba",
+        "assembly_policy": "legacy-fixed-v1",
+        "new_tts_inference": false
+      },
+      {
+        "label": "B",
+        "audio_seconds": 86.22,
+        "audio_sha256": "c8ab4c29a8d747d0f276568d4feab4c2a8f250a08fbea7d4c9dc5f33d95ea3e9",
+        "assembly_policy": "adaptive-silence-v1",
+        "new_tts_inference": false
+      }
+    ]
+  },
+  "sampling": {
+    "status": "succeeded",
+    "run_id": "3223e9a2c668a6e839ff8d73dc9573fb",
+    "completed": 4,
+    "available_ram_bytes": 3159179264,
+    "worker_peak_ram_bytes": 1373237248,
+    "worker_wall_seconds": 35.45040950004477,
+    "load_seconds": 5.247419900028035,
+    "rtf": 1.6419218977336474,
+    "samples": [
+      {
+        "id": "sample-0",
+        "audio_seconds": 4.32,
+        "inference_seconds": 7.690865600015968,
+        "rtf": 1.780292962966659,
+        "load_seconds": 5.247419900028035,
+        "audio_sha256": "bb0feb29d2e1c062961d251401afc289380ff6cfa8937628e2d5625d9d6e8256"
+      },
+      {
+        "id": "sample-1",
+        "audio_seconds": 4.4,
+        "inference_seconds": 7.074439799995162,
+        "rtf": 1.6078272272716274,
+        "load_seconds": 0,
+        "audio_sha256": "e21988a2d82afa694f90674dc7cd13281a345da14043fd214cebf966dae7d0e9"
+      },
+      {
+        "id": "sample-2",
+        "audio_seconds": 4.4,
+        "inference_seconds": 7.1267645000480115,
+        "rtf": 1.6197192045563662,
+        "load_seconds": 0,
+        "audio_sha256": "c164d702239d5dd84886bac795731c438ddd838c540a94d304675d78565ad512"
+      },
+      {
+        "id": "sample-3",
+        "audio_seconds": 4.48,
+        "inference_seconds": 7.005755500053056,
+        "rtf": 1.5637847098332711,
+        "load_seconds": 0,
+        "audio_sha256": "bc8dcfca93695f7965bdb23a1e9952234196384a9e0c6a29e8d235d90547c29e"
+      }
+    ]
+  },
+  "tests": {
+    "regression_passed": 213,
+    "opt_in_skipped": 5,
+    "regression_seconds": 359.555,
+    "browser_passed": 8,
+    "live_browser": "PASS_READONLY_ALL_SIX_WAV_CHECKSUMS_AND_PLAYBACK",
+    "ruff": "PASS",
+    "changed_file_prettier": "PASS",
+    "typescript": "PASS",
+    "build": "PASS"
+  },
+  "preservation": {
+    "wavs": 1640,
+    "databases": {
+      "production.sqlite3": {
+        "version": 2,
+        "integrity": "ok"
+      },
+      "registry.sqlite3": {
+        "version": 3,
+        "integrity": "ok"
+      }
+    },
+    "branch": "feature/vieneu-custom-voice",
+    "wav_changed_or_missing": 0,
+    "new_wav_paths": 34,
+    "dotenv_equal": true,
+    "staging_equal": true,
+    "database_changes": {
+      "production.sqlite3": {
+        "projects": {
+          "missing": 0,
+          "changed": 0,
+          "added": 6
+        },
+        "studio_quality_state": {
+          "missing": 0,
+          "changed": 0,
+          "added": 2
+        },
+        "studio_tasks": {
+          "missing": 0,
+          "changed": 0,
+          "added": 1
+        }
+      },
+      "registry.sqlite3": {
+        "attempts": {
+          "missing": 0,
+          "changed": 0,
+          "added": 4
+        },
+        "jobs": {
+          "missing": 0,
+          "changed": 0,
+          "added": 4
+        }
+      }
+    }
+  },
+  "budget": {
+    "assets_logical_bytes": 6433179065,
+    "free_bytes": 20688994304,
+    "planned_bytes": 0,
+    "phase2_growth_bytes": 3650866226,
+    "phase2_limit_bytes": 5368709120,
+    "phase3_growth_bytes": 2628453676,
+    "phase3_limit_bytes": 3221225472
+  },
+  "remote_dispatched": false,
+  "model_downloaded": false,
+  "push_merge": false,
+  "owner_winner_selected": false
+}

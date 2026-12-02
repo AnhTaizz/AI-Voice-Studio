@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "base_revision": "61b85e3d937fbbacb387714180e8182823512523",
+  "runtime_version": "3.8.5",
+  "files": [
+    {
+      "name": "denoiser.onnx",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 42661414,
+      "sha256": "b7621953291cfe05e695a9c0ff4255aa2f93239fc17c26627e18b7b6b8f72f0b"
+    },
+    {
+      "name": "speaker_encoder.onnx",
+      "source": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "bytes": 28303423,
+      "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+    },
+    {
+      "name": "codec/moss_audio_tokenizer_encode.onnx",
+      "source": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "bytes": 815775,
+      "sha256": "eadea4a645abdcf98714c7aead122ee2ce7da6e080f9f80b977cd1ca8e19473a"
+    },
+    {
+      "name": "codec/moss_audio_tokenizer_encode.data",
+      "source": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "bytes": 44507136,
+      "sha256": "aa751265b2bab2887eac224484546b194875aa7494b607115439b3dc6b228a2c"
+    }
+  ],
+  "sdk_sources": {
+    "vieneu/_v3_turbo_engine/onnx_runtime_lite.py": "7747ac18fb5b660a810a434461bd8386ba40b0b46d559c07907db0c19414084e",
+    "vieneu/_v3_turbo_engine/onnx_denoiser.py": "a0923ad09075a1285e09133f65401251cac39915b710c24357c9d9e721b1ffe3",
+    "vieneu/_v3_turbo_engine/speaker/audio_utils.py": "4c8c550d233b13cc33313626f7e758b205dd9527baadcb8bb4efd1668d308613",
+    "vieneu/_v3_turbo_engine/speaker/fbank.py": "855d7fe52f141277e4ce257dfb1a28069154c40543fb1208aecc17270bacd1bb",
+    "vieneu/_v3_turbo_engine/speaker/onnx_extractor.py": "52461aef99cc7f2c144b4cc40905ecb8bcd9dc756debedcbce47d99dea261146",
+    "vieneu/_v3_turbo_engine/speaker/__init__.py": "4d17dca1f7ff5594579adaf6b15da2fc27c843d2850095373f23f9388c7cb8f1"
+  },
+  "automatic_download": false
+}

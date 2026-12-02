@@ -1,3 +1,195 @@
+# Phase 4 integration release (2026-12-02)
+
+Owner authorizes integration branch push/PR and additional 4 GiB working storage; merge remains forbidden.
+Canonical main `0a6cf2c`, source inherited `5bff386`; feature checkpoint `3a7a586` preserved. ADR 0043 adds
+an optional explicit hash-bound Phase 4 grant, retaining historical ledgers and old unused headroom.
+Active ceiling 11,320,918,157 B; ~4.06 GiB working headroom; >=10 GiB actual disk reserve and overall cap
+remain. Baseline V2 reservation PASS; no V2, candidate/pause choice, sampling/default change or model run.
+
+Release verification: 236 regression PASS / 5 opt-in skips, 9 isolated browser PASS; lint/type/build PASS. All 1,780 WAV/.env/staging and SQLite rows preserved. See [release report](PHASE4_INTEGRATION_RELEASE.vi.md), [storage grant](PHASE4_STORAGE_GRANT.md) and
+[updated practical user guide](USER_GUIDE.md). Qwen ARCHIVED/NOT_SELECTED; VoxCPM2 DEFERRED. Custom-human
+voice quality/rights and naturalness acceptance remain pending. Earlier entries below are historical.
+
+---
+# Phase 4 stable consolidation / Pilot V2 preparation (2026-12-02)
+
+Local integration branch `integration/voice-phase4-stable-20261202` starts at source `3a7a586`.
+Canonical main remains `0a6cf2c`; feature checkpoint preserved. No push/PR/merge, implementation/default
+change, model execution or Pilot V2. Seven commits / 68 changed files reviewed, additive migration and
+local API/credential/consent/artifact boundaries retained. Qwen ARCHIVED/NOT_SELECTED; VoxCPM2 DEFERRED.
+
+Fresh verification: 221 regression PASS / 5 opt-in skips (399.77 s), 9 isolated browser PASS (1.4 min),
+Ruff lint/format, changed frontend format, TypeScript and Vite build PASS. Nine unrelated historical
+frontend formatting warnings remain. Real custom-human validation and naturalness acceptance still pending.
+All six candidate/pause groups have no Owner choice; no automatic winner, pause or temperature .70 default.
+
+V2 baseline export preflight needs 97.37 MiB vs ~60.95 MiB remaining cap. No V2 export/apply; existing
+WAVs/versions/feedback/database/.env/staging are preserved. Storage inventory/budget is a proposal only;
+existing guards/caps remain. See [consolidation report](PHASE4_STABLE_CONSOLIDATION.vi.md),
+[integration/PR plan](PHASE4_INTEGRATION_PLAN.vi.md), [storage budget](PHASE4_STORAGE_BUDGET.vi.md)
+and [Pilot V2 workflow/listening links](PILOT_V2_PREPARATION.vi.md). Earlier entries are historical.
+
+---
+# Phase 4C.2 — Complete speech candidates and explicit repair workflow (2026-12-02)
+
+Inherited `8a271e9`; `feature/vieneu-custom-voice`, canonical main `0a6cf2c`, no push/merge.
+Four complete real Turbo candidates now await Owner listening. Segment 12 first reused retained 5.20/6.48 s
+WAVs and generated only the missing 1.60 s chunk; complete C12 is 13.61 s. Then one-factor temperature
+.80→.70 full-text trials completed: D12 13.22 s, D16 14.63 s, D19 14.40 s. 4/4 new TTS calls valid, no
+retry; a composed native job is tracked separately. Same spoken text/phoneme chunks/voice/reference,
+no spelling hacks. Peak new worker RAM ~1.39 GiB, D RTF 1.577/1.656/1.617. Naturalness/repair success
+PENDING_OWNER_LISTENING; public API returns post-codec waveform only, root cause not established.
+
+Explicit workflow now connects timestamp mark → selected segment candidate → listening choice → separate
+apply → native version/export → restore old version. Source hashes/current SHA/model/reference validated;
+other segments and old exports/versions preserved; later export rebuilds timestamps/SRT. No automatic
+production approval, pilot V2, default pause change or Owner choice. The six saved pause A/B WAVs remain.
+
+- [Segment 12: A / completed C / temperature .70](http://127.0.0.1:60815/quality?run=7945a43660e9583a3b7d62804f3dfb47)
+- [Segment 16: A / temperature .70](http://127.0.0.1:60815/quality?run=9a1b1fa91bb8b241fd6aab4e3b0ef1d3)
+- [Segment 19: A / temperature .70](http://127.0.0.1:60815/quality?run=c252b9e71648d78984f6a3a9d14af022)
+- [Full Phase 4C.2 report](SPEECH_REPAIR_PHASE4C2_REPORT.vi.md), [ADR 0042](SPEECH_REPAIR_PHASE4C2_DESIGN.md).
+
+221 offline PASS / 5 opt-in skips; 9 browser PASS including missing Corpus case and selective repair
+E2E/rollback. Lint/type/build/live 6-run/13-artifact playback/SHA/seek/mobile PASS. 1765 old WAV paths
+unchanged; .env/staging/dictionary/ratings/project history preserved. Growth ~15.91 MiB, ~60.95 MiB left
+in phase-3 cap: further 64 MiB native synthesis reserve / long pilot export may be BLOCKED_STORAGE.
+No new downloads, GPU remote, fine-tuning, paid services. Commercial rights PENDING; Qwen ARCHIVED,
+VoxCPM2 DEFERRED. Earlier sections below are historical.
+
+---
+# Phase 4C.1 — Natural narration repair, partial resource-bound result (2026-12-02)
+
+Inherited `478696d`, branch `feature/vieneu-custom-voice`; canonical main remains `0a6cf2c`, no push/merge.
+Owner hears acceptable Ngoc Huyen timbre but unnatural pauses/intermittent split syllables. No naturalness
+winner, default change or pilot V2. **Pause/listening workflow complete; full C/D regeneration BLOCKED_RESOURCE.**
+
+RCA: four `hơn` in segments 12/16/19, NFC/unchanged spoken text, empty dictionary provenance, no Director
+plan, whole-word internal chunks and phoneme `hˈəːn`. All 25 raw segment PCM streams are frame-exact in
+the original pilot. Legacy assembly adds .35 s despite source silence; SDK inner join already credits
+silence and does not trim/fade in this path. Decoder vs codec/syllable realization remains unresolved;
+sampling is not a proven cause. Whisper spells all four words correctly despite Owner's auditory report.
+
+Three short retained-PCM A/B pairs (6 new assembled WAVs), with experimental adaptive-semantic-v2:
+12→13 quiet .68→.42 s; 16→17 .69→.65; 19→20 .70→.65. No source frames removed, no long pilot rerender.
+Paragraph-first exact-text segmentation is opt-in. Two partial C chunks (5.20/6.48 s) were generated and
+retained before guard refused the final piece (2010 <2048 MiB available). They duplicate baseline internal
+normalized chunks/phonemes, so no demonstrated segmentation advantage. **0 complete new candidates**;
+temperature .70 D trials NOT_RUN. No spelling workaround, automatic voice winner or production rewrite.
+
+Read-only pinned CPU INT8 ASR/QC on 3 raw segments produces advisory suspects, never rejection or truth.
+Quality Lab now stores checksum/timestamp/segment-bound listening marks with replay, independently from
+choosing a preferred variant. New artifact routes validate checksum/root; feedback never approves production.
+
+- [Pause A/B 12–13](http://127.0.0.1:60815/quality?run=d35f38c07a16218e12fffaa18499abd7)
+- [Pause A/B 16–17](http://127.0.0.1:60815/quality?run=cca7f4500ab59ad83e337e330c1b9dbf)
+- [Pause A/B 19–20](http://127.0.0.1:60815/quality?run=0dc66fb1326cea448640030f6a5d4fa5)
+- [Raw 12 / estimated word focus](http://127.0.0.1:60815/quality?run=7945a43660e9583a3b7d62804f3dfb47)
+- [Full report / all raw links](NARRATION_REPAIR_REPORT.vi.md), [ADR 0041](NARRATION_REPAIR_DESIGN.md).
+
+220 offline PASS / 5 opt-in skips; 3 final repair tests PASS. Browser 7 PASS + one import timing failure,
+that case rerun alone PASS without source change. Lint/type/build and live playback/SHA/mobile/seek PASS.
+Existing RAM/storage/safe-loader guards remain; no downloads, GPU remote, fine-tune, paid services or
+model TTS expansion. Commercial voice rights PENDING; Qwen ARCHIVED/NOT_SELECTED; VoxCPM2 DEFERRED.
+Earlier sections below are historical.
+
+---
+# Phase 4C — STT local and Turbo long-form listening (2026-12-01)
+
+Branch `feature/vieneu-custom-voice`, inherited `2198017`; canonical main remains `0a6cf2c`. No push/merge.
+One pinned local STT engine installed and verified: faster-whisper 1.2.1 / multilingual Whisper Base,
+CTranslate2 CPU INT8. 24 URL/SHA-pinned Windows CPython 3.11 packages; native CT2 weights/tokenizer
+147882941 B verified; pip check/import and real Vietnamese/auto inference PASS. No audio API, Torch
+checkpoint loading or implicit downloads. Durable clip tasks, bounded timestamps, checksum/runtime cache,
+partial receipts/resume and Owner/manual-edit-preserving adoption extend the existing Corpus Manager.
+
+Real engineering fixtures: 2 clips / 17.78 s, no human/clone/training consent. First worker 17.547 s,
+peak sampled 326250496 B; final shared-dependency runtime 7.813 s / 343101440 B (2 vi clips), auto 7.312 s.
+Base WER 37.5% and 23.7% on these synthetic clips: manual correction/listening REQUIRED. No automatic
+approval or training-ready state. Existing 2 GiB STT/Turbo / 3 GiB enrollment guards and storage caps intact.
+
+Real Turbo Ngoc Huyen baseline pilot: 25/25 segments; kill after 3 receipts and explicit resume preserved
+completed hashes. One-segment regenerate PASS after Owner freed RAM, other 24 unchanged and prior audio
+version retained. Final WAV/SRT **356.47 s**, native PCM16 48 kHz, technical QC PASS / clipping 0. Segment
+inference RTF 1.844 before regeneration; final assembled artifact RTF 1.786 including pauses. Peak sampled
+RAM 2005385216 B (~1.87 GiB), GPU false. No rerender of old studies, no winner or baseline change.
+
+- [Long-form listening pilot](http://127.0.0.1:60815/quality?run=6933345c667f3444f3dd51a8882c1ccb)
+- [Library / Corpus / STT](http://127.0.0.1:60815/voices)
+- [Pause A/B](http://127.0.0.1:60815/quality?run=20b2b655a23ad6db579abf236935fcb1) · [sampling](http://127.0.0.1:60815/quality?run=3223e9a2c668a6e839ff8d73dc9573fb)
+- [Phase 4C report](SPEECH_PHASE4C_REPORT.vi.md), [usage guide](SPEECH_CORPUS_GUIDE.vi.md),
+  [ADR 0040](SPEECH_PHASE4C_DESIGN.md), [integration plan awaiting Owner approval](PHASE4_INTEGRATION_PLAN.vi.md).
+
+217 offline cases verified PASS / 5 opt-in skips (200 final full-run PASS + 17 long-temp failures rerun
+with short temp all PASS); 4 targeted PASS and 8 browser PASS,
+including duplicate-key UI regression. Final runtime/cache-task reload and preservation evidence in report.
+Storage growth cap has ~95.2 MiB left; new import/study reservations may be BLOCKED_STORAGE; no cap changes.
+Custom human voice BLOCKED_INPUT; training NOT_AUTHORIZED/NOT_RUN. Official Turbo preprocessing schema
+validated as a readiness report only. Commercial voice rights remain PENDING. Qwen ARCHIVED/NOT_SELECTED,
+VoxCPM2 DEFERRED. Earlier sections below are historical.
+
+---
+# Phase 4B — Corpus Manager and Turbo studies (2026-12-01)
+
+Branch `feature/vieneu-custom-voice`, inherited `92da07e`; main remains `0a6cf2c`. No push/merge.
+Corpus UI extends the existing library: multi-file/deduplicated import, editable silence suggestions,
+versioned recuts, manual transcript/style/language/speaker review, approved unique duration, immutable
+reviewed snapshots and verified portable JSON/JSONL/WAV ZIP export. Generic corpus stays engine-independent.
+STT NOT_INTEGRATED after source/license/resource survey; manual editing works. Future training/LoRA/
+checkpoint contract prepared; training NOT_RUN. Consented custom human voice remains BLOCKED_INPUT,
+with unchanged 3 GiB enrollment / 2 GiB Turbo RAM guards; GPU custom enrollment research only.
+
+Actual local Turbo Ngoc Huyen: **4 new sampling WAVs**, one model load (5.247 s), worker wall 35.450 s,
+RTF 1.642, peak RAM 1373237248 B, GPU false. Separate **2 pause A/B exports** reuse the same retained raw
+PCM (86.91 vs 86.22 s). All six are available in Quality Lab; no default change or winner selected.
+Validation: 213 offline PASS/5 opt-in skips; 8 browser PASS; live read-only playback/SHA checks PASS;
+Ruff/changed-file Prettier/TypeScript/build PASS. Final preservation: 1606/1606 old WAVs unchanged,
+34 new paths (1640 total), zero old database rows changed/deleted; .env/staging match; SQLite integrity ok.
+
+- [Voice Library / Corpus Manager](http://127.0.0.1:60815/voices)
+- [Pause A/B](http://127.0.0.1:60815/quality?run=20b2b655a23ad6db579abf236935fcb1)
+- [New sampling audio](http://127.0.0.1:60815/quality?run=3223e9a2c668a6e839ff8d73dc9573fb)
+- [Phase 4B report](CORPUS_PHASE4B_REPORT.vi.md), [ADR 0039](CORPUS_PHASE4B_DESIGN.md),
+  [recording guide](CUSTOM_VOICE_RECORDING_GUIDE.vi.md), [training contract](TRAINING_READINESS_CONTRACT.md).
+
+Qwen ARCHIVED/NOT_SELECTED, VoxCPM2 DEFERRED. Earlier sections below are historical.
+
+---
+# Phase 4A.1 — Custom Voice Enrollment (2026-12-01)
+
+Branch `feature/vieneu-custom-voice`, inherited `21a1f83`; canonical main remains `0a6cf2c`, no push/merge.
+All four pinned enrollment assets installed and SHA-verified (116287748 bytes), CPU SDK import PASS.
+Existing workflow now supports explicit enrollment, one-load/four-text preview batches, reviewed default
+references, direct corpus playback/review, language metadata and readiness statistics. No automatic approval.
+Actual custom human voice remains **BLOCKED_INPUT**. Technical encoder smoke was **BLOCKED_RESOURCE**
+before weights loaded (3003203584 available < 3221225472 required); guards unchanged. Real Turbo preset
+smoke PASS: 2.24 s WAV, RTF 1.822, sampled peak RAM 1151033344 B, no GPU. GPU custom NOT_INTEGRATED.
+Validation: 209 offline PASS/5 opt-in skips, final custom 18 PASS, backend guard 6 PASS, browser 7 PASS;
+Ruff/changed-file Prettier/TypeScript/build PASS (11 untouched baseline formatting warnings). All prior WAV/data protected; see detailed preservation caveat/report.
+Voice Library: **http://127.0.0.1:60815/voices**. Qwen ARCHIVED/NOT_SELECTED; VoxCPM2 DEFERRED.
+[Phase 4A.1 report](CUSTOM_VOICE_PHASE4A1_REPORT.md), [ADR 0038](CUSTOM_VOICE_ENROLLMENT.md).
+
+The Phase 4A section below is historical and superseded where Phase 4A.1 differs.
+
+---
+
+# Phase 4A - VieNeu custom voice and corpus foundation (2026-12-01)
+
+`feature/vieneu-custom-voice` starts from canonical main `0a6cf2c`, which is not pushed/merged or reset.
+Owner selected VieNeu Turbo; Nano remains the light preset preview engine. Qwen is ARCHIVED / NOT_SELECTED,
+VoxCPM2 DEFERRED; all R4 audio/evidence/history and branches are retained. No new TTS models or training.
+Phase 4A extends the existing registry/library/production/Quality Lab with consented audio import, QC,
+versioned references, manual corpus transcripts and immutable snapshots. Owner confirmed no consented
+recording is available: actual custom cloning/listening is BLOCKED_INPUT; reference encoder assets are
+also not installed. Fixture engineering validation and real preset regression are reported separately.
+Validation: 201 offline PASS / 5 opt-in skips; final custom suite 12 PASS; relevant browser flows,
+Ruff/TypeScript/build PASS. Real Nano PASS, real Turbo resource-skipped with guard intact. Overall real
+custom-voice readiness is PARTIAL (BLOCKED_INPUT/BLOCKED_BACKEND), not voice-quality approval.
+Owner UI: http://127.0.0.1:60815/voices.
+See [Phase 4A report](CUSTOM_VOICE_PHASE4A_REPORT.md) and [ADR 0037](CUSTOM_VOICE_PHASE4A_DESIGN.md).
+
+---
+
 # Repository consolidation candidate — 2026-11-30
 
 `integration/voice-stable-20261130` preserves the 12 engineering commits through `62b860a`;

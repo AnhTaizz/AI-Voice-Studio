@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "id": "faster-whisper-base-ct2-int8",
+  "source": "Systran/faster-whisper-base",
+  "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "license": "MIT (upstream declaration)",
+  "runtime_version": "1.2.1",
+  "backend": "ctranslate2-cpu-int8",
+  "required_ram_bytes": 2147483648,
+  "files": [
+    {
+      "name": "config.json",
+      "bytes": 2309,
+      "sha256": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a",
+      "source": "Systran/faster-whisper-base",
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+    },
+    {
+      "name": "model.bin",
+      "bytes": 145217532,
+      "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "source": "Systran/faster-whisper-base",
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 2203239,
+      "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+      "source": "Systran/faster-whisper-base",
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+    },
+    {
+      "name": "vocabulary.txt",
+      "bytes": 459861,
+      "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+      "source": "Systran/faster-whisper-base",
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+    }
+  ],
+  "packages": {
+    "faster-whisper": "1.2.1",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.4.6",
+    "ctranslate2": "4.9.1",
+    "pyyaml": "6.0.4",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.5.0",
+    "click": "8.5.1",
+    "hf-xet": "1.8.0",
+    "httpx2": "2.17.0",
+    "httpcore2": "2.17.0",
+    "anyio": "4.16.0",
+    "av": "18.1.1",
+    "filelock": "4.3.2",
+    "fsspec": "2026.9.0",
+    "h11": "0.16.0",
+    "idna": "3.20",
+    "packaging": "26.4",
+    "protobuf": "7.36.2",
+    "tqdm": "4.70.1",
+    "truststore": "0.10.5",
+    "typing-extensions": "4.16.0",
+    "colorama": "0.4.6",
+    "flatbuffers": "25.12.19"
+  },
+  "options": {
+    "beam_size": 5,
+    "temperature": 0,
+    "word_timestamps": true,
+    "vad_filter": false,
+    "condition_on_previous_text": false
+  },
+  "sdk_sources": {
+    "faster_whisper/transcribe.py": "5d5ffb00018561d3d529b2c72e1d9f5fff055bea725f3cccc7c6c67f5cc8ffe4",
+    "faster_whisper/audio.py": "60a1d8638f718cbf6d245aed3e5a5aa61c1f822a0b0fe9b48a7c928d47c23909",
+    "faster_whisper/feature_extractor.py": "e403966dbc592a53695eea2aea24fa60bab50ef6755e0076b311f907be7a397c",
+    "faster_whisper/tokenizer.py": "614a96b6a9660096e4f4e9fbe8860cd75ad250dce8e85a847998a3d6d48165d2",
+    "faster_whisper/vad.py": "37a9c774aefdd3162d936b896c8dcf5571b2ed938d65bffecfd631770049a18d",
+    "faster_whisper/utils.py": "5b36ceb9d0fd3961de8cfb144bd82f9a4ef3151b2e5958405a11efb4f3ac4f82",
+    "ctranslate2/_ext.cp311-win_amd64.pyd": "a0fbc7217dc4ec0c5462d031e37a8651d141ec44b97c8fa2de833a207ab8d91d"
+  },
+  "shared_dependency": {
+    "name": "onnxruntime",
+    "version": "1.32.0",
+    "site_packages": "envs/vieneu/Lib/site-packages",
+    "engine_lock_sha256": "a1d94f301254b162e1292f3d0eaf31b30856e639c21915d37064732d2234233d",
+    "mechanism": "explicit .pth to reviewed pinned runtime; no writes to source environment",
+    "reused_packages": [
+      "onnxruntime",
+      "numpy",
+      "tokenizers",
+      "hf-xet",
+      "huggingface-hub"
+    ]
+  }
+}

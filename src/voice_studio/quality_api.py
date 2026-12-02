@@ -33,6 +33,50 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
     app.state.pronunciation = lab
     app.state.intelligence = intelligence
 
+    from .speech_repair import SpeechRepair
+
+    repair = SpeechRepair(quality)
+    app.state.speech_repair = repair
+
+    @app.get("/api/v1/quality/runs/{key}/repair-audio/{label}")
+    def repair_audio(key, label):
+        _, _, path = repair.artifact(safe_id(key), label)
+        return FileResponse(path, media_type="audio/wav")
+
+    @app.get("/api/v1/quality/runs/{key}/listening-marks")
+    def listening_marks(key):
+        return repair.marks(safe_id(key))
+
+    @app.post("/api/v1/quality/runs/{key}/listening-marks", status_code=201)
+    def listening_mark(key, body: dict):
+        return repair.mark(safe_id(key), body)
+
+    tasks.handlers["speech_repair_generate"] = repair.generate
+
+    @app.post("/api/v1/quality/runs/{key}/repair-candidate", status_code=202)
+    def repair_candidate(key, body: dict):
+        run = store.get("run", safe_id(key))
+        if not run.get("repair_segment_id"):
+            raise ValueError("A source-bound segment listening group is required")
+        return tasks.submit(
+            dict(action="speech_repair_generate", run_id=key, option=body["option"]),
+            body["request_key"],
+            run["source_project_id"],
+        )
+
+    @app.post("/api/v1/quality/runs/{key}/apply-repair")
+    def apply_repair(key, body: dict):
+        idle(repair.store.get("run", safe_id(key))["source_project_id"])
+        return repair.apply(safe_id(key), body)
+
+    @app.post("/api/v1/projects/{key}/segments/{segment_id}/select-version")
+    def select_version(key, segment_id, body: dict):
+        idle(safe_id(key))
+        if body.get("confirmed") is not True:
+            raise ValueError("Explicit version selection required")
+        w.select_audio_version(key, segment_id, safe_id(body["job_id"]), body["expected_audio_sha256"])
+        return dict(project_id=key, segment_id=segment_id, status="SELECTED_EXPORT_STALE")
+
     @app.get("/api/v1/provider-status")
     def provider_health():
         from .provider_config import provider_status
@@ -127,7 +171,7 @@ def register_quality_routes(app, w, tasks, idle, safe_id, public_error):
     @app.post("/api/v1/quality/runs", status_code=202)
     def create_run(body: dict):
         kind = body.get("kind", "benchmark")
-        if kind not in ("benchmark", "sampling", "storytelling"):
+        if kind not in ("benchmark", "sampling", "storytelling", "custom_reference"):
             raise ValueError("Chọn benchmark, storytelling hoặc sampling study")
         key = body["request_key"]
         frozen = {k: v for k, v in body.items() if k != "request_key"}

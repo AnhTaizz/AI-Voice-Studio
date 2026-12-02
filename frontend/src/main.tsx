@@ -75,6 +75,7 @@ import {
 import css from "./style.module.css";
 import { ProviderSettings } from "./providers";
 import { ComputePanel } from "./compute";
+import { CustomVoiceLibrary } from "./custom-voices";
 import { AssemblyABButton, QualityPage, PronunciationLabPage } from "./quality";
 
 type Player = { url: string; title: string };
@@ -414,6 +415,12 @@ function VoiceCard({
         <span className={css.avatar}>{voice.name.slice(0, 1)}</span>
         <div>
           <h3>{voice.name}</h3>
+          {voice.reference_version && (
+            <small>
+              Reference {voice.reference_version}
+              {voice.default_reference ? " (default)" : ""}
+            </small>
+          )}
           <small>
             {voice.engine.replace("vieneu-", "VieNeu ")} ·{" "}
             {voice.language === "vi" ? "Tiếng Việt" : voice.language}
@@ -1632,6 +1639,29 @@ function EditorPage() {
                   <Play size={15} />
                   Nghe
                 </button>
+                <button
+                  className={css.secondary}
+                  disabled={!!task || v.job_id === history.current?.job_id}
+                  onClick={async () => {
+                    try {
+                      await api(
+                        `/projects/${id}/segments/${history.id}/select-version`,
+                        "POST",
+                        {
+                          job_id: v.job_id,
+                          expected_audio_sha256: history.current?.sha256,
+                          confirmed: true,
+                        },
+                      );
+                      setHistory(null);
+                      await data.reload();
+                    } catch (e) {
+                      setError(e instanceof Error ? e.message : String(e));
+                    }
+                  }}
+                >
+                  {"Kh\u00f4i ph\u1ee5c b\u1ea3n n\u00e0y"}
+                </button>
                 <a className={css.textButton} href={v.audio_url} download>
                   <Download size={15} />
                   Tải
@@ -1946,6 +1976,7 @@ function VoicesPage() {
   const filtered = app.voices
     .filter(
       (v) =>
+        v.kind !== "custom_reference" &&
         normalize(v.name).includes(normalize(query)) &&
         (!engine || engine === v.engine) &&
         (!gender || gender === v.gender) &&
@@ -1957,11 +1988,11 @@ function VoicesPage() {
         : a.name.localeCompare(b.name, "vi"),
     );
   return (
-    <>
+    <CustomVoiceLibrary voices={app.voices} changed={app.reloadVoices}>
       <header className={css.pageHeader}>
         <div>
           <span className={css.eyebrow}>TÌM GIỌNG CHO CÂU CHUYỆN</span>
-          <h1>Thư viện giọng</h1>
+          <h2>Built-in Voices</h2>
           <p>
             {app.voices.length} preset hiện có. Nghe mẫu và tìm giọng phù hợp
             với bạn.
@@ -2138,7 +2169,7 @@ function VoicesPage() {
           </>
         )}
       </Modal>
-    </>
+    </CustomVoiceLibrary>
   );
 }
 

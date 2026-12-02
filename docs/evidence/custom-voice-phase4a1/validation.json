@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Bangkok",
+  "inherited_commit": "21a1f83c8506996b1c99ce58d473aaa1d54850b0",
+  "canonical_main": "0a6cf2ca2cc5320a77efb1d275ca70dd02eda36b",
+  "installed_files": [
+    {
+      "name": "denoiser.onnx",
+      "bytes": 42661414,
+      "sha256": "b7621953291cfe05e695a9c0ff4255aa2f93239fc17c26627e18b7b6b8f72f0b"
+    },
+    {
+      "name": "speaker_encoder.onnx",
+      "bytes": 28303423,
+      "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+    },
+    {
+      "name": "codec/moss_audio_tokenizer_encode.onnx",
+      "bytes": 815775,
+      "sha256": "eadea4a645abdcf98714c7aead122ee2ce7da6e080f9f80b977cd1ca8e19473a"
+    },
+    {
+      "name": "codec/moss_audio_tokenizer_encode.data",
+      "bytes": 44507136,
+      "sha256": "aa751265b2bab2887eac224484546b194875aa7494b607115439b3dc6b228a2c"
+    }
+  ],
+  "download_bytes": 116287748,
+  "download_seconds": 27.07799999997951,
+  "cpu_import": {
+    "status": "CPU_IMPORT_PASS",
+    "versions": {
+      "vieneu": "3.8.5",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.4.6",
+      "soxr": "1.1.0",
+      "kaldi-native-fbank": "1.23.3"
+    },
+    "sdk_sources": {
+      "vieneu/_v3_turbo_engine/onnx_runtime_lite.py": true,
+      "vieneu/_v3_turbo_engine/onnx_denoiser.py": true,
+      "vieneu/_v3_turbo_engine/speaker/audio_utils.py": true,
+      "vieneu/_v3_turbo_engine/speaker/fbank.py": true,
+      "vieneu/_v3_turbo_engine/speaker/onnx_extractor.py": true,
+      "vieneu/_v3_turbo_engine/speaker/__init__.py": true
+    },
+    "weights_loaded": false,
+    "torch_imported": false
+  },
+  "custom_human_voice": "BLOCKED_INPUT",
+  "technical_enrollment": "BLOCKED_RESOURCE",
+  "enrollment_available_bytes": 3003203584,
+  "enrollment_required_bytes": 3221225472,
+  "gpu_custom": "NOT_INTEGRATED_NOT_TESTED",
+  "preset_smoke": {
+    "job_id": "931026b32b2e42969400bdd64f121a86",
+    "audio_sha256": "2056555b028db266091c47f12d7004435b6cf0e0d7e5cafaf1e97ba9f5a3166d",
+    "metrics": {
+      "load_seconds": 6.387709000031464,
+      "inference_seconds": 4.080823499942198,
+      "audio_seconds": 2.24,
+      "rtf": 1.8217962053313383,
+      "peak_worker_rss_bytes": 1151033344,
+      "worker_os_peak_rss_bytes": 1131601920,
+      "gpu_used": false,
+      "model_vram_mib": 0
+    }
+  },
+  "tests": {
+    "regression_passed": 209,
+    "opt_in_skipped": 5,
+    "final_custom_passed": 18,
+    "final_guard_backend_passed": 6,
+    "browser_passed": 7,
+    "live_readonly_browser": "PASS",
+    "ruff": "PASS",
+    "changed_frontend_prettier": "PASS",
+    "untouched_prettier_warnings": 11,
+    "typescript": "PASS",
+    "build": "PASS"
+  },
+  "preservation": {
+    "wavs": 1606,
+    "databases": {
+      "production.sqlite3": {
+        "version": 2,
+        "integrity": "ok"
+      },
+      "registry.sqlite3": {
+        "version": 3,
+        "integrity": "ok"
+      }
+    },
+    "branch": "feature/vieneu-custom-voice",
+    "wav_changed_or_missing": 0,
+    "new_wav_paths": 2,
+    "dotenv_equal": true,
+    "staging_equal": true,
+    "database_changes": {
+      "production.sqlite3": {},
+      "registry.sqlite3": {
+        "attempts": {
+          "missing": 0,
+          "changed": 0,
+          "added": 1
+        },
+        "engine_validation": {
+          "missing": 0,
+          "changed": 1,
+          "added": 0
+        },
+        "jobs": {
+          "missing": 0,
+          "changed": 0,
+          "added": 1
+        }
+      }
+    }
+  },
+  "commercial_rights": "PENDING",
+  "training": "NOT_RUN",
+  "remote_dispatch": false,
+  "push_merge": false
+}

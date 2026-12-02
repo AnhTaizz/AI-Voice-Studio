@@ -22,3 +22,21 @@
 
 Every PASS must link to an actual run. Feature presence alone is not acceptance evidence.
 Gradio's local generation endpoint is an implementation detail, not the Phase 9 stable integration API.
+
+
+## Current Owner-directed sequence (2026-12-02)
+
+| Phase | Scope | Status |
+|---|---|---|
+| 4A | VieNeu Turbo custom reference voice, existing registry/library workflow, manual corpus and immutable inventory | Foundation retained; superseded by Phase 4A.1 below; see CUSTOM_VOICE_PHASE4A_REPORT.md |
+| 4A.1 | Pinned CPU enrollment assets, cached reference reuse, default versions, reviewed corpus and batch previews | Assets + SDK import verified; preset smoke PASS; 209 regression/18 custom/7 browser PASS. Actual human custom BLOCKED_INPUT, encoder BLOCKED_RESOURCE; see CUSTOM_VOICE_PHASE4A1_REPORT.md |
+| 4B | Engine-independent Corpus Manager, reviewed portable exports, future training contract; controlled Turbo production studies | Corpus workflow implemented, 213 regression/8 browser PASS; 4 new one-load sampling WAVs + 2 raw-preserving pause A/B exports. STT not integrated; custom human input pending; see CORPUS_PHASE4B_REPORT.vi.md |
+| 4C | Local STT corpus workflow and baseline Turbo long-form pilot | CPU INT8 Vietnamese/auto inference PASS, review-safe task/cache/timestamps; 356.47 s real Ngoc Huyen WAV/SRT, resume/regenerate/history/QC PASS. Base accuracy needs manual correction; custom human BLOCKED_INPUT, training NOT_RUN. See SPEECH_PHASE4C_REPORT.vi.md; integration awaiting Owner approval |
+| 4C.1 | Natural narration / speech repair on retained Turbo pilot | PARTIAL: raw/assembly RCA, 3 retained-PCM A/B pairs, read-only ASR signals and timestamp/segment feedback delivered. No naturalness winner; C/D complete candidates BLOCKED_RESOURCE; no V2. See NARRATION_REPAIR_REPORT.vi.md |
+| 4C.2 | Resume speech candidates and explicit selective repair | 4 complete real candidates, 4/4 new TTS calls valid; Owner listening pending. Native select/restore/export-SRT workflow verified, original pilot/default pause unchanged. 221 regression / 9 browser PASS. ~60.95 MiB storage left; V2 not created. See SPEECH_REPAIR_PHASE4C2_REPORT.vi.md |
+| Phase 4 consolidation | Review stable/experimental/unaccepted scope; local integration branch and PR plan; storage and V2 preparation | INTEGRATION_REVIEW_READY / NOT_PUBLISHED; fresh 221 regression + 9 browser PASS. No default change/V2; Owner choices and budget pending. See PHASE4_STABLE_CONSOLIDATION.vi.md, PHASE4_STORAGE_BUDGET.vi.md and PILOT_V2_PREPARATION.vi.md |
+| Phase 4 release | Owner-authorized branch push/PR, additional 4 GiB storage grant and practical WAV/SRT/repair guide | Grant activated, >=10 GiB reserve; 236 regression/9 browser PASS; no default/V2 or merge. See PHASE4_INTEGRATION_RELEASE.vi.md and USER_GUIDE.md |
+| 4D | Single-speaker LoRA, safe loader, grouped splits, explicit training consent and verified checkpoints | Contract/research only; no training or compute authorization |
+
+Turbo is primary, Nano is the light preset preview. Qwen ARCHIVED / NOT_SELECTED, VoxCPM2 DEFERRED.
+No further model shortlist expansion in this development round. Historical roadmap entries remain history.

@@ -199,3 +199,104 @@ Global startup recovery remains unchanged. Recollect/reimport must not generate 
 duplicate segment versions. Staging timestamps/project updated_at can refresh during full validation;
 committed WAV content/timestamps and identities remain stable. The completed live authorization is consumed.
 See KAGGLE_LIVE_EXECUTION.md and evidence/kaggle-live/validation.json for exact measured scope.
+
+
+# Phase 4A custom voice extension - ADR 0037
+
+`voice_assets` is an additive metadata table in registry.sqlite3, with a pre-extension backup; registry
+user_version stays 3. Stable speaker profile ID and immutable reference Voice ID are separate.
+Built-in immutable identities stay unchanged. Display metadata/archive never invalidate existing audio.
+Reference Voice cache identity includes distinct model cohort, base revision, reference path/checksum and
+version. Offline numeric enrollment cache must validate before synthesis cache reuse; no pickle/unpinned
+model code. Preview does not grant production approval; explicit Owner listening approval must match a
+valid preview job/WAV/reference. Rights declarations, commercial clearance and training are distinct.
+
+Upload preserves raw bytes, records source/normalized checksums and QC, one declared speaker per profile.
+Manual corpus edits create metadata versions. Dataset inventory versions are immutable content-bound
+snapshots with source recording/clip/transcript/rights lineage, never implicit training consent.
+Training/adapter/full-state resume is reserved to Phase 4D; safe loader and grouped split required.
+See CUSTOM_VOICE_PHASE4A_REPORT.md for API/workflow, resource limits and real-vs-fixture evidence.
+
+# Phase 4A.1 — ADR 0038
+
+Enrollment cache remains bound to immutable voice/reference/model/runtime/config. Installer is explicit,
+allowlisted and separate from status/inference. CPU ONNX readiness and GPU custom support are distinct.
+Preview batches use existing worker/jobs and commit each WAV receipt before next inference; validated
+partial jobs can finalize independently. Only explicit Owner listening approval exposes a reference to
+production. Default selection requires an approved reference and optimistic profile revision; approving
+another reference preserves an existing default. Project snapshots keep their selected reference.
+Clip review is explicit, audio/transcript/version-bound and resets when transcript/style/language changes.
+Corpus language/engine metadata is independent from current adapter languages; no implicit fallback.
+Readiness statistics do not grant training or commercial rights. Unclaimed remote pending slots with
+zero attempts remain pending on local startup and never imply execution authorization.
+# Phase 4B — ADR 0039
+
+Corpus import is bounded and source/normalized SHA-deduplicated; cross-speaker duplicates fail rather
+than reassign identity. Signal segmentation only proposes editable ranges; noise proxies and QC never
+auto-transcribe/approve. Recut appends a new immutable WAV/clip and versioned supersedes relation.
+Reviewed-only snapshot v2 is engine-independent; legacy snapshots remain readable and verifiable.
+Optional clip_ids selects an active reviewed subset without changing other clip reviews.
+
+Portable export is explicit, max 256 MiB/1000 clips, ZIP+manifest+JSONL+checksum-named WAVs. Source/clip
+hashes and review/version must validate. Original recordings/exact duplicate PCM share a split; duplicate
+labels must agree. Insufficient groups leave test/validation empty. Dataset export never grants training
+rights, model compatibility, full-state resume or production voice approval. See TRAINING_READINESS_CONTRACT.md.
+
+Turbo studies preserve baseline/raw/native rate. Existing local portable receipts bind each authored
+request, model/runtime, actual sampling parameters and audio SHA. Native finalization/Workspace versions
+make the results available to the existing Quality Lab. No default sampling/pitch/speed/emotion change,
+remote dispatch or automatic winner follows from study metrics.
+# Phase 4C — ADR 0040
+
+`corpus_stt` uses the existing durable task executor, 1..32 active clips (<=120 seconds), explicit language
+or auto, a pinned local-only CPU INT8 model and a 2 GiB available-RAM guard under the local model lock.
+No inference-time installation/download, external audio API, CUDA/CPU fallback or automatic retry.
+Per-clip sealed receipts survive interruption. Cache identity binds audio/model/dependencies/loader/options/
+language. Hashes, duration and timestamp bounds validate before candidate adoption. Parent timeout uses
+monotonic elapsed time. Diagnostics retain exceptions without giving the worker application credentials.
+
+New endpoints: POST custom-voices/{voice}/stt (clip_ids/language/request_key), POST clips/{clip}/stt/apply
+(metadata version required), GET datasets/{version}/training-readiness. All use the existing API namespace
+and browser mutation authorization. Approved/concurrently edited/manual transcripts are preserved. ASR
+text/timestamps/probability are suggestions; automatic text cannot become Owner-approved/training-ready.
+Corpus-only profiles have storage consent without cloning; enrollment/production still demand clone rights.
+Exports include transcript origin, timestamp estimates and alignment uncertainty. Snapshots remain immutable.
+
+A forced regenerate appends an audio/job version and preserves a valid existing cache entry. Long-form pilot
+uses the current baseline, native 48 kHz PCM16 and segment-level SRT (not forced alignment). Registering a
+completed export in Quality Lab uses the existing metadata-save reservation and copies no audio; new study
+execution retains its own preflight. No default, winner or production approval follows from technical PASS.
+# Phase 4C.1 — ADR 0041
+
+Opt-in assembly policy adaptive-semantic-v2 credits retained source edge silence, distinguishes explicit
+scene/paragraph/sentence/clause/continuation, and never removes/fades source PCM. Old policies/defaults
+remain readable and unchanged. narration-phrases-v2 is an exact source-slice paragraph-first variant of
+the existing protected word/name splitter; <=140 characters, no spelling hacks or arbitrary speed/pitch.
+
+Read-only production ASR diagnostics reuse pinned SpeechToText runtime/cache/guards on <=6 native clips,
+<=120 seconds each. Compare dictionary-resolved spoken text; word mismatch/timing/energy flags only
+request listening. No automatic rejection/approval, production rewrite or corpus/training mutation.
+
+Completed short artifacts reuse Quality Lab variants and bounded QualityStudio.save, with repair_audio
+relative path/SHA/duration/source timeline. GET quality/runs/{key}/repair-audio/{label} verifies containment
+and SHA. GET/POST quality/runs/{key}/listening-marks uses existing browser mutation authorization and
+QualityStore. Marks bind actual variant SHA, finite timestamp, source segment/gap, bounded issue/comment.
+Stale identities fail. They never overwrite Owner winner feedback or change a production current version.
+Candidate selection remains an explicit existing listening review, never automatic deployment/pilot V2.
+# Phase 4C.2 — ADR 0042
+
+Source-bound repair groups retain original/spoken hashes and fixed voice/model/reference snapshots.
+speech_repair_generate uses the existing durable task/native retry mechanism, at most three listening
+versions including baseline, no automatic retries and unchanged RAM/storage/loader guards. Candidate
+publication does not change production current audio. New labels append to the current blind order.
+
+apply-repair requires an explicit Owner listening choice, complete native candidate and matching artifact/
+job SHA. select_audio_version checks source and current SHA under the project lock, exact request text,
+voice/reference/model identity and valid native audio. Only one segment's current job changes; every old
+version and unrelated segment is preserved, review resets to NEEDS_REVIEW, exports become stale. Native
+version parameters persist in export manifests. Later explicit export recomputes timestamps/SRT; previous
+exports remain immutable. select-version restores an existing compatible version with explicit action.
+No API call or agent automatically chooses a winner or prepares the live long-form pilot V2.
+# Phase 4 integration release — ADR 0043
+
+Optional local phase4-budget.json schema 1 binds both historical ledger SHA-256 and their prior minimum ceiling; additional allowance <=4 GiB. Overall configured cap and actual free-space guard remain, with >=10 GiB reserve. Missing grant retains legacy guards; malformed or changed history/grant fails closed. No automatic activation, renewal or history reset. Preflight returns active_budget_phase/phase4_ceiling_bytes/phase4_remaining_bytes plus historical counters. No generation, Pilot V2, default or external API authorization follows from storage approval.

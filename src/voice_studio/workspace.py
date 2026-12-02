@@ -198,6 +198,10 @@ class Workspace:
 
     def snapshot(self, voice_id, parameters=None):
         voice = self.service.registry.voice(voice_id)
+        if voice.reference.startswith("custom-reference:"):
+            from .custom_voices import validate_custom_use
+
+            validate_custom_use(self.service, voice)
         model = self.service.registry.model(voice.model_id)
         params = default_parameters(model) if parameters is None else parameters
         request = SynthesisRequest("Validate", voice_id, language=voice.language, parameters=params)
@@ -264,6 +268,10 @@ class Workspace:
             from .segmentation import semantic_segments
 
             chunks = semantic_segments(text, min(limit, 140), protected_terms)
+        elif segmentation_policy == "narration-phrases-v2":
+            from .segmentation import narration_segments
+
+            chunks = narration_segments(text, min(limit, 140), protected_terms)
         elif segmentation_policy == "context-turns-v1":
             from .voice_direction import contextual_segments
 
@@ -462,6 +470,7 @@ class Workspace:
             metrics=result["metrics"],
             attempts=job["attempts"],
             spoken=s["spoken"],
+            parameters=job["request"]["parameters"],
             dictionary_fingerprint=s["dictionary_fingerprint"],
             **(
                 {
@@ -560,6 +569,56 @@ class Workspace:
                 self.save(p)
             yield p
 
+    def select_audio_version(
+        self, key, segment_id, job_id, expected_audio_sha256, *, allow_new=False, source_hashes=None
+    ):
+        """Explicit audio-only replacement/rollback. Preserve all text, other segments and old exports."""
+        with self.lock(key):
+            p = self.get(key)
+            segment = next(s for s in p["segments"] if s["id"] == segment_id)
+            if not segment.get("current") or segment["current"]["sha256"] != expected_audio_sha256:
+                raise ValueError("Current audio changed; reload before selecting a version")
+            if not allow_new and job_id not in {v["job_id"] for v in segment["versions"]}:
+                raise ValueError("Choose an existing version of this exact segment")
+            if source_hashes and any(
+                hashlib.sha256(segment[field].encode()).hexdigest() != checksum
+                for field, checksum in source_hashes.items()
+            ):
+                raise ValueError("Source text changed after candidate preparation")
+            job = self.service.registry.job(job_id)
+            request, identity = job["request"], job["identity"]
+            voice, model = p["configuration"]["voice"], p["configuration"]["model"]
+            if (
+                request["text"] != segment["spoken"]
+                or request["voice_id"] != voice["id"]
+                or request.get("provider", "local") != "local"
+                or p["configuration"].get("execution")
+                or identity.get("revision") != model["revision"]
+                or identity.get("model") != model["id"]
+                or identity.get("reference_version") != voice["version"]
+            ):
+                raise ValueError("Audio text/model/voice/reference differs from this segment snapshot")
+            result = self.service._existing_result(job)
+            if not result:
+                raise ValueError("Selected audio must be valid and complete")
+            previous = segment["current"]["job_id"]
+            self.commit_segment(segment, result, job)
+            segment.update(job_id=job_id, review="NEEDS_REVIEW", selected_parameters=request["parameters"])
+            p["assembly_stale"] = True
+            p["status"] = "succeeded" if all(self.valid(s) for s in p["segments"]) else "pending"
+            p.setdefault("audio_selections", []).append(
+                dict(
+                    segment_id=segment_id,
+                    previous_job_id=previous,
+                    job_id=job_id,
+                    audio_sha256=segment["current"]["sha256"],
+                    created=time.time(),
+                    source="explicit_owner_audio_selection",
+                )
+            )
+            self.save(p)
+            return p
+
     def review(self, key, segment_id, status):
         if status not in ("APPROVED", "REJECTED", "NEEDS_REVIEW", "UNREVIEWED"):
             raise ValueError("Invalid review")
@@ -644,6 +703,9 @@ class Workspace:
                         job_id=s["current"]["job_id"],
                         dictionary_fingerprint=s["dictionary_fingerprint"],
                         pronunciation_provenance=s.get("pronunciation_provenance", []),
+                        parameters=s["current"].get(
+                            "parameters", s["current"]["metrics"].get("applied_parameters", {})
+                        ),
                         review=s["review"],
                         **({"direction": s["current"]["direction"]} if s["current"].get("direction") else {}),
                     )

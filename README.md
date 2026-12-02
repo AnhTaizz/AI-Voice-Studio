@@ -12,7 +12,7 @@ SQLite, engine/provider contracts, VieNeu Nano ONNX CPU, CLI và Gradio.
 Giao diện mặc định mới: **React/TypeScript**, bố cục sáng, tạo giọng một nút, tự lưu bản nháp,
 trình biên tập từng đoạn, thư viện/so sánh giọng, từ điển và lịch sử. Backend/engine hiện có được giữ nguyên.
 Xem [thiết kế đã thống nhất](docs/WEB_UI_DESIGN.md), [báo cáo giao diện](docs/WEB_UI_REPORT.md).
-Bản rollout đang ở **http://127.0.0.1:7864/create**; giữ trang cũ để không mất nội dung chưa lưu.
+Bản integration Phase 4 hiện ở **http://127.0.0.1:60815/create**; xem [hướng dẫn nhập kịch bản, sửa từng đoạn và xuất WAV/SRT](docs/USER_GUIDE.md).
 Máy mới cần chạy `scripts/Setup-Web.ps1` một lần để build frontend; sau đó dùng `Start-Studio.ps1`.
 Giao diện Gradio tương thích: `/legacy` hoặc `Start-Studio.ps1 -Legacy`.
 
@@ -75,7 +75,7 @@ Thiết lập lại: xem [SETUP.md](docs/SETUP.md). Backend tự đọc `.env`; 
 Kiểm thử: dùng Python trong `envs/app`, `python -m pytest -q -m 'not integration'` tại repository.
 Đặt `AVS_RUN_INTEGRATION=1` cùng `AVS_ASSETS_DIR`, `AVS_ENGINE_PYTHON` để kiểm thử engine thật.
 
-Chưa có remote GPU, cloning, fine-tuning, ASR, word alignment hoặc MP3 encoder được cấu hình.
+Phase 4 có STT local CPU INT8 và workflow custom enrollment; clone người thật còn BLOCKED_INPUT. Fine-tuning chưa chạy, word alignment và MP3 chưa tích hợp. Release này không dispatch remote GPU.
 SRT ở cấp segment; Owner nghe và duyệt từng đoạn, không tự approve bằng QC.
 Không phát sinh phí dịch vụ. License cho dependency/model được giữ riêng trong [THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
 Chưa chọn license phân phối mã nguồn của dự án; không suy diễn license model thành license ứng dụng.

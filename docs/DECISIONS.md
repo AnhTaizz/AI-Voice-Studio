@@ -98,3 +98,30 @@ production story upload, paid fallback, second session or push/merge. Imported r
 SQLite/production/Quality Lab. Recovery during import scopes to its own jobs; global startup policy is
 unchanged. See [authorization and safeguards](KAGGLE_LIVE_EXECUTION.md),
 [actual execution](PHASE3B_REPORT.md) and [operator guide](GPU_RUNNER_GUIDE.md).
+
+
+ADR 0037 (2026-12-01): Owner selected VieNeu Turbo and authorized a custom voice/corpus foundation,
+with Qwen archived/not selected and VoxCPM2 deferred. Extend the existing registry/tasks/production/
+Quality Lab, preserve presets/raw/history, require explicit rights and listening approval, freeze corpus
+versions and keep training deferred. See [ADR 0037](CUSTOM_VOICE_PHASE4A_DESIGN.md).
+
+
+ADR 0038 (2026-12-01): versioned CPU enrollment, explicit default/production approval, one-load preview batches and engine-independent corpus readiness. Guard/rights boundaries remain; see [ADR 0038](CUSTOM_VOICE_ENROLLMENT.md) and [report](CUSTOM_VOICE_PHASE4A1_REPORT.md).
+
+
+ADR 0039 (2026-12-01): extend the existing corpus/library with bounded dedup import, editable silence segments, immutable recuts, reviewed portable datasets and controlled local Turbo studies. Keep manual transcripts, Owner-only promotion, resource/safe-loader guards, STT/remote/training boundaries. See [design](CORPUS_PHASE4B_DESIGN.md) and [report](CORPUS_PHASE4B_REPORT.vi.md).
+
+ADR 0040 (2026-12-01): pinned local CPU INT8 corpus STT with review-safe candidates, durable partial
+receipts/cache, separate storage-only consent, official training-readiness checks and retained native Turbo
+long-form listening artifacts. Existing guards, baseline and Owner approvals remain. See
+[design](SPEECH_PHASE4C_DESIGN.md) and [execution report](SPEECH_PHASE4C_REPORT.vi.md).
+ADR 0041 (2026-12-02): diagnose retained raw vs assembled PCM, isolate short pause A/B, add opt-in
+semantic timing/paragraph-first slices, advisory read-only ASR/acoustic signals and checksum/segment-bound
+listening marks in the existing Lab. No defaults, audio history or production approvals change. See
+[Narration repair design](NARRATION_REPAIR_DESIGN.md) and [execution report](NARRATION_REPAIR_REPORT.vi.md).
+ADR 0042 (2026-12-02): complete retained Turbo repair pieces, one-factor same-text candidate trials,
+explicit Owner-gated native segment selection/rollback and timestamp/SRT re-export through the existing
+Lab/tasks/Workspace. No automatic winner, default pause change or V2. See
+[design](SPEECH_REPAIR_PHASE4C2_DESIGN.md) and [execution report](SPEECH_REPAIR_PHASE4C2_REPORT.vi.md).
+
+ADR 0043 (2026-12-02): Owner-approved additional 4 GiB Phase 4 working budget, hash-bound historical ledgers, finite ceiling and >=10 GiB disk reserve. No automatic activation/renewal or cleanup. See [storage grant](PHASE4_STORAGE_GRANT.md).

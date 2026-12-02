@@ -230,3 +230,8 @@
     font-size: 12px;
   }
 }
+
+/* Source/reference players must fit narrow Voice Library panels. */
+.page audio {
+  max-width: 100%;
+}
