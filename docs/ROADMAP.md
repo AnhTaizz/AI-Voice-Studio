@@ -24,7 +24,7 @@ Every PASS must link to an actual run. Feature presence alone is not acceptance 
 Gradio's local generation endpoint is an implementation detail, not the Phase 9 stable integration API.
 
 
-## Current Owner-directed sequence (2026-12-01)
+## Current Owner-directed sequence (2026-12-02)
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -34,6 +34,7 @@ Gradio's local generation endpoint is an implementation detail, not the Phase 9 
 | 4C | Local STT corpus workflow and baseline Turbo long-form pilot | CPU INT8 Vietnamese/auto inference PASS, review-safe task/cache/timestamps; 356.47 s real Ngoc Huyen WAV/SRT, resume/regenerate/history/QC PASS. Base accuracy needs manual correction; custom human BLOCKED_INPUT, training NOT_RUN. See SPEECH_PHASE4C_REPORT.vi.md; integration awaiting Owner approval |
 | 4C.1 | Natural narration / speech repair on retained Turbo pilot | PARTIAL: raw/assembly RCA, 3 retained-PCM A/B pairs, read-only ASR signals and timestamp/segment feedback delivered. No naturalness winner; C/D complete candidates BLOCKED_RESOURCE; no V2. See NARRATION_REPAIR_REPORT.vi.md |
 | 4C.2 | Resume speech candidates and explicit selective repair | 4 complete real candidates, 4/4 new TTS calls valid; Owner listening pending. Native select/restore/export-SRT workflow verified, original pilot/default pause unchanged. 221 regression / 9 browser PASS. ~60.95 MiB storage left; V2 not created. See SPEECH_REPAIR_PHASE4C2_REPORT.vi.md |
+| Phase 4 consolidation | Review stable/experimental/unaccepted scope; local integration branch and PR plan; storage and V2 preparation | INTEGRATION_REVIEW_READY / NOT_PUBLISHED; fresh 221 regression + 9 browser PASS. No default change/V2; Owner choices and budget pending. See PHASE4_STABLE_CONSOLIDATION.vi.md, PHASE4_STORAGE_BUDGET.vi.md and PILOT_V2_PREPARATION.vi.md |
 | 4D | Single-speaker LoRA, safe loader, grouped splits, explicit training consent and verified checkpoints | Contract/research only; no training or compute authorization |
 
 Turbo is primary, Nano is the light preset preview. Qwen ARCHIVED / NOT_SELECTED, VoxCPM2 DEFERRED.

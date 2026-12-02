@@ -1,3 +1,22 @@
+# Phase 4 stable consolidation / Pilot V2 preparation (2026-12-02)
+
+Local integration branch `integration/voice-phase4-stable-20261202` starts at source `3a7a586`.
+Canonical main remains `0a6cf2c`; feature checkpoint preserved. No push/PR/merge, implementation/default
+change, model execution or Pilot V2. Seven commits / 68 changed files reviewed, additive migration and
+local API/credential/consent/artifact boundaries retained. Qwen ARCHIVED/NOT_SELECTED; VoxCPM2 DEFERRED.
+
+Fresh verification: 221 regression PASS / 5 opt-in skips (399.77 s), 9 isolated browser PASS (1.4 min),
+Ruff lint/format, changed frontend format, TypeScript and Vite build PASS. Nine unrelated historical
+frontend formatting warnings remain. Real custom-human validation and naturalness acceptance still pending.
+All six candidate/pause groups have no Owner choice; no automatic winner, pause or temperature .70 default.
+
+V2 baseline export preflight needs 97.37 MiB vs ~60.95 MiB remaining cap. No V2 export/apply; existing
+WAVs/versions/feedback/database/.env/staging are preserved. Storage inventory/budget is a proposal only;
+existing guards/caps remain. See [consolidation report](PHASE4_STABLE_CONSOLIDATION.vi.md),
+[integration/PR plan](PHASE4_INTEGRATION_PLAN.vi.md), [storage budget](PHASE4_STORAGE_BUDGET.vi.md)
+and [Pilot V2 workflow/listening links](PILOT_V2_PREPARATION.vi.md). Earlier entries are historical.
+
+---
 # Phase 4C.2 — Complete speech candidates and explicit repair workflow (2026-12-02)
 
 Inherited `8a271e9`; `feature/vieneu-custom-voice`, canonical main `0a6cf2c`, no push/merge.
